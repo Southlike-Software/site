@@ -29,12 +29,17 @@
   /* cor de sinal: ação principal e "feito pelo sistema" */
   --sinal: #ff5b1f;
   --sinal-hover: #ff733f;
+  --sinal-borda: transparent; /* contorno do botão principal, quando o sinal é claro demais */
   --sobre-sinal: #1c2027;
   --sinal-texto: #a93600; /* sinal como texto sobre página e superfícies */
   --sinal-no-escuro: #ff5b1f; /* sinal como texto ou ícone sobre blocos escuros */
   --marca-pagina: #ff5b1f; /* pontos e fios finos sobre página e superfícies */
   --marca-bloco: #ff5b1f; /* os mesmos, sobre blocos escuros */
   --marca: var(--marca-pagina);
+
+  /* selo da marca no cabeçalho */
+  --logo-fundo: var(--escuro);
+  --logo-agulha: var(--sinal-no-escuro);
 
   --sombra: 28 32 39;
   --sombra-demo: 0.38;
@@ -283,6 +288,7 @@ textarea {
 
 .btn--primary {
   background: var(--sinal);
+  box-shadow: inset 0 0 0 1.5px var(--sinal-borda);
   color: var(--sobre-sinal);
 }
 
@@ -382,8 +388,8 @@ textarea {
   width: 2rem;
   height: 2rem;
   border-radius: 8px;
-  background: var(--escuro);
-  color: var(--sinal-no-escuro);
+  background: var(--logo-fundo);
+  color: var(--logo-agulha);
   flex: none;
 }
 
@@ -1652,6 +1658,7 @@ textarea {
   border: 0;
   border-radius: var(--r-md);
   background: var(--sinal);
+  box-shadow: inset 0 0 0 1.5px var(--sinal-borda);
   color: var(--sobre-sinal);
   font-weight: 620;
   font-size: var(--fs-3);
