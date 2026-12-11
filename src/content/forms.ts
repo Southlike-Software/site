@@ -1,7 +1,7 @@
 import type { NicheSlug } from "./types";
 
 /**
- * Campos do formulário de lead, por página (sugeridos na copy).
+ * Campos do formulário de lead, por página.
  * `name` é o nome enviado para POST /api/lead — ver src/pages/api/lead.ts.
  */
 
@@ -40,11 +40,11 @@ export interface FormSpec {
 }
 
 const VOLUME_PADRAO = ["0–30", "31–100", "101–300", "300+"];
-const SUBMIT = "Solicitar análise gratuita";
+const SUBMIT = "Pedir análise gratuita";
 
 const nome: FormField = {
   name: "name",
-  label: "Nome completo",
+  label: "Nome",
   type: "text",
   required: true,
   placeholder: "Seu nome",
@@ -53,7 +53,7 @@ const nome: FormField = {
 
 const whatsapp: FormField = {
   name: "phone",
-  label: "WhatsApp (com DDD)",
+  label: "WhatsApp com DDD",
   type: "tel",
   required: true,
   placeholder: "(11) 99999-9999",
@@ -79,24 +79,24 @@ export const forms: Record<FormId, FormSpec> = {
       whatsapp,
       {
         name: "segment",
-        label: "Qual é o seu tipo de negócio?",
+        label: "Tipo de negócio",
         type: "select",
         required: true,
         options: ["Clínica", "E-commerce", "Agência", "Produto digital", "Outro"],
       },
       {
         name: "leadVolume",
-        label: "Volume mensal aproximado de conversas ou leads",
+        label: "Conversas ou leads por mês",
         type: "select",
         required: true,
         options: VOLUME_PADRAO,
       },
       {
         name: "message",
-        label: "O que mais dói hoje?",
+        label: "O que mais atrapalha hoje?",
         type: "textarea",
         required: false,
-        placeholder: "Opcional — em uma ou duas frases",
+        placeholder: "Em uma ou duas frases",
         wide: true,
       },
     ],
@@ -108,11 +108,11 @@ export const forms: Record<FormId, FormSpec> = {
     submitLabel: SUBMIT,
     fields: [
       nome,
-      empresa("Clínica / empresa", "Nome da clínica"),
+      empresa("Clínica", "Nome da clínica"),
       whatsapp,
       {
         name: "tool",
-        label: "Sistema de gestão atual",
+        label: "Sistema de gestão",
         type: "select",
         required: true,
         options: ["Feegow", "iClinic", "Google Agenda", "Outro (especificar)"],
@@ -120,14 +120,14 @@ export const forms: Record<FormId, FormSpec> = {
       },
       {
         name: "leadVolume",
-        label: "Volume mensal aproximado de conversas no WhatsApp",
+        label: "Conversas no WhatsApp por mês",
         type: "select",
         required: true,
         options: VOLUME_PADRAO,
       },
       {
         name: "pain",
-        label: "Principal dor hoje",
+        label: "Maior dor hoje",
         type: "select",
         required: true,
         options: [
@@ -147,7 +147,7 @@ export const forms: Record<FormId, FormSpec> = {
     submitLabel: SUBMIT,
     fields: [
       nome,
-      empresa("Loja / empresa", "Nome da loja"),
+      empresa("Loja", "Nome da loja"),
       whatsapp,
       {
         name: "tool",
@@ -159,14 +159,14 @@ export const forms: Record<FormId, FormSpec> = {
       },
       {
         name: "leadVolume",
-        label: "Volume mensal aproximado de pedidos",
+        label: "Pedidos por mês",
         type: "select",
         required: true,
         options: ["até 100", "101–500", "501–2.000", "2.000+"],
       },
       {
         name: "pain",
-        label: "Principal dor hoje",
+        label: "Maior dor hoje",
         type: "select",
         required: true,
         options: [
@@ -190,7 +190,7 @@ export const forms: Record<FormId, FormSpec> = {
       whatsapp,
       {
         name: "tool",
-        label: "CRM atual",
+        label: "CRM",
         type: "select",
         required: true,
         options: ["RD Station", "Pipedrive", "HubSpot", "Kommo", "Outro (especificar)"],
@@ -198,7 +198,7 @@ export const forms: Record<FormId, FormSpec> = {
       },
       {
         name: "leadVolume",
-        label: "Volume mensal aproximado de leads",
+        label: "Leads por mês",
         type: "select",
         required: true,
         options: VOLUME_PADRAO,
@@ -212,7 +212,7 @@ export const forms: Record<FormId, FormSpec> = {
       },
       {
         name: "pain",
-        label: "Principal dor hoje",
+        label: "Maior dor hoje",
         type: "select",
         required: true,
         options: [
@@ -233,7 +233,7 @@ export const forms: Record<FormId, FormSpec> = {
     submitLabel: SUBMIT,
     fields: [
       nome,
-      empresa("Produto / empresa", "Nome do produto ou da empresa"),
+      empresa("Produto ou empresa", "Nome do produto ou da empresa"),
       whatsapp,
       {
         name: "tool",
@@ -245,21 +245,21 @@ export const forms: Record<FormId, FormSpec> = {
       },
       {
         name: "salesModel",
-        label: "Modelo principal",
+        label: "Modelo de venda",
         type: "select",
         required: true,
         options: ["Lançamento", "Perpétuo", "Os dois"],
       },
       {
         name: "leadVolume",
-        label: "Volume aproximado de leads no último ciclo ou no mês",
+        label: "Leads no último ciclo ou mês",
         type: "select",
         required: true,
         options: ["0–100", "101–500", "501–2.000", "2.000+"],
       },
       {
         name: "pain",
-        label: "Principal dor hoje",
+        label: "Maior dor hoje",
         type: "select",
         required: true,
         options: [
@@ -277,16 +277,16 @@ export const forms: Record<FormId, FormSpec> = {
 
 /** Texto legal exibido junto ao botão. rich: usar rich() de src/lib/rich.ts. */
 export const formLegal =
-  "Ao enviar, você concorda com nossa [Política de Privacidade](privacidade).";
+  "Ao enviar, você aceita a [Política de Privacidade](privacidade).";
 
 /** Link alternativo abaixo do botão. rich. */
-export const formAltLink = "Prefere agendar direto? Marque um horário no [Cal.com](cal).";
+export const formAltLink = "Prefere marcar direto? [Escolha um horário](cal).";
 
 export const formMessages = {
   required: "Preencha este campo.",
   selectRequired: "Escolha uma opção.",
-  phone: "Informe um WhatsApp com DDD, por exemplo (11) 99999-9999.",
+  phone: "Informe o WhatsApp com DDD. Exemplo: (11) 99999-9999.",
   sending: "Enviando…",
   failed:
-    "Não foi possível enviar agora. Tente de novo em instantes ou fale com a gente pelo WhatsApp.",
+    "O envio falhou. Tente de novo em instantes ou chame no WhatsApp.",
 };

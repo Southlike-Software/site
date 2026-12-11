@@ -20,20 +20,11 @@ export const WHATSAPP_NUMBER: string =
 export const WHATSAPP_IS_PLACEHOLDER = WHATSAPP_NUMBER === WHATSAPP_PLACEHOLDER;
 
 const WHATSAPP_DEFAULT_MESSAGE =
-  "Olá! Vim pelo site da Southlike e quero entender como a automação com IA se aplica à minha operação.";
+  "Olá! Vim pelo site da Southlike e quero entender como a automação com IA entra na minha operação.";
 
 export function whatsappUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
-
-// TODO(Marcus): definir os valores de entrada. Enquanto não houver número, a copy
-// manda exibir o placeholder literal ("a partir de [PREÇO]/mês").
-export const PRICE_PLACEHOLDER = "[PREÇO]";
-
-// Blocos [DEPOIMENTO] e [CASE]: visíveis para o design reservar espaço.
-// TODO(Marcus): preencher com material real e autorizado, ou trocar para false
-// antes de publicar.
-export const SHOW_PROOF_PLACEHOLDERS = true;
 
 export const FORM_ANCHOR = "#formulario";
 export const PRIVACY_PATH = "/politica-de-privacidade";
@@ -42,7 +33,7 @@ export const LEAD_ENDPOINT = "/api/lead";
 
 export type CtaTarget = "cal" | "whatsapp" | "form" | "how";
 
-/** Resolve o destino de um CTA da copy para um href real. */
+/** Resolve o destino de um CTA para um href real. */
 export function ctaHref(target: CtaTarget, whatsappMessage?: string): string {
   switch (target) {
     case "cal":
@@ -79,11 +70,11 @@ export const NAV_PAGES: NavLink[] = [
   { label: "Blog", href: "/blog" },
 ];
 
-/** Navegação principal, na ordem sugerida pela copy. */
+/** Navegação principal. */
 export const NAV_MAIN: NavLink[] = [{ label: "Início", href: "/" }, ...NAV_NICHES, ...NAV_PAGES];
-export const NAV_CTA_LABEL = "Agendar consulta";
+export const NAV_CTA_LABEL = "Agendar conversa";
 
-/** Navegação do rodapé (a copy troca "Agendar consulta" por "Contato"). */
+/** Navegação do rodapé. */
 export const NAV_FOOTER: NavLink[] = [...NAV_MAIN, { label: "Contato", href: FORM_ANCHOR }];
 
 export const FOOTER_LEGAL: NavLink[] = [{ label: "Política de Privacidade", href: PRIVACY_PATH }];

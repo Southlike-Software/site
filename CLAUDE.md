@@ -28,7 +28,7 @@ No lint or test scripts are configured. `astro check` needs TypeScript 6.x (7 is
 
 **Astro SSG/SSR hybrid** — most pages are statically generated; API routes use server-side rendering via the Vercel adapter.
 
-Copy lives in `src/content/` as typed data (home, one file per niche, forms, legal); site-wide constants (WhatsApp number, Cal.com URL, CNPJ, nav, price placeholder) in `src/config/site.ts`. Components decide how copy looks, never what it says.
+Copy lives in `src/content/` as typed data (home, one file per niche, shared labels in `ui.ts`, forms, legal); site-wide constants (WhatsApp number, Cal.com URL, CNPJ, nav) in `src/config/site.ts`. Components decide how copy looks, never what it says.
 
 `components/forms/LeadForm.astro` (fields per page from `src/content/forms.ts`, behaviour in `src/scripts/lead-form.ts`) → POST to `/api/lead` → Zod validation → Convex `leads:create` mutation (shared-secret guarded) → `/obrigado`. Works without JS (native POST + 303).
 

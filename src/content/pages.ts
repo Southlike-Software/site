@@ -1,132 +1,101 @@
 import { home } from "./home";
 import { niches } from "./niches";
+import type { ClosingCta, Item } from "./types";
 
-/**
- * Páginas que a copy nova não reescreve. O texto vem do site atual (/sobre,
- * /obrigado, /blog), só com as correções pedidas: consulta de 30 minutos,
- * mercado nacional, sem imobiliárias.
- */
+/** Páginas de apoio: sobre, serviços, obrigado, blog, privacidade e 404. */
 
 export const sobre = {
   seo: {
-    title: "Sobre — Southlike Software",
+    title: "Sobre | Southlike Software",
     description:
-      "Quem somos, como trabalhamos e por que priorizamos resultado acima de tudo. Conheça o fundador e a abordagem da Southlike.",
+      "A Southlike foi fundada por Marcus Quirino, engenheiro de software com experiência em sistemas de missão crítica. Veja como trabalhamos.",
   },
-  hero: {
-    title: "Sobre a Southlike",
-    paragraphs: [
-      "Fundada por Marcus Quirino, engenheiro de software com experiência em sistemas mission-critical na ADP Brasil Labs — um dos maiores provedores de tecnologia de RH e folha de pagamento do mundo.",
-      "A mesma disciplina, segurança e rigor técnico que aplico em sistemas enterprise, agora a serviço de quem já vende pela internet.",
-    ],
-  },
-  mission: {
-    title: "Nossa missão",
-    lead: "Democratizar o acesso à automação inteligente para empresas que querem escalar com eficiência.",
-    paragraphs: [
-      "Acreditamos que IA não deveria ser exclusividade de grandes corporações. Toda empresa que lida com leads, atendimento e processos repetitivos pode — e deveria — automatizar o que toma tempo e foco da equipe.",
-      "Nosso modelo é simples: consulta gratuita, diagnóstico honesto, implementação sob medida. Sem promessas exageradas, sem marketing inflado. Resultado mensurável ou seu dinheiro de volta.",
-    ],
-  },
-  approach: {
-    title: "Nossa abordagem",
-    items: [
-      {
-        title: "Parceiro estratégico",
-        text: "Não somos instaladores de chatbot. Auditamos sua operação, criamos um roadmap de IA e implementamos sistemas completos.",
-      },
-      {
-        title: "Sistemas completos",
-        text: "Captação + qualificação + CRM + dashboards. Tudo integrado, funcionando junto, gerando dados acionáveis.",
-      },
-      {
-        title: "Transparência total",
-        text: "Precificação honesta, comunicação direta, escopo claro. Você sempre sabe o que está sendo feito e por quê.",
-      },
-    ],
-  },
+  title: "Engenharia de missão crítica, a serviço de quem vende online.",
+  paragraphs: [
+    "A Southlike foi fundada por Marcus Quirino, engenheiro de software com experiência em sistemas de missão crítica na ADP Brasil Labs, um dos maiores provedores de tecnologia de RH e folha de pagamento do mundo.",
+    "Hoje esse rigor resolve um problema simples de explicar: responder rápido, qualificar bem e não deixar venda parada.",
+  ],
+  principlesTitle: "Como trabalhamos",
+  principles: [
+    {
+      title: "Parceiro, não instalador",
+      text: "Olhamos a operação inteira antes de escrever uma linha de código.",
+    },
+    {
+      title: "Tudo integrado",
+      text: "Atendimento, CRM e painel conversando entre si.",
+    },
+    {
+      title: "Conta clara",
+      text: "Escopo, prazo e valor definidos antes de começar.",
+    },
+  ] satisfies Item[],
   cta: {
-    title: "Vamos conversar?",
-    text: "Agende 30 minutos comigo. Sem compromisso, sem pressão — só uma conversa honesta sobre como IA pode ajudar seu negócio.",
-    calLabel: "Agendar consulta de 30 minutos",
-    whatsappLabel: "Falar no WhatsApp",
-  },
+    title: "Quer conversar com o Marcus?",
+    text: "30 minutos, sem custo e sem pressão.",
+  } satisfies ClosingCta,
 };
 
-/**
- * /servicos: a página antiga listava serviços genéricos (auditoria, chatbot…),
- * que não combinam com o novo posicionamento. Ela agora é o resumo dos pacotes
- * por nicho, montado só com texto da copy nova.
- */
+/** /servicos: os dois pacotes de cada nicho, numa página só. */
 export const servicos = {
   seo: {
-    title: "Serviços — Southlike Software",
+    title: "Serviços | Southlike Software",
     description:
-      "Atendimento no WhatsApp, qualificação de leads e recuperação de vendas com IA, em pacotes para clínicas, e-commerce, agências e produtos digitais.",
+      "Pacotes de automação com IA para clínicas, e-commerce, agências e produtos digitais: atendimento no WhatsApp, qualificação de leads e recuperação de vendas.",
   },
-  title: "Serviços",
-  intro: home.solution.text,
-  nichesTitle: home.solution.nichesTitle,
+  title: "O que entregamos",
+  intro: "Um sistema por tipo de operação, dois pacotes em cada.",
   niches: niches.map((n) => {
-    const card = home.solution.cards.find((c) => c.slug === n.slug)!;
-    return {
-      slug: n.slug,
-      name: n.name,
-      title: card.title,
-      text: card.text,
-      cta: card.cta,
-      href: card.href,
-      packages: n.offer.packages,
-    };
+    const card = home.niches.cards.find((c) => c.slug === n.slug)!;
+    return { ...card, packages: n.packages };
   }),
-  includesTitle: home.offer.includesTitle,
-  includes: home.offer.includes,
-  model: home.offer.intro,
+  includes:
+    "Em todos os pacotes: implementação sob medida, integração com as ferramentas do escopo, treinamento da equipe, suporte direto do fundador e ajuste contínuo.",
+  linkLabel: "Ver detalhes",
 };
 
 export const obrigado = {
-  seo: { title: "Obrigado — Southlike Software" },
-  title: "Obrigado pelo contato",
-  stepsTitle: "Próximos passos:",
+  seo: { title: "Recebemos seus dados | Southlike Software" },
+  title: "Recebemos seus dados.",
+  stepsTitle: "O que acontece agora",
   steps: [
-    "Você receberá uma mensagem via WhatsApp em até 2 horas úteis",
-    "Agendaremos uma conversa de 30 minutos",
-    "Se houver alinhamento, iniciamos a implementação",
+    "Em até 2 horas úteis você recebe uma mensagem no WhatsApp.",
+    "Marcamos uma conversa de 30 minutos.",
+    "Se houver encaixe, você recebe um plano com escopo, prazo e valor.",
   ],
   /** rich */
-  speedUp: "Quer acelerar? [Agende direto pelo Cal.com](cal).",
-  back: "Voltar ao site",
+  speedUp: "Com pressa? [Agende agora](cal).",
+  back: "Voltar ao início",
 };
 
 export const blog = {
   seo: {
-    title: "Blog — Southlike Software",
-    description:
-      "Artigos sobre automação com IA, integração com CRM, qualificação de leads e estratégias para crescer com tecnologia.",
+    title: "Blog | Southlike Software",
+    description: "Notas práticas sobre automação com IA, atendimento no WhatsApp e qualificação de leads.",
   },
   title: "Blog",
-  intro: "Ideias práticas sobre automação, IA e crescimento de negócios.",
-  empty: "Artigos em breve. Enquanto isso, veja nossos serviços.",
+  intro: "Notas práticas sobre automação com IA.",
+  empty: "Ainda não há artigos por aqui.",
   back: "Voltar ao blog",
   archiveLabel: "Arquivo",
   archiveNotice:
-    "Este artigo é de quando a Southlike atendia imobiliárias. Hoje trabalhamos com clínicas, e-commerce, agências e produtos digitais.",
+    "Artigo da época em que a Southlike atendia imobiliárias. Hoje trabalhamos com clínicas, e-commerce, agências e produtos digitais.",
 };
 
 export const privacidade = {
   seo: {
-    title: "Política de Privacidade — Southlike Software",
+    title: "Política de Privacidade | Southlike Software",
     description:
       "Como a Southlike Software coleta, usa e protege os dados pessoais de quem navega neste site e entra em contato, conforme a LGPD.",
   },
 };
 
 export const naoEncontrada = {
-  seo: { title: "Página não encontrada — Southlike Software" },
-  title: "Página não encontrada",
-  text: "Este endereço não existe ou mudou de lugar.",
-  back: "Voltar para o início",
+  seo: { title: "Página não encontrada | Southlike Software" },
+  title: "Essa página não existe.",
+  text: "O endereço mudou ou nunca existiu.",
+  back: "Ir para o início",
 };
 
-/** Título e texto do bloco de contato nas páginas sem CTA próprio (serviços, sobre, blog…). */
-export const contatoPadrao = home.cta;
+/** Bloco de contato das páginas sem CTA próprio (serviços, blog, privacidade…). */
+export const contatoPadrao: ClosingCta = home.cta;
