@@ -1,0 +1,52 @@
+---
+// Cabeçalho do funil: marca, as três etapas e o botão de tema. Sem menu: quem
+// está aqui veio para assistir e decidir, não para navegar.
+import Mark from "../brand/Mark.astro";
+import ThemeToggle from "../tech/ThemeToggle.astro";
+import { funnelSteps, type FunnelStep } from "../../content/funnel";
+
+interface Props {
+  step: FunnelStep | "confirmado";
+}
+
+const { step } = Astro.props;
+const current = step === "confirmado" ? funnelSteps.length : funnelSteps.findIndex((s) => s.key === step);
+---
+
+<header class="hd hd--funil">
+  <div class="wrap hd-in">
+    <a class="brand" href="/" aria-label="Southlike Software, início">
+      <span class="brand-mark"><Mark /></span>
+      <span>Southlike</span>
+    </a>
+
+    <ol class="funil-steps" aria-label="Etapas">
+      {
+        funnelSteps.map((s, i) => (
+          <li
+            class:list={{ "is-done": i < current, "is-now": i === current }}
+            aria-current={i === current ? "step" : undefined}
+          >
+            <span class="funil-n" aria-hidden="true">
+              {i < current ? (
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m2.5 6.4 2.3 2.3 4.7-5.2" />
+                </svg>
+              ) : (
+                i + 1
+              )}
+            </span>
+            <span class="funil-label">
+              {s.label}
+              {i < current && <span class="sr-only"> (concluída)</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="hd-actions">
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

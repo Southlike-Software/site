@@ -1,0 +1,116 @@
+---
+// O vídeo da demonstração, carregado só no clique. Até lá a página tem um
+// pôster otimizado (AVIF/WebP) no tamanho final, 16:9: nada de vídeo baixando
+// na abertura e nada mudando de lugar quando ele entra.
+// Sem JS, o botão é um link para o MP4.
+// O vídeo (public/vsl/), o pôster e meta.json (src/assets/vsl/) são gerados
+// pelo projeto em video/ — ver video/README.md.
+import { Picture } from "astro:assets";
+import poster from "../../assets/vsl/poster.jpg";
+import meta from "../../assets/vsl/meta.json";
+import { vslPage } from "../../content/funnel";
+
+const HD = "/vsl/vsl-1080.mp4";
+const SD = "/vsl/vsl-720.mp4";
+const minutes = Math.floor(meta.duration / 60);
+const seconds = Math.round(meta.duration % 60);
+const spoken = `${minutes} min${seconds ? ` e ${seconds} s` : ""}`;
+---
+
+<figure class="vsl">
+  <div class="vsl-frame" data-vsl data-hd={HD} data-sd={SD} data-duration={meta.duration}>
+    <Picture
+      src={poster}
+      formats={["avif", "webp"]}
+      widths={[640, 960, 1280, 1600, 1920]}
+      sizes="(min-width: 68rem) 62rem, calc(100vw - 2 * var(--gutter))"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      class="vsl-poster"
+    />
+    <a class="vsl-play" href={HD} data-vsl-play aria-label={vslPage.playLabel(spoken)}>
+      <span class="vsl-play-text" aria-hidden="true">
+        <span class="vsl-play-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.2v11.6a.9.9 0 0 0 1.4.8l9.2-5.8a.9.9 0 0 0 0-1.6l-9.2-5.8A.9.9 0 0 0 9 6.2Z"></path></svg>
+        </span>
+        {vslPage.play}
+        <span class="vsl-time">{meta.label}</span>
+      </span>
+    </a>
+  </div>
+  <figcaption class="vsl-caption">{vslPage.caption}</figcaption>
+</figure>
+
+<script>
+  import { track } from "../../scripts/funnel";
+
+  const frame = document.querySelector<HTMLElement>("[data-vsl]");
+  const play = frame?.querySelector<HTMLAnchorElement>("[data-vsl-play]");
+  let video: HTMLVideoElement | null = null;
+
+  /** Cria o <video> na primeira vez e devolve o mesmo depois. */
+  function ensureVideo(): HTMLVideoElement | null {
+    if (video || !frame) return video;
+    const img = frame.querySelector<HTMLImageElement>("img");
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const small = window.matchMedia("(max-width: 47.99rem)").matches || conn?.saveData;
+
+    video = document.createElement("video");
+    video.className = "vsl-video";
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    if (img?.currentSrc) video.poster = img.currentSrc;
+    video.src = (small ? frame.dataset.sd : frame.dataset.hd) ?? "";
+    video.setAttribute("aria-label", "Demonstração em vídeo");
+    frame.append(video);
+    frame.dataset.state = "video";
+    play?.setAttribute("tabindex", "-1");
+    play?.setAttribute("aria-hidden", "true");
+
+    // Eventos: play, 25/50/75%, fim.
+    let started = false;
+    const marks = new Set<number>();
+    video.addEventListener("play", () => {
+      track("vsl_play", { resumed: started, at: Math.round(video!.currentTime) });
+      started = true;
+    });
+    video.addEventListener("timeupdate", () => {
+      const pct = (video!.currentTime / (video!.duration || Number(frame.dataset.duration) || 1)) * 100;
+      for (const mark of [25, 50, 75]) {
+        if (pct >= mark && !marks.has(mark)) {
+          marks.add(mark);
+          track("vsl_progress", { percent: mark });
+        }
+      }
+    });
+    video.addEventListener("ended", () => track("vsl_complete"));
+    return video;
+  }
+
+  function start(at?: number) {
+    const v = ensureVideo();
+    if (!v) return;
+    if (typeof at === "number") v.currentTime = at;
+    v.play().catch(() => {
+      /* sem autoplay permitido: os controles continuam ali */
+    });
+    v.focus({ preventScroll: true });
+  }
+
+  play?.addEventListener("click", (event) => {
+    event.preventDefault();
+    start();
+  });
+
+  // Capítulos: botões com data-vsl-seek="segundos" em qualquer lugar da página.
+  document.querySelectorAll<HTMLButtonElement>("[data-vsl-seek]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const at = Number(button.dataset.vslSeek);
+      track("vsl_chapter_click", { chapter: button.dataset.vslChapter, start: at });
+      frame?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      start(at);
+    });
+  });
+</script>

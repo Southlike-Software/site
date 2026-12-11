@@ -1,0 +1,45 @@
+{
+  "duration": 141.83,
+  "label": "2:22",
+  "voice": "elevenlabs cjVigY5qzO86Huf0OWal eleven_multilingual_v2",
+  "provider": "elevenlabs",
+  "chapters": [
+    {
+      "start": 0,
+      "label": "0:00",
+      "title": "Onde a venda se perde"
+    },
+    {
+      "start": 25.4,
+      "label": "0:25",
+      "title": "O agente e as integrações"
+    },
+    {
+      "start": 40.4,
+      "label": "0:40",
+      "title": "Atendimento e upsell com o roteiro do comercial"
+    },
+    {
+      "start": 77.2,
+      "label": "1:17",
+      "title": "Carrinho abandonado e recuperado"
+    },
+    {
+      "start": 108.5,
+      "label": "1:48",
+      "title": "Como a Southlike trabalha"
+    }
+  ],
+  "transcript": [
+    "São 22h40. Alguém acabou de perguntar se o seu produto tem no tamanho dela. Ela quer comprar agora. E a sua equipe só vai ver a mensagem amanhã.",
+    "Você pagou para esse cliente chegar: anúncio, conteúdo, indicação. Mas a venda se perde no caminho. A mensagem fica sem resposta. O carrinho fica parado. E quem atende passa o dia copiando conversa para o sistema, em vez de vender.",
+    "A Southlike constrói um agente de IA que atende no WhatsApp, segue os roteiros de venda que a sua equipe já usa e trabalha ligado aos sistemas da empresa. Veja um exemplo, do começo ao fim. A loja e os dados são fictícios.",
+    "A Carla pergunta pelo tênis no 38. Antes de responder, o agente consulta o estoque no ERP. Tem. E a resposta chega em segundos, com o que ela precisa para decidir.",
+    "Agora entra o roteiro do seu comercial. Quem leva esse tênis costuma levar a meia de corrida, e o roteiro manda oferecer o kit. O agente oferece como o seu melhor vendedor faria: uma vez, com um motivo, sem empurrar.",
+    "Ela aceita. Por baixo, sem ninguém da equipe tocar em nada, o negócio é criado no CRM com o resumo da conversa, o link de pagamento é gerado e um acompanhamento fica agendado, caso ela não termine a compra.",
+    "E ela não termina. Abre o checkout e para no frete. Quarenta minutos depois, o agente volta à conversa com o roteiro de recuperação: lembra o que ficou no carrinho e pergunta o que travou. Ela diz que ficou na dúvida do frete. O agente confere a regra da loja, explica e manda o link de novo.",
+    "Pagamento aprovado. O pedido entra no ERP, o negócio vira ganho no CRM e o pós-venda já fica programado. E se a conversa sair do roteiro, o agente passa para a sua equipe, com o histórico completo.",
+    "Cada operação tem as suas ferramentas e os seus roteiros. Por isso a gente não vende robô pronto. Primeiro, uma conversa de 30 minutos, sem custo. Depois, um diagnóstico com escopo, prazo e valor fechados. Aí construímos, integramos e colocamos no ar com a sua equipe.",
+    "Mensalidade fixa, sem cobrança por conversa ou por venda, e garantia de 30 dias. Se fizer sentido para você, responda algumas perguntas rápidas aqui embaixo e escolha um horário para conversar com a gente."
+  ]
+}

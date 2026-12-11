@@ -50,7 +50,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/obrigado'),
+      // Etapas 2 a 4 do funil são noindex: só a página do vídeo entra.
+      filter: (page) => !page.includes('/obrigado') && !page.includes('/demonstracao/'),
       serialize(item) {
         const slug = item.url.match(/\/blog\/([^/]+)$/)?.[1];
         if (slug && blogLastmod[slug]) item.lastmod = new Date(blogLastmod[slug]).toISOString();

@@ -15,7 +15,10 @@ const track = (event: string, props?: Record<string, unknown>) => {
   }
 };
 
-const digitsOf = (value: string) => value.replace(/\D/g, "");
+/** sessionStorage: nome de quem acabou de enviar o formulário (usado em /demonstracao/agendar). */
+export const LEAD_NAME_KEY = "lead-nome";
+
+const digitsOf =(value: string) => value.replace(/\D/g, "");
 
 /** Aceita DDD + número (10 ou 11 dígitos), com ou sem o 55 na frente. */
 export function isValidPhone(value: string): boolean {
@@ -168,6 +171,13 @@ function setupForm(form: HTMLFormElement) {
 
       if (response.ok && body?.ok) {
         track("lead_submitted", { source: "contact_form", form: form.dataset.formId });
+        // A página seguinte do funil cumprimenta pelo nome e preenche a agenda.
+        try {
+          const name = (form.elements.namedItem("name") as HTMLInputElement | null)?.value.trim();
+          if (name) sessionStorage.setItem(LEAD_NAME_KEY, name.slice(0, 80));
+        } catch {
+          /* sem armazenamento: a próxima página só não personaliza */
+        }
         location.assign(body.redirect || form.dataset.thanks || "/obrigado");
         return;
       }

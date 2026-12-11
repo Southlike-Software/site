@@ -1,0 +1,147 @@
+---
+// Agenda do Cal.com dentro da página, carregada só quando a pessoa pede (o
+// script do Cal.com tem centenas de KB e cookies de terceiros). Marcou → vai
+// para a confirmação. Sem JS, ou se a agenda não carregar, o link abre o Cal.com.
+import { CAL_LINK, CAL_URL, FUNNEL } from "../../config/site";
+import { agendarPage } from "../../content/funnel";
+---
+
+<div
+  class="book"
+  data-book
+  data-cal-link={CAL_LINK}
+  data-done={FUNNEL.done}
+  data-msg-loading={agendarPage.loading}
+  data-msg-failed={agendarPage.failed}
+>
+  <div class="book-start" data-book-start>
+    <h2 class="h3">{agendarPage.panelTitle}</h2>
+    <p class="muted">{agendarPage.panelText}</p>
+    <button class="btn btn--primary book-open" type="button" data-book-open>
+      {agendarPage.open}
+    </button>
+    <a class="textlink" href={CAL_URL} target="_blank" rel="noopener" data-cta="cal" data-cta-location="funnel-booking">
+      {agendarPage.external}
+    </a>
+  </div>
+  <p class="book-status" data-book-status role="status" hidden></p>
+  <div class="book-embed" id="agenda-embed" data-book-embed hidden></div>
+</div>
+
+<script>
+  import { track } from "../../scripts/funnel";
+  import { LEAD_NAME_KEY } from "../../scripts/lead-form";
+
+  type CalApi = ((...args: unknown[]) => void) & { ns: Record<string, (...args: unknown[]) => void>; loaded?: boolean; q?: unknown[] };
+
+  const root = document.querySelector<HTMLElement>("[data-book]");
+  const openBtn = root?.querySelector<HTMLButtonElement>("[data-book-open]");
+  const status = root?.querySelector<HTMLElement>("[data-book-status]");
+  const embed = root?.querySelector<HTMLElement>("[data-book-embed]");
+  const start = root?.querySelector<HTMLElement>("[data-book-start]");
+  const NS = "funil";
+
+  if (root && openBtn && status && embed && start) {
+    const say = (text: string) => {
+      status.textContent = text;
+      status.hidden = !text;
+    };
+
+    // Snippet oficial do embed do Cal.com (app.cal.com/embed/embed.js), em TS.
+    // Só roda no clique: até lá nenhum byte do Cal.com é baixado.
+    const loadCal = (): CalApi => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const w = window as any;
+      if (!w.Cal) {
+        const push = (target: { q: unknown[] }, args: unknown) => target.q.push(args);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const cal: any = function (...args: unknown[]) {
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            const script = document.createElement("script");
+            script.src = "https://app.cal.com/embed/embed.js";
+            script.onerror = () => fail();
+            document.head.appendChild(script);
+            cal.loaded = true;
+          }
+          if (args[0] === "init") {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const api: any = function (...a: unknown[]) {
+              push(api, a);
+            };
+            api.q = [];
+            const namespace = args[1];
+            if (typeof namespace === "string") {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              push(cal.ns[namespace], args);
+              push(cal, ["initNamespace", namespace]);
+            } else push(cal, args);
+            return;
+          }
+          push(cal, args);
+        };
+        w.Cal = cal;
+      }
+      return w.Cal as CalApi;
+    };
+
+    let ready = false;
+    let done = false;
+    let timer = 0;
+
+    const fail = () => {
+      if (ready) return;
+      track("booking_widget_failed");
+      embed.hidden = true;
+      start.hidden = false;
+      openBtn.hidden = true;
+      say(root.dataset.msgFailed ?? "");
+    };
+
+    openBtn.addEventListener("click", () => {
+      track("booking_widget_opened");
+      openBtn.disabled = true;
+      say(root.dataset.msgLoading ?? "");
+      start.hidden = true;
+      embed.hidden = false;
+
+      const dark =
+        document.documentElement.dataset.theme === "dark" ||
+        (!document.documentElement.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      let name = "";
+      try {
+        name = sessionStorage.getItem(LEAD_NAME_KEY) ?? "";
+      } catch {
+        /* sem armazenamento */
+      }
+
+      const Cal = loadCal();
+      Cal("init", NS, { origin: "https://app.cal.com" });
+      const cal = Cal.ns[NS];
+      cal("inline", {
+        elementOrSelector: "#agenda-embed",
+        calLink: root.dataset.calLink,
+        config: { layout: "month_view", theme: dark ? "dark" : "light", ...(name ? { name } : {}) },
+      });
+      cal("ui", { layout: "month_view", theme: dark ? "dark" : "light", hideEventTypeDetails: false, cssVarsPerTheme: { light: { "cal-brand": "#2257f5" }, dark: { "cal-brand": "#6aa6ff" } } });
+      cal("on", {
+        action: "linkReady",
+        callback: () => {
+          ready = true;
+          window.clearTimeout(timer);
+          say("");
+        },
+      });
+      const booked = () => {
+        if (done) return;
+        done = true;
+        track("booking_completed", { via: "embed" });
+        window.setTimeout(() => location.assign(root.dataset.done ?? "/"), 1200);
+      };
+      cal("on", { action: "bookingSuccessfulV2", callback: booked });
+      cal("on", { action: "bookingSuccessful", callback: booked });
+      timer = window.setTimeout(fail, 15000);
+    });
+  }
+</script>

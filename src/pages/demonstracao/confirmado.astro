@@ -1,0 +1,31 @@
+---
+// Funil, fim: conversa marcada pelo embed do Cal.com.
+import { confirmadoPage } from "../../content/funnel";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title={confirmadoPage.seo.title} noindex funnel="confirmado" contact="none" hasForm={false}>
+  <section class="funil-hero funil-hero--page">
+    <div class="wrap funil-col">
+      <h1 class="h1">{confirmadoPage.h1}</h1>
+      <p class="lede">{confirmadoPage.sub}</p>
+    </div>
+  </section>
+
+  <section class="funil-body">
+    <div class="wrap funil-col">
+      <div class="stack">
+        <h2 class="h2">{confirmadoPage.prepTitle}</h2>
+        <ul class="marks marks--big">
+          {confirmadoPage.prep.map((item) => <li>{item}</li>)}
+        </ul>
+        <p><a class="textlink" href="/">{confirmadoPage.back}</a></p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { stepViewed } from "../../scripts/funnel";
+  stepViewed("confirmado");
+</script>

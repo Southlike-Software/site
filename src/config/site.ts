@@ -66,3 +66,14 @@ export const FOOTER_LEGAL: NavLink[] = [{ label: "Política de Privacidade", hre
 export function copyrightLine(year: number = new Date().getFullYear()): string {
   return `© ${year} ${SITE_NAME}. Todos os direitos reservados.`;
 }
+
+/** Funil da demonstração em vídeo: assistir → responder → marcar → confirmado. */
+export const FUNNEL = {
+  vsl: "/demonstracao",
+  form: "/demonstracao/diagnostico",
+  booking: "/demonstracao/agendar",
+  done: "/demonstracao/confirmado",
+} as const;
+
+/** O link da agenda no formato do embed do Cal.com ("usuario" ou "usuario/evento"). */
+export const CAL_LINK = new URL(CAL_URL).pathname.replace(/^\/|\/$/g, "");

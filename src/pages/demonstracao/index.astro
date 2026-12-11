@@ -1,0 +1,124 @@
+---
+// Funil, etapa 1: o VSL. Assistir → responder (diagnostico) → marcar (agendar).
+import meta from "../../assets/vsl/meta.json";
+import poster from "../../assets/vsl/poster.jpg";
+import { ids, pageUrl } from "../../lib/schema";
+import VslPlayer from "../../components/funnel/VslPlayer.astro";
+import { FUNNEL } from "../../config/site";
+import { vslPage } from "../../content/funnel";
+import Layout from "../../layouts/Layout.astro";
+
+const { seo } = vslPage;
+const videoSchema = {
+  "@type": "VideoObject",
+  "@id": `${pageUrl(FUNNEL.vsl)}#video`,
+  name: seo.ogTitle,
+  description: seo.description,
+  thumbnailUrl: pageUrl(poster.src),
+  uploadDate: "2026-12-11",
+  duration: `PT${Math.floor(meta.duration / 60)}M${Math.round(meta.duration % 60)}S`,
+  contentUrl: pageUrl("/vsl/vsl-1080.mp4"),
+  isPartOf: { "@id": ids.webpage(FUNNEL.vsl) },
+  inLanguage: "pt-BR",
+  transcript: meta.transcript.join(" "),
+};
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  breadcrumb={[{ name: "Demonstração", path: FUNNEL.vsl }]}
+  schema={[videoSchema]}
+  funnel="assistir"
+  contact="none"
+  hasForm={false}
+>
+  <section class="funil-hero">
+    <div class="wrap funil-col">
+      <h1 class="h1">{vslPage.h1}</h1>
+      <p class="lede">{vslPage.sub}</p>
+      <VslPlayer />
+      <div class="funil-next">
+        <a class="btn btn--primary btn--big" href={FUNNEL.form} data-cta="funnel-form" data-cta-location="vsl-below-video">
+          {vslPage.cta}
+        </a>
+        <p class="muted small">{vslPage.ctaNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--rule sec--tight" aria-labelledby="capitulos-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="capitulos-titulo">{vslPage.chaptersTitle}</h2>
+      </div>
+      <ol class="chapters">
+        {
+          meta.chapters.map((c) => (
+            <li>
+              <button type="button" class="chapter" data-vsl-seek={c.start} data-vsl-chapter={c.title}>
+                <time class="chapter-time" datetime={`PT${Math.floor(c.start)}S`}>{c.label}</time>
+                <span class="chapter-title">
+                  <span class="sr-only">{vslPage.chapterAction} </span>
+                  {c.title}
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--white" aria-labelledby="mostra-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="mostra-titulo">{vslPage.showsTitle}</h2>
+      </div>
+      <ul class="pairs">
+        {
+          vslPage.shows.map((item) => (
+            <li>
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="exemplo-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="exemplo-titulo">{vslPage.honestyTitle}</h2>
+      </div>
+      <div class="stack">
+        <p class="funil-text">{vslPage.honesty}</p>
+        <details class="transcript">
+          <summary>{vslPage.transcriptTitle}</summary>
+          <div class="transcript-body">
+            {meta.transcript.map((p) => <p>{p}</p>)}
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact on-dark funil-close" aria-labelledby="fechamento-titulo">
+    <div class="wrap funil-close-in">
+      <h2 class="h2" id="fechamento-titulo">{vslPage.closingTitle}</h2>
+      <p>{vslPage.closingText}</p>
+      <a class="btn btn--primary btn--big" href={FUNNEL.form} data-cta="funnel-form" data-cta-location="vsl-closing">
+        {vslPage.cta}
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { stepViewed } from "../../scripts/funnel";
+  stepViewed("assistir");
+</script>

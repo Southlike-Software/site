@@ -5,6 +5,9 @@ import Cta from "../components/tech/Cta.astro";
 import Demo from "../components/tech/Demo.astro";
 import Faq from "../components/tech/Faq.astro";
 import Steps from "../components/tech/Steps.astro";
+import vsl from "../assets/vsl/meta.json";
+import { FUNNEL } from "../config/site";
+import { funnelEntry } from "../content/funnel";
 import Terms from "../components/tech/Terms.astro";
 import { home } from "../content/home";
 import { tidy } from "../design/text";
@@ -28,6 +31,7 @@ const { seo, hero, problem, niches, how, why, integrations, terms, faq, cta } = 
         <h1 class="h1 h1--short">{hero.h1}</h1>
         <p class="lede" set:html={tidy(hero.sub)} />
         <Cta location="hero" />
+        <a class="textlink" href={FUNNEL.vsl} data-cta="vsl" data-cta-location="hero">{funnelEntry.label(vsl.label)}</a>
         <Assure />
       </div>
       <Demo />

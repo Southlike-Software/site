@@ -1,0 +1,2456 @@
+{
+ "provider": "elevenlabs",
+ "voice": "elevenlabs cjVigY5qzO86Huf0OWal eleven_multilingual_v2",
+ "segments": [
+  {
+   "id": "hook",
+   "file": "narration/hook.wav",
+   "duration": 9.243,
+   "pauseAfter": 0.7,
+   "words": [
+    {
+     "text": "São",
+     "start": 0.04,
+     "end": 0.648,
+     "sentence": 0
+    },
+    {
+     "text": "22h40.",
+     "start": 0.648,
+     "end": 1.526,
+     "sentence": 0
+    },
+    {
+     "text": "Alguém",
+     "start": 1.926,
+     "end": 2.251,
+     "sentence": 1
+    },
+    {
+     "text": "acabou",
+     "start": 2.251,
+     "end": 2.576,
+     "sentence": 1
+    },
+    {
+     "text": "de",
+     "start": 2.576,
+     "end": 2.727,
+     "sentence": 1
+    },
+    {
+     "text": "perguntar",
+     "start": 2.727,
+     "end": 3.181,
+     "sentence": 1
+    },
+    {
+     "text": "se",
+     "start": 3.181,
+     "end": 3.333,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 3.333,
+     "end": 3.441,
+     "sentence": 1
+    },
+    {
+     "text": "seu",
+     "start": 3.441,
+     "end": 3.636,
+     "sentence": 1
+    },
+    {
+     "text": "produto",
+     "start": 3.636,
+     "end": 4.004,
+     "sentence": 1
+    },
+    {
+     "text": "tem",
+     "start": 4.004,
+     "end": 4.198,
+     "sentence": 1
+    },
+    {
+     "text": "no",
+     "start": 4.198,
+     "end": 4.35,
+     "sentence": 1
+    },
+    {
+     "text": "tamanho",
+     "start": 4.35,
+     "end": 4.718,
+     "sentence": 1
+    },
+    {
+     "text": "dela.",
+     "start": 4.718,
+     "end": 4.956,
+     "sentence": 1
+    },
+    {
+     "text": "Ela",
+     "start": 5.356,
+     "end": 5.547,
+     "sentence": 2
+    },
+    {
+     "text": "quer",
+     "start": 5.547,
+     "end": 5.781,
+     "sentence": 2
+    },
+    {
+     "text": "comprar",
+     "start": 5.781,
+     "end": 6.143,
+     "sentence": 2
+    },
+    {
+     "text": "agora.",
+     "start": 6.143,
+     "end": 6.42,
+     "sentence": 2
+    },
+    {
+     "text": "E",
+     "start": 6.82,
+     "end": 6.941,
+     "sentence": 3
+    },
+    {
+     "text": "a",
+     "start": 6.941,
+     "end": 7.063,
+     "sentence": 3
+    },
+    {
+     "text": "sua",
+     "start": 7.063,
+     "end": 7.282,
+     "sentence": 3
+    },
+    {
+     "text": "equipe",
+     "start": 7.282,
+     "end": 7.647,
+     "sentence": 3
+    },
+    {
+     "text": "só",
+     "start": 7.647,
+     "end": 7.817,
+     "sentence": 3
+    },
+    {
+     "text": "vai",
+     "start": 7.817,
+     "end": 8.036,
+     "sentence": 3
+    },
+    {
+     "text": "ver",
+     "start": 8.036,
+     "end": 8.254,
+     "sentence": 3
+    },
+    {
+     "text": "a",
+     "start": 8.254,
+     "end": 8.376,
+     "sentence": 3
+    },
+    {
+     "text": "mensagem",
+     "start": 8.376,
+     "end": 8.838,
+     "sentence": 3
+    },
+    {
+     "text": "amanhã.",
+     "start": 8.838,
+     "end": 9.203,
+     "sentence": 3
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "file": "narration/problem.wav",
+   "duration": 14.556,
+   "pauseAfter": 0.7,
+   "words": [
+    {
+     "text": "Você",
+     "start": 0.04,
+     "end": 0.347,
+     "sentence": 0
+    },
+    {
+     "text": "pagou",
+     "start": 0.347,
+     "end": 0.71,
+     "sentence": 0
+    },
+    {
+     "text": "para",
+     "start": 0.71,
+     "end": 1.017,
+     "sentence": 0
+    },
+    {
+     "text": "esse",
+     "start": 1.017,
+     "end": 1.324,
+     "sentence": 0
+    },
+    {
+     "text": "cliente",
+     "start": 1.324,
+     "end": 1.799,
+     "sentence": 0
+    },
+    {
+     "text": "chegar:",
+     "start": 1.799,
+     "end": 2.218,
+     "sentence": 0
+    },
+    {
+     "text": "anúncio,",
+     "start": 2.218,
+     "end": 2.692,
+     "sentence": 0
+    },
+    {
+     "text": "conteúdo,",
+     "start": 2.692,
+     "end": 3.223,
+     "sentence": 0
+    },
+    {
+     "text": "indicação.",
+     "start": 3.223,
+     "end": 3.809,
+     "sentence": 0
+    },
+    {
+     "text": "Mas",
+     "start": 4.209,
+     "end": 4.397,
+     "sentence": 1
+    },
+    {
+     "text": "a",
+     "start": 4.397,
+     "end": 4.501,
+     "sentence": 1
+    },
+    {
+     "text": "venda",
+     "start": 4.501,
+     "end": 4.773,
+     "sentence": 1
+    },
+    {
+     "text": "se",
+     "start": 4.773,
+     "end": 4.919,
+     "sentence": 1
+    },
+    {
+     "text": "perde",
+     "start": 4.919,
+     "end": 5.191,
+     "sentence": 1
+    },
+    {
+     "text": "no",
+     "start": 5.191,
+     "end": 5.337,
+     "sentence": 1
+    },
+    {
+     "text": "caminho.",
+     "start": 5.337,
+     "end": 5.692,
+     "sentence": 1
+    },
+    {
+     "text": "A",
+     "start": 6.092,
+     "end": 6.249,
+     "sentence": 2
+    },
+    {
+     "text": "mensagem",
+     "start": 6.249,
+     "end": 6.845,
+     "sentence": 2
+    },
+    {
+     "text": "fica",
+     "start": 6.845,
+     "end": 7.19,
+     "sentence": 2
+    },
+    {
+     "text": "sem",
+     "start": 7.19,
+     "end": 7.472,
+     "sentence": 2
+    },
+    {
+     "text": "resposta.",
+     "start": 7.472,
+     "end": 8.068,
+     "sentence": 2
+    },
+    {
+     "text": "O",
+     "start": 8.468,
+     "end": 8.589,
+     "sentence": 3
+    },
+    {
+     "text": "carrinho",
+     "start": 8.589,
+     "end": 9.047,
+     "sentence": 3
+    },
+    {
+     "text": "fica",
+     "start": 9.047,
+     "end": 9.313,
+     "sentence": 3
+    },
+    {
+     "text": "parado.",
+     "start": 9.313,
+     "end": 9.675,
+     "sentence": 3
+    },
+    {
+     "text": "E",
+     "start": 10.075,
+     "end": 10.208,
+     "sentence": 4
+    },
+    {
+     "text": "quem",
+     "start": 10.208,
+     "end": 10.5,
+     "sentence": 4
+    },
+    {
+     "text": "atende",
+     "start": 10.5,
+     "end": 10.899,
+     "sentence": 4
+    },
+    {
+     "text": "passa",
+     "start": 10.899,
+     "end": 11.245,
+     "sentence": 4
+    },
+    {
+     "text": "o",
+     "start": 11.245,
+     "end": 11.378,
+     "sentence": 4
+    },
+    {
+     "text": "dia",
+     "start": 11.378,
+     "end": 11.617,
+     "sentence": 4
+    },
+    {
+     "text": "copiando",
+     "start": 11.617,
+     "end": 12.123,
+     "sentence": 4
+    },
+    {
+     "text": "conversa",
+     "start": 12.123,
+     "end": 12.628,
+     "sentence": 4
+    },
+    {
+     "text": "para",
+     "start": 12.628,
+     "end": 12.92,
+     "sentence": 4
+    },
+    {
+     "text": "o",
+     "start": 12.92,
+     "end": 13.053,
+     "sentence": 4
+    },
+    {
+     "text": "sistema,",
+     "start": 13.053,
+     "end": 13.506,
+     "sentence": 4
+    },
+    {
+     "text": "em",
+     "start": 13.506,
+     "end": 13.692,
+     "sentence": 4
+    },
+    {
+     "text": "vez",
+     "start": 13.692,
+     "end": 13.931,
+     "sentence": 4
+    },
+    {
+     "text": "de",
+     "start": 13.931,
+     "end": 14.117,
+     "sentence": 4
+    },
+    {
+     "text": "vender.",
+     "start": 14.117,
+     "end": 14.516,
+     "sentence": 4
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "file": "narration/intro.wav",
+   "duration": 14.389,
+   "pauseAfter": 0.6,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.04,
+     "end": 0.19,
+     "sentence": 0
+    },
+    {
+     "text": "Southlike",
+     "start": 0.19,
+     "end": 0.822,
+     "sentence": 0
+    },
+    {
+     "text": "constrói",
+     "start": 0.822,
+     "end": 1.393,
+     "sentence": 0
+    },
+    {
+     "text": "um",
+     "start": 1.393,
+     "end": 1.603,
+     "sentence": 0
+    },
+    {
+     "text": "agente",
+     "start": 1.603,
+     "end": 2.054,
+     "sentence": 0
+    },
+    {
+     "text": "de",
+     "start": 2.054,
+     "end": 2.265,
+     "sentence": 0
+    },
+    {
+     "text": "IA",
+     "start": 2.265,
+     "end": 2.475,
+     "sentence": 0
+    },
+    {
+     "text": "que",
+     "start": 2.475,
+     "end": 2.746,
+     "sentence": 0
+    },
+    {
+     "text": "atende",
+     "start": 2.746,
+     "end": 3.197,
+     "sentence": 0
+    },
+    {
+     "text": "no",
+     "start": 3.197,
+     "end": 3.407,
+     "sentence": 0
+    },
+    {
+     "text": "WhatsApp,",
+     "start": 3.407,
+     "end": 3.979,
+     "sentence": 0
+    },
+    {
+     "text": "segue",
+     "start": 3.979,
+     "end": 4.37,
+     "sentence": 0
+    },
+    {
+     "text": "os",
+     "start": 4.37,
+     "end": 4.58,
+     "sentence": 0
+    },
+    {
+     "text": "roteiros",
+     "start": 4.58,
+     "end": 5.151,
+     "sentence": 0
+    },
+    {
+     "text": "de",
+     "start": 5.151,
+     "end": 5.362,
+     "sentence": 0
+    },
+    {
+     "text": "venda",
+     "start": 5.362,
+     "end": 5.753,
+     "sentence": 0
+    },
+    {
+     "text": "que",
+     "start": 5.753,
+     "end": 6.023,
+     "sentence": 0
+    },
+    {
+     "text": "a",
+     "start": 6.023,
+     "end": 6.174,
+     "sentence": 0
+    },
+    {
+     "text": "sua",
+     "start": 6.174,
+     "end": 6.444,
+     "sentence": 0
+    },
+    {
+     "text": "equipe",
+     "start": 6.444,
+     "end": 6.895,
+     "sentence": 0
+    },
+    {
+     "text": "já",
+     "start": 6.895,
+     "end": 7.106,
+     "sentence": 0
+    },
+    {
+     "text": "usa",
+     "start": 7.106,
+     "end": 7.376,
+     "sentence": 0
+    },
+    {
+     "text": "e",
+     "start": 7.376,
+     "end": 7.527,
+     "sentence": 0
+    },
+    {
+     "text": "trabalha",
+     "start": 7.527,
+     "end": 8.098,
+     "sentence": 0
+    },
+    {
+     "text": "ligado",
+     "start": 8.098,
+     "end": 8.549,
+     "sentence": 0
+    },
+    {
+     "text": "aos",
+     "start": 8.549,
+     "end": 8.82,
+     "sentence": 0
+    },
+    {
+     "text": "sistemas",
+     "start": 8.82,
+     "end": 9.391,
+     "sentence": 0
+    },
+    {
+     "text": "da",
+     "start": 9.391,
+     "end": 9.601,
+     "sentence": 0
+    },
+    {
+     "text": "empresa.",
+     "start": 9.601,
+     "end": 10.112,
+     "sentence": 0
+    },
+    {
+     "text": "Veja",
+     "start": 10.512,
+     "end": 10.755,
+     "sentence": 1
+    },
+    {
+     "text": "um",
+     "start": 10.755,
+     "end": 10.91,
+     "sentence": 1
+    },
+    {
+     "text": "exemplo,",
+     "start": 10.91,
+     "end": 11.285,
+     "sentence": 1
+    },
+    {
+     "text": "do",
+     "start": 11.285,
+     "end": 11.44,
+     "sentence": 1
+    },
+    {
+     "text": "começo",
+     "start": 11.44,
+     "end": 11.771,
+     "sentence": 1
+    },
+    {
+     "text": "ao",
+     "start": 11.771,
+     "end": 11.926,
+     "sentence": 1
+    },
+    {
+     "text": "fim.",
+     "start": 11.926,
+     "end": 12.125,
+     "sentence": 1
+    },
+    {
+     "text": "A",
+     "start": 12.525,
+     "end": 12.653,
+     "sentence": 2
+    },
+    {
+     "text": "loja",
+     "start": 12.653,
+     "end": 12.936,
+     "sentence": 2
+    },
+    {
+     "text": "e",
+     "start": 12.936,
+     "end": 13.064,
+     "sentence": 2
+    },
+    {
+     "text": "os",
+     "start": 13.064,
+     "end": 13.244,
+     "sentence": 2
+    },
+    {
+     "text": "dados",
+     "start": 13.244,
+     "end": 13.578,
+     "sentence": 2
+    },
+    {
+     "text": "são",
+     "start": 13.578,
+     "end": 13.81,
+     "sentence": 2
+    },
+    {
+     "text": "fictícios.",
+     "start": 13.81,
+     "end": 14.349,
+     "sentence": 2
+    }
+   ]
+  },
+  {
+   "id": "inbound",
+   "file": "narration/inbound.wav",
+   "duration": 11.103,
+   "pauseAfter": 0.4,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.04,
+     "end": 0.197,
+     "sentence": 0
+    },
+    {
+     "text": "Carla",
+     "start": 0.197,
+     "end": 0.607,
+     "sentence": 0
+    },
+    {
+     "text": "pergunta",
+     "start": 0.607,
+     "end": 1.205,
+     "sentence": 0
+    },
+    {
+     "text": "pelo",
+     "start": 1.205,
+     "end": 1.552,
+     "sentence": 0
+    },
+    {
+     "text": "tênis",
+     "start": 1.552,
+     "end": 1.961,
+     "sentence": 0
+    },
+    {
+     "text": "no",
+     "start": 1.961,
+     "end": 2.182,
+     "sentence": 0
+    },
+    {
+     "text": "38.",
+     "start": 2.182,
+     "end": 2.402,
+     "sentence": 0
+    },
+    {
+     "text": "Antes",
+     "start": 2.802,
+     "end": 3.136,
+     "sentence": 1
+    },
+    {
+     "text": "de",
+     "start": 3.136,
+     "end": 3.316,
+     "sentence": 1
+    },
+    {
+     "text": "responder,",
+     "start": 3.316,
+     "end": 3.855,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 3.855,
+     "end": 3.984,
+     "sentence": 1
+    },
+    {
+     "text": "agente",
+     "start": 3.984,
+     "end": 4.369,
+     "sentence": 1
+    },
+    {
+     "text": "consulta",
+     "start": 4.369,
+     "end": 4.857,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 4.857,
+     "end": 4.986,
+     "sentence": 1
+    },
+    {
+     "text": "estoque",
+     "start": 4.986,
+     "end": 5.422,
+     "sentence": 1
+    },
+    {
+     "text": "no",
+     "start": 5.422,
+     "end": 5.602,
+     "sentence": 1
+    },
+    {
+     "text": "ERP.",
+     "start": 5.602,
+     "end": 5.833,
+     "sentence": 1
+    },
+    {
+     "text": "Tem.",
+     "start": 6.233,
+     "end": 6.409,
+     "sentence": 2
+    },
+    {
+     "text": "E",
+     "start": 6.809,
+     "end": 6.956,
+     "sentence": 3
+    },
+    {
+     "text": "a",
+     "start": 6.956,
+     "end": 7.102,
+     "sentence": 3
+    },
+    {
+     "text": "resposta",
+     "start": 7.102,
+     "end": 7.66,
+     "sentence": 3
+    },
+    {
+     "text": "chega",
+     "start": 7.66,
+     "end": 8.041,
+     "sentence": 3
+    },
+    {
+     "text": "em",
+     "start": 8.041,
+     "end": 8.247,
+     "sentence": 3
+    },
+    {
+     "text": "segundos,",
+     "start": 8.247,
+     "end": 8.804,
+     "sentence": 3
+    },
+    {
+     "text": "com",
+     "start": 8.804,
+     "end": 9.068,
+     "sentence": 3
+    },
+    {
+     "text": "o",
+     "start": 9.068,
+     "end": 9.215,
+     "sentence": 3
+    },
+    {
+     "text": "que",
+     "start": 9.215,
+     "end": 9.479,
+     "sentence": 3
+    },
+    {
+     "text": "ela",
+     "start": 9.479,
+     "end": 9.743,
+     "sentence": 3
+    },
+    {
+     "text": "precisa",
+     "start": 9.743,
+     "end": 10.242,
+     "sentence": 3
+    },
+    {
+     "text": "para",
+     "start": 10.242,
+     "end": 10.564,
+     "sentence": 3
+    },
+    {
+     "text": "decidir.",
+     "start": 10.564,
+     "end": 11.063,
+     "sentence": 3
+    }
+   ]
+  },
+  {
+   "id": "upsell",
+   "file": "narration/upsell.wav",
+   "duration": 12.324,
+   "pauseAfter": 0.4,
+   "words": [
+    {
+     "text": "Agora",
+     "start": 0.04,
+     "end": 0.31,
+     "sentence": 0
+    },
+    {
+     "text": "entra",
+     "start": 0.31,
+     "end": 0.58,
+     "sentence": 0
+    },
+    {
+     "text": "o",
+     "start": 0.58,
+     "end": 0.684,
+     "sentence": 0
+    },
+    {
+     "text": "roteiro",
+     "start": 0.684,
+     "end": 1.037,
+     "sentence": 0
+    },
+    {
+     "text": "do",
+     "start": 1.037,
+     "end": 1.182,
+     "sentence": 0
+    },
+    {
+     "text": "seu",
+     "start": 1.182,
+     "end": 1.369,
+     "sentence": 0
+    },
+    {
+     "text": "comercial.",
+     "start": 1.369,
+     "end": 1.805,
+     "sentence": 0
+    },
+    {
+     "text": "Quem",
+     "start": 2.205,
+     "end": 2.463,
+     "sentence": 1
+    },
+    {
+     "text": "leva",
+     "start": 2.463,
+     "end": 2.721,
+     "sentence": 1
+    },
+    {
+     "text": "esse",
+     "start": 2.721,
+     "end": 2.978,
+     "sentence": 1
+    },
+    {
+     "text": "tênis",
+     "start": 2.978,
+     "end": 3.283,
+     "sentence": 1
+    },
+    {
+     "text": "costuma",
+     "start": 3.283,
+     "end": 3.681,
+     "sentence": 1
+    },
+    {
+     "text": "levar",
+     "start": 3.681,
+     "end": 3.986,
+     "sentence": 1
+    },
+    {
+     "text": "a",
+     "start": 3.986,
+     "end": 4.103,
+     "sentence": 1
+    },
+    {
+     "text": "meia",
+     "start": 4.103,
+     "end": 4.361,
+     "sentence": 1
+    },
+    {
+     "text": "de",
+     "start": 4.361,
+     "end": 4.525,
+     "sentence": 1
+    },
+    {
+     "text": "corrida,",
+     "start": 4.525,
+     "end": 4.923,
+     "sentence": 1
+    },
+    {
+     "text": "e",
+     "start": 4.923,
+     "end": 5.041,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 5.041,
+     "end": 5.158,
+     "sentence": 1
+    },
+    {
+     "text": "roteiro",
+     "start": 5.158,
+     "end": 5.556,
+     "sentence": 1
+    },
+    {
+     "text": "manda",
+     "start": 5.556,
+     "end": 5.861,
+     "sentence": 1
+    },
+    {
+     "text": "oferecer",
+     "start": 5.861,
+     "end": 6.306,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 6.306,
+     "end": 6.423,
+     "sentence": 1
+    },
+    {
+     "text": "kit.",
+     "start": 6.423,
+     "end": 6.634,
+     "sentence": 1
+    },
+    {
+     "text": "O",
+     "start": 7.034,
+     "end": 7.175,
+     "sentence": 2
+    },
+    {
+     "text": "agente",
+     "start": 7.175,
+     "end": 7.599,
+     "sentence": 2
+    },
+    {
+     "text": "oferece",
+     "start": 7.599,
+     "end": 8.078,
+     "sentence": 2
+    },
+    {
+     "text": "como",
+     "start": 8.078,
+     "end": 8.389,
+     "sentence": 2
+    },
+    {
+     "text": "o",
+     "start": 8.389,
+     "end": 8.53,
+     "sentence": 2
+    },
+    {
+     "text": "seu",
+     "start": 8.53,
+     "end": 8.784,
+     "sentence": 2
+    },
+    {
+     "text": "melhor",
+     "start": 8.784,
+     "end": 9.207,
+     "sentence": 2
+    },
+    {
+     "text": "vendedor",
+     "start": 9.207,
+     "end": 9.744,
+     "sentence": 2
+    },
+    {
+     "text": "faria:",
+     "start": 9.744,
+     "end": 10.11,
+     "sentence": 2
+    },
+    {
+     "text": "uma",
+     "start": 10.11,
+     "end": 10.364,
+     "sentence": 2
+    },
+    {
+     "text": "vez,",
+     "start": 10.364,
+     "end": 10.618,
+     "sentence": 2
+    },
+    {
+     "text": "com",
+     "start": 10.618,
+     "end": 10.872,
+     "sentence": 2
+    },
+    {
+     "text": "um",
+     "start": 10.872,
+     "end": 11.07,
+     "sentence": 2
+    },
+    {
+     "text": "motivo,",
+     "start": 11.07,
+     "end": 11.493,
+     "sentence": 2
+    },
+    {
+     "text": "sem",
+     "start": 11.493,
+     "end": 11.747,
+     "sentence": 2
+    },
+    {
+     "text": "empurrar.",
+     "start": 11.747,
+     "end": 12.284,
+     "sentence": 2
+    }
+   ]
+  },
+  {
+   "id": "hood",
+   "file": "narration/hood.wav",
+   "duration": 12.09,
+   "pauseAfter": 0.5,
+   "words": [
+    {
+     "text": "Ela",
+     "start": 0.04,
+     "end": 0.26,
+     "sentence": 0
+    },
+    {
+     "text": "aceita.",
+     "start": 0.26,
+     "end": 0.626,
+     "sentence": 0
+    },
+    {
+     "text": "Por",
+     "start": 1.026,
+     "end": 1.264,
+     "sentence": 1
+    },
+    {
+     "text": "baixo,",
+     "start": 1.264,
+     "end": 1.608,
+     "sentence": 1
+    },
+    {
+     "text": "sem",
+     "start": 1.608,
+     "end": 1.846,
+     "sentence": 1
+    },
+    {
+     "text": "ninguém",
+     "start": 1.846,
+     "end": 2.295,
+     "sentence": 1
+    },
+    {
+     "text": "da",
+     "start": 2.295,
+     "end": 2.48,
+     "sentence": 1
+    },
+    {
+     "text": "equipe",
+     "start": 2.48,
+     "end": 2.877,
+     "sentence": 1
+    },
+    {
+     "text": "tocar",
+     "start": 2.877,
+     "end": 3.221,
+     "sentence": 1
+    },
+    {
+     "text": "em",
+     "start": 3.221,
+     "end": 3.406,
+     "sentence": 1
+    },
+    {
+     "text": "nada,",
+     "start": 3.406,
+     "end": 3.696,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 3.696,
+     "end": 3.829,
+     "sentence": 1
+    },
+    {
+     "text": "negócio",
+     "start": 3.829,
+     "end": 4.278,
+     "sentence": 1
+    },
+    {
+     "text": "é",
+     "start": 4.278,
+     "end": 4.41,
+     "sentence": 1
+    },
+    {
+     "text": "criado",
+     "start": 4.41,
+     "end": 4.807,
+     "sentence": 1
+    },
+    {
+     "text": "no",
+     "start": 4.807,
+     "end": 4.992,
+     "sentence": 1
+    },
+    {
+     "text": "CRM",
+     "start": 4.992,
+     "end": 5.23,
+     "sentence": 1
+    },
+    {
+     "text": "com",
+     "start": 5.23,
+     "end": 5.468,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 5.468,
+     "end": 5.6,
+     "sentence": 1
+    },
+    {
+     "text": "resumo",
+     "start": 5.6,
+     "end": 5.996,
+     "sentence": 1
+    },
+    {
+     "text": "da",
+     "start": 5.996,
+     "end": 6.181,
+     "sentence": 1
+    },
+    {
+     "text": "conversa,",
+     "start": 6.181,
+     "end": 6.684,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 6.684,
+     "end": 6.816,
+     "sentence": 1
+    },
+    {
+     "text": "link",
+     "start": 6.816,
+     "end": 7.107,
+     "sentence": 1
+    },
+    {
+     "text": "de",
+     "start": 7.107,
+     "end": 7.292,
+     "sentence": 1
+    },
+    {
+     "text": "pagamento",
+     "start": 7.292,
+     "end": 7.847,
+     "sentence": 1
+    },
+    {
+     "text": "é",
+     "start": 7.847,
+     "end": 7.979,
+     "sentence": 1
+    },
+    {
+     "text": "gerado",
+     "start": 7.979,
+     "end": 8.376,
+     "sentence": 1
+    },
+    {
+     "text": "e",
+     "start": 8.376,
+     "end": 8.508,
+     "sentence": 1
+    },
+    {
+     "text": "um",
+     "start": 8.508,
+     "end": 8.693,
+     "sentence": 1
+    },
+    {
+     "text": "acompanhamento",
+     "start": 8.693,
+     "end": 9.512,
+     "sentence": 1
+    },
+    {
+     "text": "fica",
+     "start": 9.512,
+     "end": 9.803,
+     "sentence": 1
+    },
+    {
+     "text": "agendado,",
+     "start": 9.803,
+     "end": 10.306,
+     "sentence": 1
+    },
+    {
+     "text": "caso",
+     "start": 10.306,
+     "end": 10.596,
+     "sentence": 1
+    },
+    {
+     "text": "ela",
+     "start": 10.596,
+     "end": 10.834,
+     "sentence": 1
+    },
+    {
+     "text": "não",
+     "start": 10.834,
+     "end": 11.072,
+     "sentence": 1
+    },
+    {
+     "text": "termine",
+     "start": 11.072,
+     "end": 11.522,
+     "sentence": 1
+    },
+    {
+     "text": "a",
+     "start": 11.522,
+     "end": 11.654,
+     "sentence": 1
+    },
+    {
+     "text": "compra.",
+     "start": 11.654,
+     "end": 12.05,
+     "sentence": 1
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "file": "narration/recovery.wav",
+   "duration": 18.087,
+   "pauseAfter": 0.4,
+   "words": [
+    {
+     "text": "E",
+     "start": 0.04,
+     "end": 0.145,
+     "sentence": 0
+    },
+    {
+     "text": "ela",
+     "start": 0.145,
+     "end": 0.334,
+     "sentence": 0
+    },
+    {
+     "text": "não",
+     "start": 0.334,
+     "end": 0.524,
+     "sentence": 0
+    },
+    {
+     "text": "termina.",
+     "start": 0.524,
+     "end": 0.881,
+     "sentence": 0
+    },
+    {
+     "text": "Abre",
+     "start": 1.281,
+     "end": 1.659,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 1.659,
+     "end": 1.831,
+     "sentence": 1
+    },
+    {
+     "text": "checkout",
+     "start": 1.831,
+     "end": 2.484,
+     "sentence": 1
+    },
+    {
+     "text": "e",
+     "start": 2.484,
+     "end": 2.656,
+     "sentence": 1
+    },
+    {
+     "text": "para",
+     "start": 2.656,
+     "end": 3.034,
+     "sentence": 1
+    },
+    {
+     "text": "no",
+     "start": 3.034,
+     "end": 3.275,
+     "sentence": 1
+    },
+    {
+     "text": "frete.",
+     "start": 3.275,
+     "end": 3.722,
+     "sentence": 1
+    },
+    {
+     "text": "Quarenta",
+     "start": 4.122,
+     "end": 4.662,
+     "sentence": 2
+    },
+    {
+     "text": "minutos",
+     "start": 4.662,
+     "end": 5.146,
+     "sentence": 2
+    },
+    {
+     "text": "depois,",
+     "start": 5.146,
+     "end": 5.573,
+     "sentence": 2
+    },
+    {
+     "text": "o",
+     "start": 5.573,
+     "end": 5.715,
+     "sentence": 2
+    },
+    {
+     "text": "agente",
+     "start": 5.715,
+     "end": 6.142,
+     "sentence": 2
+    },
+    {
+     "text": "volta",
+     "start": 6.142,
+     "end": 6.512,
+     "sentence": 2
+    },
+    {
+     "text": "à",
+     "start": 6.512,
+     "end": 6.654,
+     "sentence": 2
+    },
+    {
+     "text": "conversa",
+     "start": 6.654,
+     "end": 7.195,
+     "sentence": 2
+    },
+    {
+     "text": "com",
+     "start": 7.195,
+     "end": 7.451,
+     "sentence": 2
+    },
+    {
+     "text": "o",
+     "start": 7.451,
+     "end": 7.593,
+     "sentence": 2
+    },
+    {
+     "text": "roteiro",
+     "start": 7.593,
+     "end": 8.077,
+     "sentence": 2
+    },
+    {
+     "text": "de",
+     "start": 8.077,
+     "end": 8.276,
+     "sentence": 2
+    },
+    {
+     "text": "recuperação:",
+     "start": 8.276,
+     "end": 8.988,
+     "sentence": 2
+    },
+    {
+     "text": "lembra",
+     "start": 8.988,
+     "end": 9.415,
+     "sentence": 2
+    },
+    {
+     "text": "o",
+     "start": 9.415,
+     "end": 9.557,
+     "sentence": 2
+    },
+    {
+     "text": "que",
+     "start": 9.557,
+     "end": 9.813,
+     "sentence": 2
+    },
+    {
+     "text": "ficou",
+     "start": 9.813,
+     "end": 10.183,
+     "sentence": 2
+    },
+    {
+     "text": "no",
+     "start": 10.183,
+     "end": 10.382,
+     "sentence": 2
+    },
+    {
+     "text": "carrinho",
+     "start": 10.382,
+     "end": 10.923,
+     "sentence": 2
+    },
+    {
+     "text": "e",
+     "start": 10.923,
+     "end": 11.065,
+     "sentence": 2
+    },
+    {
+     "text": "pergunta",
+     "start": 11.065,
+     "end": 11.606,
+     "sentence": 2
+    },
+    {
+     "text": "o",
+     "start": 11.606,
+     "end": 11.748,
+     "sentence": 2
+    },
+    {
+     "text": "que",
+     "start": 11.748,
+     "end": 12.004,
+     "sentence": 2
+    },
+    {
+     "text": "travou.",
+     "start": 12.004,
+     "end": 12.431,
+     "sentence": 2
+    },
+    {
+     "text": "Ela",
+     "start": 12.831,
+     "end": 13.015,
+     "sentence": 3
+    },
+    {
+     "text": "diz",
+     "start": 13.015,
+     "end": 13.2,
+     "sentence": 3
+    },
+    {
+     "text": "que",
+     "start": 13.2,
+     "end": 13.384,
+     "sentence": 3
+    },
+    {
+     "text": "ficou",
+     "start": 13.384,
+     "end": 13.65,
+     "sentence": 3
+    },
+    {
+     "text": "na",
+     "start": 13.65,
+     "end": 13.794,
+     "sentence": 3
+    },
+    {
+     "text": "dúvida",
+     "start": 13.794,
+     "end": 14.101,
+     "sentence": 3
+    },
+    {
+     "text": "do",
+     "start": 14.101,
+     "end": 14.244,
+     "sentence": 3
+    },
+    {
+     "text": "frete.",
+     "start": 14.244,
+     "end": 14.511,
+     "sentence": 3
+    },
+    {
+     "text": "O",
+     "start": 14.911,
+     "end": 15.021,
+     "sentence": 4
+    },
+    {
+     "text": "agente",
+     "start": 15.021,
+     "end": 15.352,
+     "sentence": 4
+    },
+    {
+     "text": "confere",
+     "start": 15.352,
+     "end": 15.728,
+     "sentence": 4
+    },
+    {
+     "text": "a",
+     "start": 15.728,
+     "end": 15.838,
+     "sentence": 4
+    },
+    {
+     "text": "regra",
+     "start": 15.838,
+     "end": 16.125,
+     "sentence": 4
+    },
+    {
+     "text": "da",
+     "start": 16.125,
+     "end": 16.28,
+     "sentence": 4
+    },
+    {
+     "text": "loja,",
+     "start": 16.28,
+     "end": 16.523,
+     "sentence": 4
+    },
+    {
+     "text": "explica",
+     "start": 16.523,
+     "end": 16.898,
+     "sentence": 4
+    },
+    {
+     "text": "e",
+     "start": 16.898,
+     "end": 17.009,
+     "sentence": 4
+    },
+    {
+     "text": "manda",
+     "start": 17.009,
+     "end": 17.296,
+     "sentence": 4
+    },
+    {
+     "text": "o",
+     "start": 17.296,
+     "end": 17.406,
+     "sentence": 4
+    },
+    {
+     "text": "link",
+     "start": 17.406,
+     "end": 17.649,
+     "sentence": 4
+    },
+    {
+     "text": "de",
+     "start": 17.649,
+     "end": 17.804,
+     "sentence": 4
+    },
+    {
+     "text": "novo.",
+     "start": 17.804,
+     "end": 18.047,
+     "sentence": 4
+    }
+   ]
+  },
+  {
+   "id": "won",
+   "file": "narration/won.wav",
+   "duration": 11.999,
+   "pauseAfter": 0.8,
+   "words": [
+    {
+     "text": "Pagamento",
+     "start": 0.04,
+     "end": 0.48,
+     "sentence": 0
+    },
+    {
+     "text": "aprovado.",
+     "start": 0.48,
+     "end": 0.879,
+     "sentence": 0
+    },
+    {
+     "text": "O",
+     "start": 1.279,
+     "end": 1.414,
+     "sentence": 1
+    },
+    {
+     "text": "pedido",
+     "start": 1.414,
+     "end": 1.821,
+     "sentence": 1
+    },
+    {
+     "text": "entra",
+     "start": 1.821,
+     "end": 2.173,
+     "sentence": 1
+    },
+    {
+     "text": "no",
+     "start": 2.173,
+     "end": 2.363,
+     "sentence": 1
+    },
+    {
+     "text": "ERP,",
+     "start": 2.363,
+     "end": 2.607,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 2.607,
+     "end": 2.742,
+     "sentence": 1
+    },
+    {
+     "text": "negócio",
+     "start": 2.742,
+     "end": 3.203,
+     "sentence": 1
+    },
+    {
+     "text": "vira",
+     "start": 3.203,
+     "end": 3.501,
+     "sentence": 1
+    },
+    {
+     "text": "ganho",
+     "start": 3.501,
+     "end": 3.854,
+     "sentence": 1
+    },
+    {
+     "text": "no",
+     "start": 3.854,
+     "end": 4.043,
+     "sentence": 1
+    },
+    {
+     "text": "CRM",
+     "start": 4.043,
+     "end": 4.287,
+     "sentence": 1
+    },
+    {
+     "text": "e",
+     "start": 4.287,
+     "end": 4.423,
+     "sentence": 1
+    },
+    {
+     "text": "o",
+     "start": 4.423,
+     "end": 4.558,
+     "sentence": 1
+    },
+    {
+     "text": "pós-venda",
+     "start": 4.558,
+     "end": 5.073,
+     "sentence": 1
+    },
+    {
+     "text": "já",
+     "start": 5.073,
+     "end": 5.263,
+     "sentence": 1
+    },
+    {
+     "text": "fica",
+     "start": 5.263,
+     "end": 5.561,
+     "sentence": 1
+    },
+    {
+     "text": "programado.",
+     "start": 5.561,
+     "end": 6.185,
+     "sentence": 1
+    },
+    {
+     "text": "E",
+     "start": 6.585,
+     "end": 6.72,
+     "sentence": 2
+    },
+    {
+     "text": "se",
+     "start": 6.72,
+     "end": 6.91,
+     "sentence": 2
+    },
+    {
+     "text": "a",
+     "start": 6.91,
+     "end": 7.046,
+     "sentence": 2
+    },
+    {
+     "text": "conversa",
+     "start": 7.046,
+     "end": 7.562,
+     "sentence": 2
+    },
+    {
+     "text": "sair",
+     "start": 7.562,
+     "end": 7.86,
+     "sentence": 2
+    },
+    {
+     "text": "do",
+     "start": 7.86,
+     "end": 8.05,
+     "sentence": 2
+    },
+    {
+     "text": "roteiro,",
+     "start": 8.05,
+     "end": 8.512,
+     "sentence": 2
+    },
+    {
+     "text": "o",
+     "start": 8.512,
+     "end": 8.647,
+     "sentence": 2
+    },
+    {
+     "text": "agente",
+     "start": 8.647,
+     "end": 9.055,
+     "sentence": 2
+    },
+    {
+     "text": "passa",
+     "start": 9.055,
+     "end": 9.407,
+     "sentence": 2
+    },
+    {
+     "text": "para",
+     "start": 9.407,
+     "end": 9.706,
+     "sentence": 2
+    },
+    {
+     "text": "a",
+     "start": 9.706,
+     "end": 9.842,
+     "sentence": 2
+    },
+    {
+     "text": "sua",
+     "start": 9.842,
+     "end": 10.086,
+     "sentence": 2
+    },
+    {
+     "text": "equipe,",
+     "start": 10.086,
+     "end": 10.493,
+     "sentence": 2
+    },
+    {
+     "text": "com",
+     "start": 10.493,
+     "end": 10.737,
+     "sentence": 2
+    },
+    {
+     "text": "o",
+     "start": 10.737,
+     "end": 10.873,
+     "sentence": 2
+    },
+    {
+     "text": "histórico",
+     "start": 10.873,
+     "end": 11.443,
+     "sentence": 2
+    },
+    {
+     "text": "completo.",
+     "start": 11.443,
+     "end": 11.959,
+     "sentence": 2
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "file": "narration/process.wav",
+   "duration": 17.639,
+   "pauseAfter": 0.6,
+   "words": [
+    {
+     "text": "Cada",
+     "start": 0.04,
+     "end": 0.282,
+     "sentence": 0
+    },
+    {
+     "text": "operação",
+     "start": 0.282,
+     "end": 0.7,
+     "sentence": 0
+    },
+    {
+     "text": "tem",
+     "start": 0.7,
+     "end": 0.898,
+     "sentence": 0
+    },
+    {
+     "text": "as",
+     "start": 0.898,
+     "end": 1.053,
+     "sentence": 0
+    },
+    {
+     "text": "suas",
+     "start": 1.053,
+     "end": 1.295,
+     "sentence": 0
+    },
+    {
+     "text": "ferramentas",
+     "start": 1.295,
+     "end": 1.845,
+     "sentence": 0
+    },
+    {
+     "text": "e",
+     "start": 1.845,
+     "end": 1.955,
+     "sentence": 0
+    },
+    {
+     "text": "os",
+     "start": 1.955,
+     "end": 2.109,
+     "sentence": 0
+    },
+    {
+     "text": "seus",
+     "start": 2.109,
+     "end": 2.351,
+     "sentence": 0
+    },
+    {
+     "text": "roteiros.",
+     "start": 2.351,
+     "end": 2.77,
+     "sentence": 0
+    },
+    {
+     "text": "Por",
+     "start": 3.17,
+     "end": 3.341,
+     "sentence": 1
+    },
+    {
+     "text": "isso",
+     "start": 3.341,
+     "end": 3.551,
+     "sentence": 1
+    },
+    {
+     "text": "a",
+     "start": 3.551,
+     "end": 3.647,
+     "sentence": 1
+    },
+    {
+     "text": "gente",
+     "start": 3.647,
+     "end": 3.895,
+     "sentence": 1
+    },
+    {
+     "text": "não",
+     "start": 3.895,
+     "end": 4.066,
+     "sentence": 1
+    },
+    {
+     "text": "vende",
+     "start": 4.066,
+     "end": 4.315,
+     "sentence": 1
+    },
+    {
+     "text": "robô",
+     "start": 4.315,
+     "end": 4.525,
+     "sentence": 1
+    },
+    {
+     "text": "pronto.",
+     "start": 4.525,
+     "end": 4.811,
+     "sentence": 1
+    },
+    {
+     "text": "Primeiro,",
+     "start": 5.211,
+     "end": 5.768,
+     "sentence": 2
+    },
+    {
+     "text": "uma",
+     "start": 5.768,
+     "end": 6.031,
+     "sentence": 2
+    },
+    {
+     "text": "conversa",
+     "start": 6.031,
+     "end": 6.588,
+     "sentence": 2
+    },
+    {
+     "text": "de",
+     "start": 6.588,
+     "end": 6.793,
+     "sentence": 2
+    },
+    {
+     "text": "30",
+     "start": 6.793,
+     "end": 6.999,
+     "sentence": 2
+    },
+    {
+     "text": "minutos,",
+     "start": 6.999,
+     "end": 7.497,
+     "sentence": 2
+    },
+    {
+     "text": "sem",
+     "start": 7.497,
+     "end": 7.761,
+     "sentence": 2
+    },
+    {
+     "text": "custo.",
+     "start": 7.761,
+     "end": 8.142,
+     "sentence": 2
+    },
+    {
+     "text": "Depois,",
+     "start": 8.542,
+     "end": 9.105,
+     "sentence": 3
+    },
+    {
+     "text": "um",
+     "start": 9.105,
+     "end": 9.368,
+     "sentence": 3
+    },
+    {
+     "text": "diagnóstico",
+     "start": 9.368,
+     "end": 10.307,
+     "sentence": 3
+    },
+    {
+     "text": "com",
+     "start": 10.307,
+     "end": 10.645,
+     "sentence": 3
+    },
+    {
+     "text": "escopo,",
+     "start": 10.645,
+     "end": 11.208,
+     "sentence": 3
+    },
+    {
+     "text": "prazo",
+     "start": 11.208,
+     "end": 11.696,
+     "sentence": 3
+    },
+    {
+     "text": "e",
+     "start": 11.696,
+     "end": 11.884,
+     "sentence": 3
+    },
+    {
+     "text": "valor",
+     "start": 11.884,
+     "end": 12.372,
+     "sentence": 3
+    },
+    {
+     "text": "fechados.",
+     "start": 12.372,
+     "end": 13.086,
+     "sentence": 3
+    },
+    {
+     "text": "Aí",
+     "start": 13.486,
+     "end": 13.702,
+     "sentence": 4
+    },
+    {
+     "text": "construímos,",
+     "start": 13.702,
+     "end": 14.475,
+     "sentence": 4
+    },
+    {
+     "text": "integramos",
+     "start": 14.475,
+     "end": 15.187,
+     "sentence": 4
+    },
+    {
+     "text": "e",
+     "start": 15.187,
+     "end": 15.341,
+     "sentence": 4
+    },
+    {
+     "text": "colocamos",
+     "start": 15.341,
+     "end": 15.991,
+     "sentence": 4
+    },
+    {
+     "text": "no",
+     "start": 15.991,
+     "end": 16.207,
+     "sentence": 4
+    },
+    {
+     "text": "ar",
+     "start": 16.207,
+     "end": 16.424,
+     "sentence": 4
+    },
+    {
+     "text": "com",
+     "start": 16.424,
+     "end": 16.702,
+     "sentence": 4
+    },
+    {
+     "text": "a",
+     "start": 16.702,
+     "end": 16.857,
+     "sentence": 4
+    },
+    {
+     "text": "sua",
+     "start": 16.857,
+     "end": 17.135,
+     "sentence": 4
+    },
+    {
+     "text": "equipe.",
+     "start": 17.135,
+     "end": 17.599,
+     "sentence": 4
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "file": "narration/cta.wav",
+   "duration": 12.776,
+   "pauseAfter": 1.6,
+   "words": [
+    {
+     "text": "Mensalidade",
+     "start": 0.04,
+     "end": 0.838,
+     "sentence": 0
+    },
+    {
+     "text": "fixa,",
+     "start": 0.838,
+     "end": 1.19,
+     "sentence": 0
+    },
+    {
+     "text": "sem",
+     "start": 1.19,
+     "end": 1.477,
+     "sentence": 0
+    },
+    {
+     "text": "cobrança",
+     "start": 1.477,
+     "end": 2.084,
+     "sentence": 0
+    },
+    {
+     "text": "por",
+     "start": 2.084,
+     "end": 2.371,
+     "sentence": 0
+    },
+    {
+     "text": "conversa",
+     "start": 2.371,
+     "end": 2.978,
+     "sentence": 0
+    },
+    {
+     "text": "ou",
+     "start": 2.978,
+     "end": 3.202,
+     "sentence": 0
+    },
+    {
+     "text": "por",
+     "start": 3.202,
+     "end": 3.489,
+     "sentence": 0
+    },
+    {
+     "text": "venda,",
+     "start": 3.489,
+     "end": 3.904,
+     "sentence": 0
+    },
+    {
+     "text": "e",
+     "start": 3.904,
+     "end": 4.064,
+     "sentence": 0
+    },
+    {
+     "text": "garantia",
+     "start": 4.064,
+     "end": 4.671,
+     "sentence": 0
+    },
+    {
+     "text": "de",
+     "start": 4.671,
+     "end": 4.894,
+     "sentence": 0
+    },
+    {
+     "text": "30",
+     "start": 4.894,
+     "end": 5.118,
+     "sentence": 0
+    },
+    {
+     "text": "dias.",
+     "start": 5.118,
+     "end": 5.469,
+     "sentence": 0
+    },
+    {
+     "text": "Se",
+     "start": 5.869,
+     "end": 6.05,
+     "sentence": 1
+    },
+    {
+     "text": "fizer",
+     "start": 6.05,
+     "end": 6.385,
+     "sentence": 1
+    },
+    {
+     "text": "sentido",
+     "start": 6.385,
+     "end": 6.824,
+     "sentence": 1
+    },
+    {
+     "text": "para",
+     "start": 6.824,
+     "end": 7.108,
+     "sentence": 1
+    },
+    {
+     "text": "você,",
+     "start": 7.108,
+     "end": 7.392,
+     "sentence": 1
+    },
+    {
+     "text": "responda",
+     "start": 7.392,
+     "end": 7.883,
+     "sentence": 1
+    },
+    {
+     "text": "algumas",
+     "start": 7.883,
+     "end": 8.321,
+     "sentence": 1
+    },
+    {
+     "text": "perguntas",
+     "start": 8.321,
+     "end": 8.864,
+     "sentence": 1
+    },
+    {
+     "text": "rápidas",
+     "start": 8.864,
+     "end": 9.302,
+     "sentence": 1
+    },
+    {
+     "text": "aqui",
+     "start": 9.302,
+     "end": 9.586,
+     "sentence": 1
+    },
+    {
+     "text": "embaixo",
+     "start": 9.586,
+     "end": 10.025,
+     "sentence": 1
+    },
+    {
+     "text": "e",
+     "start": 10.025,
+     "end": 10.154,
+     "sentence": 1
+    },
+    {
+     "text": "escolha",
+     "start": 10.154,
+     "end": 10.593,
+     "sentence": 1
+    },
+    {
+     "text": "um",
+     "start": 10.593,
+     "end": 10.774,
+     "sentence": 1
+    },
+    {
+     "text": "horário",
+     "start": 10.774,
+     "end": 11.213,
+     "sentence": 1
+    },
+    {
+     "text": "para",
+     "start": 11.213,
+     "end": 11.497,
+     "sentence": 1
+    },
+    {
+     "text": "conversar",
+     "start": 11.497,
+     "end": 12.039,
+     "sentence": 1
+    },
+    {
+     "text": "com",
+     "start": 12.039,
+     "end": 12.271,
+     "sentence": 1
+    },
+    {
+     "text": "a",
+     "start": 12.271,
+     "end": 12.4,
+     "sentence": 1
+    },
+    {
+     "text": "gente.",
+     "start": 12.4,
+     "end": 12.736,
+     "sentence": 1
+    }
+   ]
+  }
+ ]
+}

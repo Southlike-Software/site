@@ -1,0 +1,38 @@
+---
+// Funil, etapa 2: as perguntas. Envia para /api/lead (como os outros
+// formulários) e segue para a agenda.
+import LeadForm from "../../components/forms/LeadForm.astro";
+import { FUNNEL } from "../../config/site";
+import { diagnosticoPage } from "../../content/funnel";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title={diagnosticoPage.seo.title} noindex funnel="responder" contact="none">
+  <section class="funil-hero funil-hero--page">
+    <div class="wrap funil-col">
+      <h1 class="h1">{diagnosticoPage.h1}</h1>
+      <p class="lede">{diagnosticoPage.sub}</p>
+    </div>
+  </section>
+
+  <section class="funil-body">
+    <div class="wrap funil-form-grid">
+      <div class="contact-panel funil-panel" id="formulario">
+        <LeadForm form="funil" thanks={FUNNEL.booking} altLink={false} />
+      </div>
+      <aside class="funil-aside" aria-labelledby="depois-titulo">
+        <h2 class="h3" id="depois-titulo">{diagnosticoPage.asideTitle}</h2>
+        <ul class="marks">
+          {diagnosticoPage.aside.map((item) => <li>{item}</li>)}
+        </ul>
+        <p><a class="textlink" href={FUNNEL.vsl}>{diagnosticoPage.back}</a></p>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { stepViewed, watchFormStart } from "../../scripts/funnel";
+  stepViewed("responder");
+  watchFormStart(document.querySelector<HTMLFormElement>("form[data-lead-form]"));
+</script>
