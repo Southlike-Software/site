@@ -20,7 +20,7 @@ Portuguese-language (pt-BR) B2B marketing site for **Southlike Software**: AI au
 | `bun run dev`   | Dev server at `http://localhost:4321`      |
 | `bun run build` | Production build to `./dist/`             |
 | `bun run preview`| Preview production build locally         |
-| `bun run check` | Typecheck (`astro check`)                 |
+| `bun run check` | Typecheck: `astro check`, then the Convex functions (`tsc -p convex`), which production builds also typecheck |
 
 No lint or test scripts are configured. `astro check` needs TypeScript 6.x (7 is not supported yet).
 
