@@ -3,47 +3,47 @@
 
 /* ------------------------------------------------------------------ tokens */
 :root {
-  /* Paleta: Sinal (laranja), a original do Ao vivo.
+  /* Paleta: Azul elétrico.
      Cada paleta troca só este bloco. Os nomes dizem o papel, não a cor. */
   color-scheme: light;
 
   /* superfícies */
-  --pagina: #edeff2;
+  --pagina: #eef1f6;
   --superficie: #ffffff;
-  --painel: #f6f7f9;
+  --painel: #f5f7fa;
   --campo: #ffffff;
 
   /* texto e linhas sobre página e superfícies */
-  --tinta: #1c2027;
-  --chumbo: #59606c;
-  --linha: #d5d9e0;
-  --borda-campo: #8b93a0;
-  --placeholder: #6b7280;
+  --tinta: #121a2b;
+  --chumbo: #566072;
+  --linha: #d3d9e4;
+  --borda-campo: #8690a3;
+  --placeholder: #667085;
   --erro: #b42318;
 
   /* blocos escuros: balão da IA, contato, rodapé, botão flutuante */
-  --escuro: #1c2027;
+  --escuro: #121a2b;
   --sobre-escuro: #ffffff;
-  --sobre-escuro-suave: #c9ced6;
+  --sobre-escuro-suave: #c6cdda;
 
   /* cor de sinal: ação principal e "feito pelo sistema" */
-  --sinal: #ff5b1f;
-  --sinal-hover: #ff733f;
+  --sinal: #2257f5;
+  --sinal-hover: #1b47d1;
   --sinal-borda: transparent; /* contorno do botão principal, quando o sinal é claro demais */
-  --sobre-sinal: #1c2027;
-  --sinal-texto: #a93600; /* sinal como texto sobre página e superfícies */
-  --sinal-no-escuro: #ff5b1f; /* sinal como texto ou ícone sobre blocos escuros */
-  --marca-pagina: #ff5b1f; /* pontos e fios finos sobre página e superfícies */
-  --marca-bloco: #ff5b1f; /* os mesmos, sobre blocos escuros */
+  --sobre-sinal: #ffffff;
+  --sinal-texto: #1d4ed8; /* sinal como texto sobre página e superfícies */
+  --sinal-no-escuro: #84a9ff; /* sinal como texto ou ícone sobre blocos escuros */
+  --marca-pagina: #2257f5; /* pontos e fios finos sobre página e superfícies */
+  --marca-bloco: #6f9bff; /* os mesmos, sobre blocos escuros */
   --marca: var(--marca-pagina);
 
   /* selo da marca no cabeçalho */
-  --logo-fundo: var(--escuro);
-  --logo-agulha: var(--sinal-no-escuro);
+  --logo-fundo: var(--sinal);
+  --logo-agulha: #ffffff;
 
-  --sombra: 28 32 39;
+  --sombra: 18 26 43;
   --sombra-demo: 0.38;
-  --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231c2027' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23121a2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 
   --sans: "Mona Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
