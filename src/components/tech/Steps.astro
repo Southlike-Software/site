@@ -1,0 +1,14 @@
+---
+import { steps } from "../../content/ui";
+---
+
+<ol class="steps">
+  {
+    steps.map((step) => (
+      <li>
+        <h3 class="h3">{step.title}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))
+  }
+</ol>

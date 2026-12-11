@@ -1,24 +1,56 @@
 ---
-import BlogLayout from "../../layouts/BlogLayout.astro";
 import { getCollection, render } from "astro:content";
+import { SITE_NAME, SITE_URL } from "../../config/site";
+import { blog } from "../../content/pages";
+import Layout from "../../layouts/Layout.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return posts.filter((post) => !post.data.draft).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const { title, description, pubDate, author, archived } = post.data;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  inLanguage: "pt-BR",
+  mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
+  author: { "@type": "Person", name: author },
+  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+};
+
+const formattedDate = pubDate.toLocaleDateString("pt-BR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
 ---
 
-<BlogLayout
-  title={post.data.title}
-  description={post.data.description}
-  pubDate={post.data.pubDate}
-  author={post.data.author}
->
-  <Content />
-</BlogLayout>
+<Layout title={`${title} | Southlike Blog`} description={description} type="article" schema={schema}>
+  <article class="hero hero--page">
+    <div class="wrap">
+      <div class="prose">
+        <p class="small"><a class="textlink" href="/blog">{blog.back}</a></p>
+        <h1>{title}</h1>
+        <p class="post-meta">
+          {author}, <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        </p>
+        {
+          archived && (
+            <p class="archive">
+              <strong>{blog.archiveLabel}.</strong> {blog.archiveNotice}
+            </p>
+          )
+        }
+        <Content />
+      </div>
+    </div>
+  </article>
+</Layout>

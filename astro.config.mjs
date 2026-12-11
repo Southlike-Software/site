@@ -10,6 +10,7 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
+// Redirects (www → apex, /automacao-para-imobiliarias → /) ficam no vercel.json.
 export default defineConfig({
   output: 'static',
   vite: {
@@ -24,10 +25,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) =>
-        !page.includes('/obrigado') &&
-        !page.includes('/automation') &&
-        !page.includes('/about')
+      filter: (page) => !page.includes('/obrigado')
     })
   ]
 });

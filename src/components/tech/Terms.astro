@@ -1,0 +1,20 @@
+---
+import type { Item } from "../../content/types";
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="terms">
+  {
+    items.map((item) => (
+      <div>
+        <dt>{item.title}</dt>
+        <dd>{item.text}</dd>
+      </div>
+    ))
+  }
+</dl>

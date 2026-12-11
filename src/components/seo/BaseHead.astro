@@ -1,0 +1,97 @@
+---
+// <head> compartilhado: SEO, Open Graph, favicons, JSON-LD e analytics.
+// Cada layout de design inclui este componente e acrescenta só o que é seu
+// (fontes, theme-color via props).
+import PostHog from "../analytics/posthog.astro";
+import { SITE_NAME, SITE_URL } from "../../config/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Padrão: iguais a title/description. */
+  ogTitle?: string;
+  ogDescription?: string;
+  /** Caminho em /public. */
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  type?: "website" | "article";
+  themeColor?: string;
+  /** Cor da barra do navegador quando o sistema pede tema escuro. */
+  themeColorDark?: string;
+  /** JSON-LD extra da página (objeto ou lista). */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = "IA que atende no WhatsApp, qualifica leads e recupera vendas paradas. Para clínicas, e-commerce, agências e produtos digitais.",
+  ogTitle = title,
+  ogDescription = description,
+  image = "/og.png",
+  imageAlt = `${SITE_NAME}: automação com IA para quem vende online`,
+  noindex = false,
+  type = "website",
+  themeColor,
+  themeColorDark,
+  schema,
+} = Astro.props;
+
+const origin = Astro.site ? Astro.site.toString() : SITE_URL;
+const canonical = new URL(Astro.url.pathname, origin).toString();
+const imageUrl = new URL(image, origin).toString();
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: origin,
+  logo: new URL("/southlike-logo.png", origin).toString(),
+  email: "contato@southlikesoftware.com",
+  areaServed: "BR",
+  founder: { "@type": "Person", name: "Marcus Quirino" },
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<meta name="generator" content={Astro.generator} />
+<title>{title}</title>
+<meta name="description" content={description} />
+{
+  themeColor && (
+    <meta name="theme-color" content={themeColor} media={themeColorDark ? "(prefers-color-scheme: light)" : undefined} />
+  )
+}
+{themeColorDark && <meta name="theme-color" content={themeColorDark} media="(prefers-color-scheme: dark)" />}
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content="pt_BR" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<link rel="alternate" href={canonical} hreflang="pt-BR" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<script type="application/ld+json" set:html={JSON.stringify(organization)} />
+{schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+<PostHog />

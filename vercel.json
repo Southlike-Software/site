@@ -1,4 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "if [ -n \"$CONVEX_DEPLOY_KEY\" ]; then bunx convex deploy --cmd 'bun run build' --cmd-url-env-var-name CONVEX_URL; else bun run build; fi"
+  "buildCommand": "if [ -n \"$CONVEX_DEPLOY_KEY\" ]; then bunx convex deploy --cmd 'bun run build' --cmd-url-env-var-name CONVEX_URL; else bun run build; fi",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.southlikesoftware.com" }],
+      "destination": "https://southlikesoftware.com/:path*",
+      "permanent": true
+    },
+    { "source": "/automacao-para-imobiliarias", "destination": "/", "permanent": true },
+    { "source": "/automation", "destination": "/", "permanent": true },
+    { "source": "/about", "destination": "/sobre", "permanent": true }
+  ]
 }

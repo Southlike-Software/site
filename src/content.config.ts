@@ -11,6 +11,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     category: z.string().default("geral"),
     draft: z.boolean().default(false),
+    // posts de um posicionamento aposentado: saem do destaque e ganham aviso de arquivo
+    archived: z.boolean().default(false),
   }),
 });
 

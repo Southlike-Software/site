@@ -1,0 +1,160 @@
+---
+// Formulário de lead compartilhado pelos três designs.
+// Marcação e comportamento ficam aqui; a aparência é de cada design, via as
+// classes .lf-* (ver lista no fim deste arquivo). Envia para POST /api/lead.
+import { LEAD_ENDPOINT, THANKS_PATH } from "../../config/site";
+import { formAltLink, formLegal, formMessages, forms, type FormId } from "../../content/forms";
+import { rich } from "../../lib/rich";
+
+interface Props {
+  /** Qual conjunto de campos usar: "home" ou o slug do nicho. */
+  form?: FormId;
+  /** Sufixo para ids únicos quando houver mais de um formulário na página. */
+  idPrefix?: string;
+  class?: string;
+}
+
+const { form = "home", idPrefix = "lf", class: className } = Astro.props;
+const spec = forms[form];
+const id = (name: string) => `${idPrefix}-${name}`;
+---
+
+<form
+  class:list={["lf", className]}
+  method="post"
+  action={LEAD_ENDPOINT}
+  data-lead-form
+  data-form-id={spec.id}
+  data-thanks={THANKS_PATH}
+  data-msg-required={formMessages.required}
+  data-msg-select={formMessages.selectRequired}
+  data-msg-phone={formMessages.phone}
+  data-msg-sending={formMessages.sending}
+  data-msg-failed={formMessages.failed}
+>
+  <div class="lf-grid">
+    {
+      spec.fields.map((field) => (
+        <div class:list={["lf-field", { "lf-field--wide": field.wide || field.type === "textarea" }]}>
+          <label class="lf-label" for={id(field.name)}>
+            {field.label}
+            {field.required ? (
+              <span class="lf-req" aria-hidden="true">*</span>
+            ) : (
+              <span class="lf-optional">(opcional)</span>
+            )}
+          </label>
+
+          {field.type === "select" && (
+            <select
+              class="lf-input lf-select"
+              id={id(field.name)}
+              name={field.name}
+              required={field.required}
+              aria-describedby={id(`${field.name}-erro`)}
+              data-other-option={field.otherOption}
+            >
+              <option value="" selected disabled hidden>
+                Selecione
+              </option>
+              {field.options?.map((option) => <option value={option}>{option}</option>)}
+            </select>
+          )}
+
+          {field.type === "textarea" && (
+            <textarea
+              class="lf-input lf-textarea"
+              id={id(field.name)}
+              name={field.name}
+              rows="3"
+              maxlength="1000"
+              required={field.required}
+              placeholder={field.placeholder}
+              aria-describedby={id(`${field.name}-erro`)}
+            />
+          )}
+
+          {(field.type === "text" || field.type === "tel") && (
+            <input
+              class="lf-input"
+              id={id(field.name)}
+              name={field.name}
+              type={field.type}
+              inputmode={field.type === "tel" ? "tel" : undefined}
+              required={field.required}
+              maxlength={field.type === "tel" ? 20 : 160}
+              placeholder={field.placeholder}
+              autocomplete={field.autocomplete}
+              aria-describedby={id(`${field.name}-erro`)}
+            />
+          )}
+
+          <p class="lf-error" id={id(`${field.name}-erro`)} data-error-for={field.name} hidden />
+
+          {field.otherOption && (
+            <div class="lf-other" data-other-for={field.name} hidden>
+              <label class="lf-label" for={id("toolOther")}>
+                Qual?
+              </label>
+              <input
+                class="lf-input"
+                id={id("toolOther")}
+                name="toolOther"
+                type="text"
+                maxlength="80"
+                disabled
+                aria-describedby={id("toolOther-erro")}
+              />
+              <p class="lf-error" id={id("toolOther-erro")} data-error-for="toolOther" hidden />
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+
+  {spec.segment && <input type="hidden" name="segment" value={spec.segment} />}
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <input type="hidden" name="redirect" value={THANKS_PATH} />
+
+  {/* Honeypot: invisível para pessoas, preenchido por robôs. */}
+  <div class="lf-hp" aria-hidden="true">
+    <label>
+      Não preencha este campo
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <p class="lf-status" role="alert" data-form-status hidden></p>
+
+  <div class="lf-actions">
+    <button class="lf-submit" type="submit" data-submit>
+      <span data-submit-label>{spec.submitLabel}</span>
+    </button>
+    <p class="lf-legal" set:html={rich(formLegal)} />
+  </div>
+  <p class="lf-alt" set:html={rich(formAltLink)} />
+</form>
+
+<script>
+  import { initLeadForms } from "../../scripts/lead-form";
+  initLeadForms();
+</script>
+
+<style is:global>
+  /* Só o que é comportamento. Todo o resto (.lf, .lf-grid, .lf-field,
+     .lf-field--wide, .lf-label, .lf-req, .lf-optional, .lf-input, .lf-select,
+     .lf-textarea, .lf-error, .lf-other, .lf-status, .lf-actions, .lf-submit,
+     .lf-legal, .lf-alt, [aria-invalid="true"], [data-state="sending"]) é
+     estilizado pelo design. */
+  .lf-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .lf [hidden] {
+    display: none !important;
+  }
+</style>

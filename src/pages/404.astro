@@ -1,0 +1,16 @@
+---
+import { naoEncontrada } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={naoEncontrada.seo.title} noindex>
+  <section class="hero hero--page">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="h1">{naoEncontrada.title}</h1>
+        <p class="lede">{naoEncontrada.text}</p>
+        <a class="btn btn--primary" href="/">{naoEncontrada.back}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
