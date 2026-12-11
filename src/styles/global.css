@@ -787,7 +787,10 @@ textarea {
   display: none;
 }
 
-.demo-tabs[hidden] {
+/* As abas aparecem desde a primeira pintura quando há JS (classe .js, posta no
+   <head>): se só surgissem quando o script roda, empurrariam a página. */
+html:not(.js) .demo-tabs,
+.js .demo-name[data-demo-name] {
   display: none;
 }
 
@@ -839,11 +842,14 @@ textarea {
   min-width: 0;
 }
 
-.demo-panel[hidden] {
+html:not(.js) .demo-panel[hidden] {
   display: none;
 }
 
-.demo-panel[data-off] {
+/* Com JS, os painéis escondidos já ocupam a célula desde o início, para a
+   janela nascer com a altura final. */
+.demo-panel[data-off],
+.js .demo-panel[hidden] {
   visibility: hidden;
 }
 
