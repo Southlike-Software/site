@@ -5,6 +5,7 @@ import Contact from "../components/tech/Contact.astro";
 import Footer from "../components/tech/Footer.astro";
 import Header from "../components/tech/Header.astro";
 import { whatsappUrl } from "../config/site";
+import type { Crumb, PageType, SchemaNode } from "../lib/schema";
 import { contatoPadrao } from "../content/pages";
 import { cta } from "../content/ui";
 import { chrome } from "../design/demo";
@@ -19,7 +20,9 @@ interface Props {
   ogDescription?: string;
   noindex?: boolean;
   type?: "website" | "article";
-  schema?: Record<string, unknown> | Record<string, unknown>[];
+  pageType?: PageType;
+  breadcrumb?: Crumb[];
+  schema?: SchemaNode[];
   /** "default": fechamento padrão antes do rodapé. "none": a página cuida disso (ou não tem). */
   contact?: "default" | "none";
   /** A página tem formulário (#formulario)? Só é falso em /obrigado. */

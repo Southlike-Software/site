@@ -69,6 +69,8 @@ export interface NicheContent {
   slug: NicheSlug;
   /** Nome curto do nicho, para navegação. */
   name: string;
+  /** O serviço, por extenso (schema.org serviceType e /llms.txt). */
+  service: string;
   /** Mensagem pré-preenchida do WhatsApp nesta página. */
   whatsappMessage: string;
   seo: Seo;

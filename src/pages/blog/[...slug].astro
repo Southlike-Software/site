@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
-import { SITE_NAME, SITE_URL } from "../../config/site";
+import { entity } from "../../content/entity";
 import { blog } from "../../content/pages";
 import Layout from "../../layouts/Layout.astro";
+import { ids, pageUrl } from "../../lib/schema";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -11,36 +12,55 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, pubDate, author, archived } = post.data;
+const { title, description, pubDate, updatedDate, author, tags, archived } = post.data;
+const path = `/blog/${post.id}`;
 
 const schema = {
-  "@context": "https://schema.org",
   "@type": "BlogPosting",
+  "@id": `${pageUrl(path)}#article`,
   headline: title,
   description,
   datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
   inLanguage: "pt-BR",
-  mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
-  author: { "@type": "Person", name: author },
-  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  url: pageUrl(path),
+  mainEntityOfPage: { "@id": ids.webpage(path) },
+  isPartOf: { "@type": "Blog", "@id": ids.blog, name: "Blog da Southlike Software", url: pageUrl("/blog") },
+  image: pageUrl("/og.png"),
+  keywords: tags,
+  author: author === entity.founder.name ? { "@id": ids.founder } : { "@type": "Person", name: author },
+  publisher: { "@id": ids.organization },
 };
 
-const formattedDate = pubDate.toLocaleDateString("pt-BR", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
 
-<Layout title={`${title} | Southlike Blog`} description={description} type="article" schema={schema}>
+<Layout
+  title={`${title} | Southlike Blog`}
+  description={description}
+  type="article"
+  breadcrumb={[
+    { name: "Blog", path: "/blog" },
+    { name: title, path },
+  ]}
+  schema={[schema]}
+>
   <article class="hero hero--page">
     <div class="wrap">
       <div class="prose">
         <p class="small"><a class="textlink" href="/blog">{blog.back}</a></p>
         <h1>{title}</h1>
         <p class="post-meta">
-          {author}, <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+          {author}, <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {
+            updatedDate && (
+              <>
+                · {blog.updated}{" "}
+                <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+              </>
+            )
+          }
         </p>
         {
           archived && (

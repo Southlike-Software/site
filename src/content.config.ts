@@ -7,6 +7,8 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    // só quando o conteúdo mudou de verdade (não para "parecer novo")
+    updatedDate: z.coerce.date().optional(),
     author: z.string().default("Marcus Quirino"),
     tags: z.array(z.string()).default([]),
     category: z.string().default("geral"),

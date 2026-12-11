@@ -9,10 +9,30 @@ import sitemap from '@astrojs/sitemap';
 
 import mdx from '@astrojs/mdx';
 
+import { readdirSync, readFileSync } from 'node:fs';
+
+// lastmod do sitemap só para posts do blog, a partir do frontmatter
+// (updatedDate ou pubDate). Páginas fixas ficam sem: data de build não é
+// data de mudança de conteúdo.
+const blogDir = new URL('./src/data/blog/', import.meta.url);
+const blogLastmod = Object.fromEntries(
+  readdirSync(blogDir)
+    .filter((file) => file.endsWith('.mdx'))
+    .map((file) => {
+      const text = readFileSync(new URL(file, blogDir), 'utf8');
+      /** @param {string} key */
+      const date = (key) => text.match(new RegExp(`^${key}:\\s*"?([0-9-]+)`, 'm'))?.[1];
+      return [file.replace(/\.mdx$/, ''), date('updatedDate') ?? date('pubDate')];
+    })
+);
+
 // https://astro.build/config
 // Redirects (www → apex, /automacao-para-imobiliarias → /) ficam no vercel.json.
 export default defineConfig({
   output: 'static',
+  // URLs sem barra no fim, iguais aos links internos: canonical, sitemap e
+  // og:url apontam para o mesmo endereço, e /pagina/ redireciona para /pagina.
+  trailingSlash: 'never',
   vite: {
     plugins: [tailwindcss()]
   },
@@ -25,7 +45,12 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/obrigado')
+      filter: (page) => !page.includes('/obrigado'),
+      serialize(item) {
+        const slug = item.url.match(/\/blog\/([^/]+)$/)?.[1];
+        if (slug && blogLastmod[slug]) item.lastmod = new Date(blogLastmod[slug]).toISOString();
+        return item;
+      }
     })
   ]
 });

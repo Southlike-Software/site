@@ -36,6 +36,8 @@ The lead API captures metadata (user-agent, referer, IP, page) alongside form fi
 
 Redirects (www → apex, retired `/automacao-para-imobiliarias` → `/`) live in `vercel.json`.
 
+SEO/GEO: URLs have no trailing slash (`trailingSlash: 'never'`; `/page/` 308s to `/page`), so canonical, `og:url`, sitemap and internal links all match. `components/seo/BaseHead.astro` emits one JSON-LD `@graph` per page (Organization, founder, WebSite, the page, breadcrumbs, plus page nodes from `src/lib/schema.ts`); validate changes at validator.schema.org. Company facts for schema and `/llms.txt` live in `src/content/entity.ts`: facts only, nothing invented. `/llms.txt` (`src/pages/llms.txt.ts`) is generated from the same copy. Blog posts take `updatedDate` only for real content changes; it feeds `dateModified` and the sitemap `lastmod`.
+
 Two themes, light (default) and dark. Colours are role-named tokens at the top of `src/styles/global.css`; the dark block appears twice there (system preference, and explicit choice via `data-theme` on `<html>`) and both copies must match. The header toggle is `components/tech/ThemeToggle.astro`; the choice is stored in `localStorage` (`tema`) and applied before first paint by the inline script in `layouts/Layout.astro`. New colours must pass WCAG AA in both themes.
 
 ## Environment Variables

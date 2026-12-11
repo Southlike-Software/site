@@ -4,13 +4,14 @@ import { closingText } from "../ui";
 export const ecommerce: NicheContent = {
   slug: "ecommerce",
   name: "E-commerce",
+  service: "Atendimento com IA no WhatsApp e recuperação de carrinho abandonado para e-commerce",
   whatsappMessage:
     "Olá! Vim pelo site da Southlike e quero saber mais sobre atendimento e recuperação de carrinho com IA.",
 
   seo: {
     title: "IA para atendimento e carrinho abandonado | Southlike",
     description:
-      "IA no WhatsApp que tira dúvida de produto, informa o status do pedido e retoma o carrinho abandonado, integrada à Nuvemshop ou à Shopify. Conversa gratuita de 30 minutos.",
+      "IA no WhatsApp que tira dúvida de produto, informa o pedido e retoma o carrinho abandonado, integrada à Nuvemshop ou à Shopify. Conversa gratuita de 30 minutos.",
     ogTitle: "Atendimento e recuperação de carrinho para e-commerce",
     ogDescription:
       "Responde a dúvida, acha o pedido e retoma o carrinho, no tom da sua marca. Integrada à Nuvemshop ou à Shopify.",
@@ -76,6 +77,10 @@ export const ecommerce: NicheContent = {
   ],
 
   faq: [
+    {
+      q: "Como funciona a recuperação de carrinho abandonado pelo WhatsApp?",
+      a: "Quando um cliente deixa o carrinho na Nuvemshop ou na Shopify, a IA retoma a conversa no WhatsApp, no tom da sua marca, e tira a dúvida que travou a compra. Você define quantas mensagens, em que intervalo e quem fica de fora.",
+    },
     {
       q: "A IA fala como a minha marca?",
       a: "Sim. Definimos juntos o tom, o que ela pode prometer e o que nunca afirma: prazo, estoque, desconto.",

@@ -1,5 +1,7 @@
+# Buscadores e assistentes de IA (busca e treino) são bem-vindos.
 User-agent: *
 Allow: /
 Disallow: /obrigado
+Disallow: /api/
 
 Sitemap: https://southlikesoftware.com/sitemap-index.xml

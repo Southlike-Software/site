@@ -4,6 +4,17 @@
 // (fontes, theme-color via props).
 import PostHog from "../analytics/posthog.astro";
 import { SITE_NAME, SITE_URL } from "../../config/site";
+import {
+  breadcrumbSchema,
+  founderSchema,
+  graphJson,
+  organizationSchema,
+  webPageSchema,
+  websiteSchema,
+  type Crumb,
+  type PageType,
+  type SchemaNode,
+} from "../../lib/schema";
 
 interface Props {
   title: string;
@@ -19,8 +30,12 @@ interface Props {
   themeColor?: string;
   /** Cor da barra do navegador quando o sistema pede tema escuro. */
   themeColorDark?: string;
-  /** JSON-LD extra da página (objeto ou lista). */
-  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Tipo schema.org da página. Padrão: WebPage. */
+  pageType?: PageType;
+  /** Trilha até a página, sem "Início" (entra sozinho). Vazia na home. */
+  breadcrumb?: Crumb[];
+  /** Nós JSON-LD extras da página (sem @context), somados ao @graph. */
+  schema?: SchemaNode[];
 }
 
 const {
@@ -34,24 +49,35 @@ const {
   type = "website",
   themeColor,
   themeColorDark,
-  schema,
+  pageType = "WebPage",
+  breadcrumb = [],
+  schema = [],
 } = Astro.props;
 
 const origin = Astro.site ? Astro.site.toString() : SITE_URL;
 const canonical = new URL(Astro.url.pathname, origin).toString();
 const imageUrl = new URL(image, origin).toString();
-const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const path = Astro.url.pathname;
 
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_NAME,
-  url: origin,
-  logo: new URL("/southlike-logo.png", origin).toString(),
-  email: "contato@southlikesoftware.com",
-  areaServed: "BR",
-  founder: { "@type": "Person", name: "Marcus Quirino" },
-};
+// Um único @graph por página: organização, fundador, site, a página e os
+// nós próprios dela. Páginas noindex não publicam dados estruturados.
+const graph: SchemaNode[] = noindex
+  ? []
+  : [
+      organizationSchema(),
+      founderSchema(),
+      websiteSchema(),
+      webPageSchema({
+        path,
+        type: pageType,
+        name: title,
+        description,
+        image: imageUrl,
+        hasBreadcrumb: breadcrumb.length > 0,
+      }),
+      ...(breadcrumb.length > 0 ? [breadcrumbSchema(path, breadcrumb)] : []),
+      ...schema,
+    ];
 ---
 
 <meta charset="UTF-8" />
@@ -68,7 +94,10 @@ const organization = {
   )
 }
 {themeColorDark && <meta name="theme-color" content={themeColorDark} media="(prefers-color-scheme: dark)" />}
-<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+<meta
+  name="robots"
+  content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
+/>
 <link rel="canonical" href={canonical} />
 
 <meta property="og:type" content={type} />
@@ -91,7 +120,8 @@ const organization = {
 <link rel="alternate" href={canonical} hreflang="pt-BR" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 
-<script type="application/ld+json" set:html={JSON.stringify(organization)} />
-{schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para assistentes de IA" />
+
+{graph.length > 0 && <script type="application/ld+json" set:html={graphJson(graph)} />}
 
 <PostHog />

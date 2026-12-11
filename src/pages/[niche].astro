@@ -32,7 +32,8 @@ const { seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta
   description={seo.description}
   ogTitle={seo.ogTitle}
   ogDescription={seo.ogDescription}
-  schema={[serviceSchema(niche), faqSchema(faq)]}
+  breadcrumb={[{ name: niche.name, path: `/${niche.slug}` }]}
+  schema={[serviceSchema(niche), faqSchema(faq, `/${niche.slug}`)]}
   contact="none"
   whatsappMessage={whatsappMessage}
 >

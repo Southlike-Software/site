@@ -6,7 +6,7 @@ import type { ClosingCta, Item } from "./types";
 
 export const sobre = {
   seo: {
-    title: "Sobre | Southlike Software",
+    title: "Sobre a Southlike Software e o fundador, Marcus Quirino",
     description:
       "A Southlike foi fundada por Marcus Quirino, engenheiro de software com experiência em sistemas de missão crítica. Veja como trabalhamos.",
   },
@@ -39,7 +39,7 @@ export const sobre = {
 /** /servicos: os dois pacotes de cada nicho, numa página só. */
 export const servicos = {
   seo: {
-    title: "Serviços | Southlike Software",
+    title: "Serviços de automação com IA no WhatsApp | Southlike",
     description:
       "Pacotes de automação com IA para clínicas, e-commerce, agências e produtos digitais: atendimento no WhatsApp, qualificação de leads e recuperação de vendas.",
   },
@@ -70,13 +70,15 @@ export const obrigado = {
 
 export const blog = {
   seo: {
-    title: "Blog | Southlike Software",
-    description: "Notas práticas sobre automação com IA, atendimento no WhatsApp e qualificação de leads.",
+    title: "Blog sobre automação com IA e WhatsApp | Southlike",
+    description:
+      "Notas práticas da Southlike Software sobre automação com IA, atendimento no WhatsApp, qualificação de leads e recuperação de vendas.",
   },
   title: "Blog",
   intro: "Notas práticas sobre automação com IA.",
   empty: "Ainda não há artigos por aqui.",
   back: "Voltar ao blog",
+  updated: "atualizado em",
   archiveLabel: "Arquivo",
   archiveNotice:
     "Artigo da época em que a Southlike atendia imobiliárias. Hoje trabalhamos com clínicas, e-commerce, agências e produtos digitais.",
