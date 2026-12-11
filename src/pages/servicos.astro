@@ -1,0 +1,43 @@
+---
+import { servicos } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={servicos.seo.title} description={servicos.seo.description}>
+  <section class="pagina">
+    <div class="wrap">
+      <div class="pagina-cabeca">
+        <h1 class="h1 h1--pagina">{servicos.title}</h1>
+        <p class="lede">{servicos.intro}</p>
+      </div>
+
+      <div class="pagina-corpo">
+        {
+          servicos.niches.map((niche) => (
+            <article class="servico" aria-labelledby={`servico-${niche.slug}`}>
+              <div class="servico-cabeca">
+                <h2 class="h2" id={`servico-${niche.slug}`}>
+                  {niche.name}
+                </h2>
+                <p class="suave">{niche.title}</p>
+                <a class="servico-link" href={niche.href}>
+                  {servicos.linkLabel}
+                  <span class="sr-only"> de {niche.name}</span>
+                </a>
+              </div>
+              <div class="pacotes">
+                {niche.packages.map((pack) => (
+                  <div class="pacote">
+                    <h3 class="pacote-nome">{pack.name}</h3>
+                    <p>{pack.text}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+        <p class="nota" style="padding-top: var(--s6); border-top: 1px solid var(--linha);">{servicos.includes}</p>
+      </div>
+    </div>
+  </section>
+</Layout>

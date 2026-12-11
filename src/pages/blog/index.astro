@@ -1,0 +1,73 @@
+---
+import { getCollection } from "astro:content";
+import { blog } from "../../content/pages";
+import { interfaceRotulos as t } from "../../design/copy";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const current = posts.filter((post) => !post.data.archived);
+const archived = posts.filter((post) => post.data.archived);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+---
+
+<Layout title={blog.seo.title} description={blog.seo.description}>
+  <section class="pagina">
+    <div class="wrap">
+      <div class="pagina-cabeca">
+        <h1 class="h1 h1--pagina">{blog.title}</h1>
+        <p class="lede">{blog.intro}</p>
+      </div>
+
+      <div class="pagina-corpo">
+        {
+          current.length > 0 ? (
+            <ul class="posts">
+              {current.map((post) => (
+                <li>
+                  <a href={`/blog/${post.id}`}>
+                    <time class="posts-data" datetime={post.data.pubDate.toISOString()}>
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                    <span class="posts-titulo">{post.data.title}</span>
+                    <span class="posts-texto">{post.data.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              {blog.empty} <a href="/servicos">{t.blogVerServicos}</a>
+            </p>
+          )
+        }
+      </div>
+
+      {
+        archived.length > 0 && (
+          <div class="pagina-corpo" aria-labelledby="arquivo-titulo" role="region">
+            <h2 class="h2" id="arquivo-titulo">
+              {blog.archiveLabel}
+            </h2>
+            <ul class="posts" style="margin-top: var(--s5);">
+              {archived.map((post) => (
+                <li>
+                  <a href={`/blog/${post.id}`}>
+                    <time class="posts-data" datetime={post.data.pubDate.toISOString()}>
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                    <span class="posts-titulo">{post.data.title}</span>
+                    <span class="posts-texto">{post.data.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,111 @@
+---
+import Faq from "../components/concierge/Faq.astro";
+import Hero from "../components/concierge/Hero.astro";
+import Linhas from "../components/concierge/Linhas.astro";
+import Passos from "../components/concierge/Passos.astro";
+import Secao from "../components/concierge/Secao.astro";
+import { niches } from "../content/niches";
+import type { NicheContent } from "../content/types";
+import { packagesNote, sections, steps, terms } from "../content/ui";
+import { recados } from "../design/copy";
+import Layout from "../layouts/Layout.astro";
+import { rich } from "../lib/rich";
+import { faqSchema, serviceSchema } from "../lib/schema";
+
+export function getStaticPaths() {
+  return niches.map((niche) => ({ params: { niche: niche.slug }, props: { niche } }));
+}
+
+interface Props {
+  niche: NicheContent;
+}
+
+const { niche } = Astro.props;
+const { slug, seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta, whatsappMessage } = niche;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[serviceSchema(niche), faqSchema(faq)]}
+  contato={cta}
+  form={slug}
+  whatsappMessage={whatsappMessage}
+>
+  <Hero h1={hero.h1} sub={hero.sub} recado={recados[slug]} whatsappMessage={whatsappMessage} longo />
+
+  <Secao id="dores" title={pains.title}>
+    <ul class="frases">
+      {pains.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </Secao>
+
+  <Secao id="o-que-faz" title={does.title}>
+    <div class="pares">
+      {
+        does.items.map((item) => (
+          <div>
+            <h3 class="h3">{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Secao>
+
+  {
+    lgpd && (
+      <Secao id="lgpd" title={lgpd.title}>
+        <ul class="lista">
+          {lgpd.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p class="nota" set:html={rich(lgpd.note)} />
+      </Secao>
+    )
+  }
+
+  <Secao id="integracoes" title={sections.integrations}>
+    <ul class="ferramentas">
+      {integrations.tools.map((tool) => <li>{tool}</li>)}
+    </ul>
+    <p class="nota">{integrations.note}</p>
+  </Secao>
+
+  <section class="faixa" id="pacotes" aria-labelledby="pacotes-titulo">
+    <div class="wrap">
+      <h2 class="h2 faixa-cabeca" id="pacotes-titulo">{sections.packages}</h2>
+      <div class="pacotes">
+        {
+          packages.map((pack) => (
+            <div class="pacote">
+              <h3 class="pacote-nome">{pack.name}</h3>
+              <p>{pack.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="nota" style="margin-top: var(--s6);">{packagesNote}</p>
+    </div>
+  </section>
+
+  <Secao id="como-funciona" title={sections.how}>
+    <Passos steps={steps} />
+    <div class="sub-bloco">
+      <h3 class="h3">{sections.timeline}</h3>
+      <p class="nota">{sections.timelineNote}</p>
+      <Linhas items={timeline.map((phase) => ({ title: phase.when, text: phase.text }))} />
+    </div>
+  </Secao>
+
+  <Secao id="condicoes" title={sections.terms}>
+    <Linhas items={terms} />
+  </Secao>
+
+  <Secao id="faq" title={sections.faq}>
+    <Faq items={faq} whatsappMessage={whatsappMessage} />
+  </Secao>
+</Layout>

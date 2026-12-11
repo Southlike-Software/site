@@ -1,0 +1,15 @@
+---
+import { Content } from "../content/legal/politica-de-privacidade.md";
+import { privacidade } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={privacidade.seo.title} description={privacidade.seo.description}>
+  <section class="pagina">
+    <div class="wrap">
+      <div class="prosa">
+        <Content />
+      </div>
+    </div>
+  </section>
+</Layout>

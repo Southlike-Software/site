@@ -1,0 +1,31 @@
+---
+import Secao from "../components/concierge/Secao.astro";
+import { sobre } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={sobre.seo.title} description={sobre.seo.description} contato={sobre.cta}>
+  <section class="pagina">
+    <div class="wrap">
+      <div class="pagina-cabeca">
+        <h1 class="h1 h1--pagina">{sobre.title}</h1>
+      </div>
+      <div class="pagina-corpo coluna fluxo">
+        {sobre.paragraphs.map((text, i) => <p class={i === 0 ? "lede" : undefined}>{text}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <Secao id="como-trabalhamos" title={sobre.principlesTitle}>
+    <dl class="linhas">
+      {
+        sobre.principles.map((item) => (
+          <div>
+            <dt>{item.title}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Secao>
+</Layout>

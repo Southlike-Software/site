@@ -1,0 +1,18 @@
+---
+import { naoEncontrada } from "../content/pages";
+import { interfaceRotulos as t } from "../design/copy";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={naoEncontrada.seo.title} noindex>
+  <section class="pagina">
+    <div class="wrap">
+      <div class="pagina-cabeca">
+        <p class="suave">{t.erro404}</p>
+        <h1 class="h1 h1--pagina">{naoEncontrada.title}</h1>
+        <p class="lede">{naoEncontrada.text}</p>
+        <p><a class="btn btn--cheio" href="/">{naoEncontrada.back}</a></p>
+      </div>
+    </div>
+  </section>
+</Layout>

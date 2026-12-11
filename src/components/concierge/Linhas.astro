@@ -1,0 +1,19 @@
+---
+// Linhas de rótulo + frase (condições, cronograma).
+interface Props {
+  items: { title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="linhas">
+  {
+    items.map((item) => (
+      <div>
+        <dt>{item.title}</dt>
+        <dd>{item.text}</dd>
+      </div>
+    ))
+  }
+</dl>

@@ -1,0 +1,24 @@
+---
+// Seção padrão: título à esquerda, conteúdo à direita (empilha no celular).
+interface Props {
+  id: string;
+  title: string;
+  class?: string;
+}
+
+const { id, title, class: className } = Astro.props;
+---
+
+<section class:list={["sec", className]} id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="wrap">
+    <div class="sec-grade">
+      <div class="sec-cabeca">
+        <h2 class="h2" id={`${id}-titulo`}>{title}</h2>
+        <slot name="lado" />
+      </div>
+      <div class="sec-corpo fluxo">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Cta from "../components/concierge/Cta.astro";
+import { obrigado } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+import { rich } from "../lib/rich";
+---
+
+<Layout title={obrigado.seo.title} noindex contato={false}>
+  <section class="pagina">
+    <div class="wrap">
+      <div class="pagina-cabeca">
+        <h1 class="h1 h1--pagina">{obrigado.title}</h1>
+      </div>
+      <div class="pagina-corpo coluna fluxo">
+        <h2 class="h3">{obrigado.stepsTitle}</h2>
+        <ol class="passos">
+          {
+            obrigado.steps.map((step) => (
+              <li>
+                <p style="margin-top: 0.55rem; color: var(--fg);">{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p set:html={rich(obrigado.speedUp)} />
+        <div class="acoes">
+          <a class="btn btn--cheio" href="/">{obrigado.back}</a>
+          <Cta target="whatsapp" variant="link" location="obrigado" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,80 @@
+---
+import Cta from "./Cta.astro";
+import Mark from "../brand/Mark.astro";
+import { NAV_CTA_LABEL, NAV_MAIN } from "../../config/site";
+import { interfaceRotulos as t } from "../../design/copy";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+---
+
+<header class="topo">
+  <div class="wrap topo-linha">
+    <a class="marca" href="/" aria-label={t.inicio}>
+      <Mark />
+      <span>Southlike</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={t.navPrincipal}>
+      <ul>
+        {
+          NAV_MAIN.filter((link) => link.href !== "/").map((link) => (
+            <li>
+              <a class="nav-link" href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="topo-acoes">
+      <Cta target="cal" variant="linha" size="pequeno" location="header" label={NAV_CTA_LABEL} class="topo-cta" />
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-btn>
+        <span class="menu-btn-sinal" aria-hidden="true"></span>
+        {t.menu}
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-mobile" id="menu-mobile" aria-label={t.navPrincipal} hidden data-menu>
+    <div class="wrap">
+      <ul>
+        {
+          NAV_MAIN.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+    };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        set(false);
+        btn.focus();
+      }
+    });
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) set(false);
+    });
+    window.matchMedia("(min-width: 75rem)").addEventListener("change", (event) => {
+      if (event.matches) set(false);
+    });
+  }
+</script>

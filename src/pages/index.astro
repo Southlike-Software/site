@@ -1,0 +1,82 @@
+---
+import Faq from "../components/concierge/Faq.astro";
+import Hero from "../components/concierge/Hero.astro";
+import Linhas from "../components/concierge/Linhas.astro";
+import Passos from "../components/concierge/Passos.astro";
+import Secao from "../components/concierge/Secao.astro";
+import { home } from "../content/home";
+import { sections } from "../content/ui";
+import { recados } from "../design/copy";
+import Layout from "../layouts/Layout.astro";
+import { faqSchema, websiteSchema } from "../lib/schema";
+
+const { seo, hero, problem, niches, how, why, integrations, terms, faq, cta } = home;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[websiteSchema(), faqSchema(faq)]}
+  contato={cta}
+>
+  <Hero h1={hero.h1} sub={hero.sub} recado={recados.home} />
+
+  <Secao id="problema" title={problem.title}>
+    <ul class="frases">
+      {problem.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </Secao>
+
+  <section class="faixa" id="solucoes" aria-labelledby="solucoes-titulo">
+    <div class="wrap">
+      <h2 class="h2 faixa-cabeca" id="solucoes-titulo">{niches.title}</h2>
+      <ul class="diretorio">
+        {
+          niches.cards.map((card) => (
+            <li>
+              <h3 class="diretorio-nome">
+                <a href={card.href}>{card.name}</a>
+              </h3>
+              <p class="diretorio-oque">{card.title}</p>
+              <p class="diretorio-texto">{card.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Secao id="como-funciona" title={how.title}>
+    <Passos steps={how.steps} />
+  </Secao>
+
+  <Secao id="por-que" title={why.title}>
+    <div class="pares">
+      {
+        why.items.map((item) => (
+          <div>
+            <h3 class="h3">{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Secao>
+
+  <Secao id="integracoes" title={integrations.title}>
+    <ul class="ferramentas">
+      {integrations.tools.map((tool) => <li>{tool}</li>)}
+    </ul>
+    <p class="nota">{integrations.note}</p>
+  </Secao>
+
+  <Secao id="condicoes" title={terms.title}>
+    <Linhas items={terms.items} />
+  </Secao>
+
+  <Secao id="faq" title={sections.faq}>
+    <Faq items={faq} />
+  </Secao>
+</Layout>

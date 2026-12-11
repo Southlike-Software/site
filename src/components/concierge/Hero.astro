@@ -1,0 +1,36 @@
+---
+import Cta from "./Cta.astro";
+import Recado from "./Recado.astro";
+import { assurances } from "../../content/ui";
+import type { Recado as RecadoTipo } from "../../design/copy";
+import { semQuebra } from "../../design/text";
+
+interface Props {
+  h1: string;
+  sub: string;
+  recado: RecadoTipo;
+  whatsappMessage?: string;
+  /** Títulos longos (páginas de nicho) usam um corpo menor. */
+  longo?: boolean;
+}
+
+const { h1, sub, recado, whatsappMessage, longo = false } = Astro.props;
+---
+
+<section class="hero">
+  <div class="wrap hero-grade">
+    <div class="hero-texto">
+      <h1 class:list={["h1", { "h1--longo": longo }]}>{h1}</h1>
+      <p class="lede" set:html={semQuebra(sub)} />
+      <div class="acoes">
+        <Cta target="cal" location="hero" />
+        <Cta target="form" variant="linha" location="hero" />
+        <Cta target="whatsapp" variant="link" location="hero" whatsappMessage={whatsappMessage} />
+      </div>
+      <ul class="garantias-curtas">
+        {assurances.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <Recado recado={recado} class="hero-recado" />
+  </div>
+</section>

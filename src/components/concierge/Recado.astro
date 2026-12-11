@@ -1,0 +1,42 @@
+---
+// Elemento de assinatura: o recado que a IA deixa para a equipe ao passar o
+// atendimento. É ilustrativo e vem marcado como exemplo.
+import { recadoRotulos as r, type Recado } from "../../design/copy";
+
+interface Props {
+  recado: Recado;
+  class?: string;
+}
+
+const { recado, class: className } = Astro.props;
+const linhas = [
+  { rotulo: r.para, valor: recado.para },
+  { rotulo: r.chegou, valor: recado.chegou },
+  { rotulo: r.pedido, valor: recado.pedido },
+  { rotulo: r.resolvido, valor: recado.resolvido },
+];
+---
+
+<figure class:list={["recado-fig", className]}>
+  <div class="recado">
+    <div class="recado-topo">
+      <p class="recado-titulo">{r.titulo}</p>
+      <p class="recado-exemplo">{r.exemplo}</p>
+    </div>
+    <dl>
+      {
+        linhas.map((linha, i) => (
+          <div class="recado-linha" style={`--i:${i}`}>
+            <dt>{linha.rotulo}</dt>
+            <dd>{linha.valor}</dd>
+          </div>
+        ))
+      }
+      <div class="recado-linha recado-linha--sua" style={`--i:${linhas.length}`}>
+        <dt>{r.ficaComVoce}</dt>
+        <dd>{recado.ficaComVoce}</dd>
+      </div>
+    </dl>
+  </div>
+  <figcaption style={`--i:${linhas.length + 1}`}>{r.legenda}</figcaption>
+</figure>

@@ -1,0 +1,36 @@
+---
+// Um CTA, sempre com o mesmo nome para a mesma ação (rótulos em content/ui.ts).
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import { ctaHref, isExternal } from "../../config/site";
+import { cta as rotulos } from "../../content/ui";
+
+interface Props {
+  target: "cal" | "whatsapp" | "form";
+  /** "cheio" e "linha" são botões; "link" é o link de WhatsApp com ícone. */
+  variant?: "cheio" | "linha" | "link";
+  size?: "normal" | "pequeno";
+  /** Onde o CTA está na página (analytics). */
+  location: string;
+  whatsappMessage?: string;
+  label?: string;
+  class?: string;
+}
+
+const { target, variant = "cheio", size = "normal", location, whatsappMessage, label, class: className } = Astro.props;
+const text = label ?? rotulos[target];
+const external = isExternal(target);
+const classes =
+  variant === "link" ? ["wa-link", className] : ["btn", `btn--${variant}`, size === "pequeno" && "btn--pequeno", className];
+---
+
+<a
+  class:list={classes}
+  href={ctaHref(target, whatsappMessage)}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  data-cta={target}
+  data-cta-location={location}
+>
+  {target === "whatsapp" && <WhatsAppIcon />}
+  <span>{text}</span>
+</a>

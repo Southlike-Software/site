@@ -1,0 +1,33 @@
+---
+// A única superfície clara do site: chamada final + formulário.
+import Cta from "./Cta.astro";
+import LeadForm from "../forms/LeadForm.astro";
+import type { FormId } from "../../content/forms";
+import type { ClosingCta } from "../../content/types";
+import { cta as rotulos } from "../../content/ui";
+
+interface Props {
+  cta: ClosingCta;
+  form?: FormId;
+  whatsappMessage?: string;
+}
+
+const { cta, form = "home", whatsappMessage } = Astro.props;
+---
+
+<section class="contato papel" aria-labelledby="contato-titulo">
+  <div class="wrap contato-grade">
+    <div class="contato-texto">
+      <h2 class="h2" id="contato-titulo">{cta.title}</h2>
+      <p class="lede">{cta.text}</p>
+      <div class="acoes">
+        <Cta target="cal" location="contato" />
+        <Cta target="whatsapp" variant="link" location="contato" whatsappMessage={whatsappMessage} />
+      </div>
+    </div>
+    <div id="formulario">
+      <p class="contato-form-nota">{rotulos.formPromise}</p>
+      <LeadForm form={form} />
+    </div>
+  </div>
+</section>

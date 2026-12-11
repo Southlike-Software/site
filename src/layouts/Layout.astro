@@ -1,0 +1,90 @@
+---
+import BaseHead from "../components/seo/BaseHead.astro";
+import WhatsAppIcon from "../components/brand/WhatsAppIcon.astro";
+import Contato from "../components/concierge/Contato.astro";
+import Footer from "../components/concierge/Footer.astro";
+import Header from "../components/concierge/Header.astro";
+import { whatsappUrl } from "../config/site";
+import type { FormId } from "../content/forms";
+import { contatoPadrao } from "../content/pages";
+import type { ClosingCta } from "../content/types";
+import { cta as rotulos } from "../content/ui";
+import { interfaceRotulos as t } from "../design/copy";
+import caslonDisplayUrl from "@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2?url";
+import hankenUrl from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  noindex?: boolean;
+  type?: "website" | "article";
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Bloco final de contato com formulário. `false` só em /obrigado. */
+  contato?: ClosingCta | false;
+  form?: FormId;
+  whatsappMessage?: string;
+}
+
+const { contato = contatoPadrao, form = "home", whatsappMessage, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead {...head} themeColor="#37101f" />
+    <link rel="preload" href={caslonDisplayUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hankenUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{t.pular}</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+      {contato && <Contato cta={contato} form={form} whatsappMessage={whatsappMessage} />}
+    </main>
+    <Footer hasForm={Boolean(contato)} whatsappMessage={whatsappMessage} />
+
+    <a
+      class="wa-flutuante"
+      href={whatsappUrl(whatsappMessage)}
+      target="_blank"
+      rel="noopener"
+      aria-label={rotulos.whatsapp}
+      data-cta="whatsapp"
+      data-cta-location="float"
+      data-wa-float
+    >
+      <WhatsAppIcon />
+      <span class="wa-flutuante-texto" aria-hidden="true">WhatsApp</span>
+    </a>
+
+    <script>
+      // O botão flutuante sai da frente enquanto o formulário está na tela:
+      // ali já existe um link de WhatsApp, e ele cobriria o botão de enviar.
+      const float = document.querySelector<HTMLElement>("[data-wa-float]");
+      const form = document.getElementById("formulario");
+      if (float && form && "IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => float.toggleAttribute("data-hidden", entry.isIntersecting), {
+          rootMargin: "0px 0px -15% 0px",
+        }).observe(form);
+      }
+
+      // Um único listener para cliques em CTAs (PostHog).
+      document.addEventListener("click", (event) => {
+        const link = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-cta]");
+        if (!link) return;
+        try {
+          window.posthog?.capture?.("cta_click", {
+            cta: link.dataset.cta,
+            location: link.dataset.ctaLocation,
+          });
+        } catch {
+          /* analytics nunca pode atrapalhar a navegação */
+        }
+      });
+    </script>
+  </body>
+</html>
