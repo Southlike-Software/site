@@ -9,11 +9,10 @@ export const entity = {
     "A Southlike Software é uma empresa brasileira de software que constrói automação com IA para quem já vende online: atendimento no WhatsApp, qualificação de leads e recuperação de vendas paradas, integrados ao CRM e aos sistemas que a empresa já usa.",
   /** Para quem. */
   audience: "Clínicas, e-commerce, agências de marketing e produtos digitais, em todo o Brasil, com trabalho 100% remoto.",
+  /** Só nos dados estruturados (autor do blog e fundador da organização); nenhuma página fala dele. */
   founder: {
     name: "Marcus Quirino",
     jobTitle: "Fundador",
-    description:
-      "Engenheiro de software com experiência em sistemas de missão crítica na ADP Brasil Labs, um dos maiores provedores de tecnologia de RH e folha de pagamento do mundo.",
   },
   /** Temas em que a empresa trabalha (knowsAbout). */
   topics: [

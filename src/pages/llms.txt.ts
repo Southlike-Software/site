@@ -20,7 +20,7 @@ const faqBlock = (items: FaqItem[]) => items.map((item) => `- **${item.q}** ${pl
 
 export const GET: APIRoute = async () => {
   const posts = (await getCollection("blog"))
-    .filter((post) => !post.data.draft && !post.data.archived)
+    .filter((post) => !post.data.draft)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   const body = `# ${SITE_NAME}
@@ -28,7 +28,6 @@ export const GET: APIRoute = async () => {
 > ${entity.description} ${entity.audience}
 
 - Site: ${SITE_URL}/
-- Fundador: ${entity.founder.name}. ${entity.founder.description}
 - CNPJ: ${CNPJ}
 - Local: ${LOCATION_LABEL}
 - Contato: ${EMAIL} · agenda: ${CAL_URL}

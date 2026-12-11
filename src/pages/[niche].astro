@@ -24,7 +24,7 @@ interface Props {
 }
 
 const { niche } = Astro.props;
-const { seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta, whatsappMessage } = niche;
+const { seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta } = niche;
 ---
 
 <Layout
@@ -35,14 +35,13 @@ const { seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta
   breadcrumb={[{ name: niche.name, path: `/${niche.slug}` }]}
   schema={[serviceSchema(niche), faqSchema(faq, `/${niche.slug}`)]}
   contact="none"
-  whatsappMessage={whatsappMessage}
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1 class="h1">{hero.h1}</h1>
         <p class="lede" set:html={tidy(hero.sub)} />
-        <Cta location="hero" whatsappMessage={whatsappMessage} />
+        <Cta location="hero" />
         <Assure />
       </div>
       <Demo only={niche.slug} />
@@ -163,7 +162,7 @@ const { seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta
     </div>
   </section>
 
-  <Faq items={faq} whatsappMessage={whatsappMessage} />
+  <Faq items={faq} />
 
-  <Contact cta={cta} form={niche.slug} whatsappMessage={whatsappMessage} />
+  <Contact cta={cta} form={niche.slug} />
 </Layout>

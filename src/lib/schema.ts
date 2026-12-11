@@ -21,7 +21,7 @@ export function pageUrl(path: string): string {
 export const ids = {
   organization: `${SITE_URL}/#organization`,
   website: `${SITE_URL}/#website`,
-  founder: `${SITE_URL}/sobre#marcus-quirino`,
+  founder: `${SITE_URL}/#founder`,
   logo: `${SITE_URL}/#logo`,
   blog: `${SITE_URL}/blog#blog`,
   webpage: (path: string) => `${pageUrl(path)}#webpage`,
@@ -68,9 +68,7 @@ export function founderSchema(): SchemaNode {
     "@id": ids.founder,
     name: entity.founder.name,
     jobTitle: entity.founder.jobTitle,
-    description: entity.founder.description,
     worksFor: { "@id": ids.organization },
-    url: pageUrl("/sobre"),
   };
 }
 

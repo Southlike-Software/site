@@ -10,17 +10,15 @@ import {
   NAV_NICHES,
   NAV_PAGES,
   copyrightLine,
-  whatsappUrl,
 } from "../../config/site";
-import { cta, sections } from "../../content/ui";
+import { sections } from "../../content/ui";
 import { chrome } from "../../design/demo";
 
 interface Props {
   hasForm?: boolean;
-  whatsappMessage?: string;
 }
 
-const { hasForm = true, whatsappMessage } = Astro.props;
+const { hasForm = true } = Astro.props;
 ---
 
 <footer class="ft on-dark">
@@ -70,11 +68,6 @@ const { hasForm = true, whatsappMessage } = Astro.props;
           <h2 class="ft-title">{chrome.footerContact}</h2>
           <ul>
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-            <li>
-              <a href={whatsappUrl(whatsappMessage)} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="footer">
-                {cta.whatsapp}
-              </a>
-            </li>
             <li>{LOCATION_LABEL}</li>
           </ul>
         </div>

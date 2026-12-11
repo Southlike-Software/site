@@ -51,9 +51,9 @@ const nome: FormField = {
   autocomplete: "name",
 };
 
-const whatsapp: FormField = {
+const phone: FormField = {
   name: "phone",
-  label: "WhatsApp com DDD",
+  label: "Telefone com DDD",
   type: "tel",
   required: true,
   placeholder: "(11) 99999-9999",
@@ -76,7 +76,7 @@ export const forms: Record<FormId, FormSpec> = {
     fields: [
       nome,
       empresa("Empresa", "Nome da empresa"),
-      whatsapp,
+      phone,
       {
         name: "segment",
         label: "Tipo de negócio",
@@ -109,7 +109,7 @@ export const forms: Record<FormId, FormSpec> = {
     fields: [
       nome,
       empresa("Clínica", "Nome da clínica"),
-      whatsapp,
+      phone,
       {
         name: "tool",
         label: "Sistema de gestão",
@@ -148,7 +148,7 @@ export const forms: Record<FormId, FormSpec> = {
     fields: [
       nome,
       empresa("Loja", "Nome da loja"),
-      whatsapp,
+      phone,
       {
         name: "tool",
         label: "Plataforma",
@@ -187,7 +187,7 @@ export const forms: Record<FormId, FormSpec> = {
     fields: [
       nome,
       empresa("Agência", "Nome da agência"),
-      whatsapp,
+      phone,
       {
         name: "tool",
         label: "CRM",
@@ -234,7 +234,7 @@ export const forms: Record<FormId, FormSpec> = {
     fields: [
       nome,
       empresa("Produto ou empresa", "Nome do produto ou da empresa"),
-      whatsapp,
+      phone,
       {
         name: "tool",
         label: "Plataforma de pagamento",
@@ -285,8 +285,8 @@ export const formAltLink = "Prefere marcar direto? [Escolha um horário](cal).";
 export const formMessages = {
   required: "Preencha este campo.",
   selectRequired: "Escolha uma opção.",
-  phone: "Informe o WhatsApp com DDD. Exemplo: (11) 99999-9999.",
+  phone: "Informe o telefone com DDD. Exemplo: (11) 99999-9999.",
   sending: "Enviando…",
   failed:
-    "O envio falhou. Tente de novo em instantes ou chame no WhatsApp.",
+    "O envio falhou. Tente de novo em instantes ou escolha um horário no link abaixo.",
 };

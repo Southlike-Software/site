@@ -5,7 +5,6 @@ export const clinicas: NicheContent = {
   slug: "clinicas",
   name: "Clínicas",
   service: "Recepcionista com IA no WhatsApp para clínicas",
-  whatsappMessage: "Olá! Vim pelo site da Southlike e quero saber mais sobre a recepção com IA para clínicas.",
 
   seo: {
     title: "Recepção com IA para clínicas no WhatsApp | Southlike",

@@ -10,14 +10,13 @@ export const cta = {
   /** Botão do cabeçalho. */
   nav: "Agendar conversa",
   cal: "Agendar 30 minutos",
-  whatsapp: "Chamar no WhatsApp",
   form: "Pedir análise gratuita",
   /** Aviso ao lado do formulário. */
-  formPromise: "Resposta em até 2 horas úteis, pelo WhatsApp.",
+  formPromise: "Resposta em até 2 horas úteis.",
 };
 
 /** Três fatos curtos para perto do CTA principal. */
-export const assurances = ["Conversa gratuita de 30 minutos", "Garantia de 30 dias", "Direto com o fundador"];
+export const assurances = ["Conversa gratuita de 30 minutos", "Garantia de 30 dias", "Direto com quem constrói"];
 
 export const sections = {
   how: "Como funciona",
@@ -68,8 +67,8 @@ export const terms: Item[] = [
 
 /** Frase abaixo dos dois pacotes de cada nicho. */
 export const packagesNote =
-  "Mensalidade fixa, definida na proposta. Os dois pacotes incluem implementação sob medida, treinamento da equipe e suporte direto do fundador.";
+  "Mensalidade fixa, definida na proposta. Os dois pacotes incluem implementação sob medida, treinamento da equipe e suporte direto, sem intermediários.";
 
 /** Texto padrão do bloco final de contato. */
 export const closingText =
-  "30 minutos, sem custo. Ou deixe seus dados: respondemos em até 2 horas úteis, pelo WhatsApp.";
+  "30 minutos, sem custo. Ou deixe seus dados: respondemos em até 2 horas úteis.";

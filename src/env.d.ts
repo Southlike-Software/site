@@ -2,7 +2,6 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_CAL_URL?: string;
-  readonly PUBLIC_WHATSAPP_NUMBER?: string;
   readonly CONVEX_URL?: string;
   readonly LEADS_INGEST_SECRET?: string;
 }

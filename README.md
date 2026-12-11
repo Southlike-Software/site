@@ -14,7 +14,7 @@ Site de marketing em pt-BR da Southlike Software: automação com IA para quem j
 ## Onde mexer
 
 - **Texto:** `src/content/` (home, um arquivo por nicho, formulários, política de privacidade).
-- **WhatsApp, Cal.com, CNPJ, navegação, preço:** `src/config/site.ts`.
+- **Cal.com, CNPJ, navegação, preço:** `src/config/site.ts`.
 - **Formulário de lead:** `src/components/forms/LeadForm.astro` → `POST /api/lead` → Convex.
 - **Redirects (www → apex, páginas aposentadas):** `vercel.json`.
 
@@ -23,6 +23,5 @@ Site de marketing em pt-BR da Southlike Software: automação com IA para quem j
 ```
 CONVEX_URL=https://<deployment>.convex.cloud
 LEADS_INGEST_SECRET=...        # igual à env de mesmo nome no deployment do Convex
-PUBLIC_WHATSAPP_NUMBER=55...   # opcional; sobrepõe o número em src/config/site.ts
 PUBLIC_CAL_URL=https://cal.com/southlike   # opcional
 ```

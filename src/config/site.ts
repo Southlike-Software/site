@@ -10,36 +10,18 @@ export const FOOTER_TAGLINE =
 
 export const CAL_URL: string = import.meta.env.PUBLIC_CAL_URL || "https://cal.com/southlike";
 
-// TODO(Marcus): o site ainda não tem número de WhatsApp. Trocar pelo número real
-// (formato internacional, só dígitos, ex.: 5551999999999) ou definir a env
-// PUBLIC_WHATSAPP_NUMBER na Vercel. Enquanto for o placeholder abaixo, os botões
-// de WhatsApp abrem um número inválido.
-const WHATSAPP_PLACEHOLDER = "5500000000000";
-export const WHATSAPP_NUMBER: string =
-  import.meta.env.PUBLIC_WHATSAPP_NUMBER || WHATSAPP_PLACEHOLDER;
-export const WHATSAPP_IS_PLACEHOLDER = WHATSAPP_NUMBER === WHATSAPP_PLACEHOLDER;
-
-const WHATSAPP_DEFAULT_MESSAGE =
-  "Olá! Vim pelo site da Southlike e quero entender como a automação com IA entra na minha operação.";
-
-export function whatsappUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
-
 export const FORM_ANCHOR = "#formulario";
 export const PRIVACY_PATH = "/politica-de-privacidade";
 export const THANKS_PATH = "/obrigado";
 export const LEAD_ENDPOINT = "/api/lead";
 
-export type CtaTarget = "cal" | "whatsapp" | "form" | "how";
+export type CtaTarget = "cal" | "form" | "how";
 
 /** Resolve o destino de um CTA para um href real. */
-export function ctaHref(target: CtaTarget, whatsappMessage?: string): string {
+export function ctaHref(target: CtaTarget): string {
   switch (target) {
     case "cal":
       return CAL_URL;
-    case "whatsapp":
-      return whatsappUrl(whatsappMessage);
     case "form":
       return FORM_ANCHOR;
     case "how":
@@ -47,9 +29,9 @@ export function ctaHref(target: CtaTarget, whatsappMessage?: string): string {
   }
 }
 
-/** Links externos (Cal.com, WhatsApp) abrem em nova aba. */
+/** Links externos (Cal.com) abrem em nova aba. */
 export function isExternal(target: CtaTarget): boolean {
-  return target === "cal" || target === "whatsapp";
+  return target === "cal";
 }
 
 export interface NavLink {

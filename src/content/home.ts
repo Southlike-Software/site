@@ -76,12 +76,12 @@ export const home: HomeContent = {
         text: "Atendimento, qualificação, CRM e painel funcionando juntos.",
       },
       {
-        title: "Direto com o fundador",
+        title: "Direto com quem constrói",
         text: "Você fala com quem desenha e implementa.",
       },
       {
         title: "Engenharia de missão crítica",
-        text: "Marcus Quirino, o fundador, trabalhou em sistemas de missão crítica na ADP Brasil Labs.",
+        text: "O rigor de sistemas que não podem parar, aplicado ao seu atendimento.",
       },
     ],
   },

@@ -5,7 +5,6 @@ export const agencias: NicheContent = {
   slug: "agencias",
   name: "Agências",
   service: "SDR de IA no WhatsApp para agências de marketing",
-  whatsappMessage: "Olá! Vim pelo site da Southlike e quero saber mais sobre o SDR de IA para agências.",
 
   seo: {
     title: "SDR de IA para agências de marketing | Southlike",

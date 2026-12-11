@@ -5,11 +5,10 @@ import { rich } from "../../lib/rich";
 
 interface Props {
   items: FaqItem[];
-  whatsappMessage?: string;
   white?: boolean;
 }
 
-const { items, whatsappMessage, white = false } = Astro.props;
+const { items, white = false } = Astro.props;
 ---
 
 <section class:list={["sec", { "sec--white": white }]} aria-labelledby="faq-titulo">
@@ -22,7 +21,7 @@ const { items, whatsappMessage, white = false } = Astro.props;
         items.map((item, n) => (
           <details open={n === 0}>
             <summary>{item.q}</summary>
-            <p class="faq-a" set:html={rich(item.a, { whatsappMessage })} />
+            <p class="faq-a" set:html={rich(item.a)} />
           </details>
         ))
       }
