@@ -7,7 +7,7 @@ import { chat, store } from "../data/demo";
 
 export function Hook() {
   const f = useCurrentFrame();
-  const notif = cue("hook", "Alguém", { offset: -0.1 });
+  const notif = cue("hook", "Uma", { offset: -0.1 });
   const buy = cue("hook", "comprar");
   const team = cue("hook", "equipe");
   const tomorrow = cue("hook", "amanhã");

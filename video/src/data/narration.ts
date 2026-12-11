@@ -23,9 +23,9 @@ export interface NarrationSegment {
 export const narration: NarrationSegment[] = [
   {
     id: "hook",
-    text: "São 22h40. Alguém acabou de perguntar se o seu produto tem no tamanho dela. Ela quer comprar agora. E a sua equipe só vai ver a mensagem amanhã.",
-    say: "São dez e quarenta da noite. Alguém acabou de perguntar se o seu produto tem no tamanho dela. Ela quer comprar agora. E a sua equipe só vai ver a mensagem amanhã.",
-    piper: "São dez e quarenta da noite. Alguém acabou de perguntar se o seu produto tem no tamanho dela. Ela quer comprar agora. E a sua equipe só vai ver a mensagem amanhã.",
+    text: "São 22h40. Uma cliente acabou de perguntar se ainda tem o tamanho dela. Ela quer comprar agora. E a sua equipe só vai ver a mensagem amanhã.",
+    say: "São dez e quarenta da noite. Uma cliente acabou de perguntar se ainda tem o tamanho dela. Ela quer comprar agora. E a sua equipe só vai ver a mensagem amanhã.",
+    piper: "São dez e quarenta da noite. Uma cliente acabou de perguntar se ainda tem o tamanho dela. Ela quer comprar agora. E a sua equipe só vai ver a mensagem amanhã.",
     pauseAfter: 0.7,
   },
   {
@@ -72,9 +72,9 @@ export const narration: NarrationSegment[] = [
   },
   {
     id: "process",
-    text: "Cada operação tem as suas ferramentas e os seus roteiros. Por isso a gente não vende robô pronto. Primeiro, uma conversa de 30 minutos, sem custo. Depois, um diagnóstico com escopo, prazo e valor fechados. Aí construímos, integramos e colocamos no ar com a sua equipe.",
-    say: "Cada operação tem as suas ferramentas e os seus roteiros. Por isso a gente não vende robô pronto. Primeiro, uma conversa de trinta minutos, sem custo. Depois, um diagnóstico com escopo, prazo e valor fechados. Aí construímos, integramos e colocamos no ar com a sua equipe.",
-    piper: "Cada operação tem as suas ferramentas e os seus roteiros. Por isso a gente não vende robô pronto. Primeiro, uma conversa de trinta minutos, sem custo. Depois, um diagnóstico com escopo, prazo e valor fechados. Aí construímos, integramos e colocamos no ar com a sua equipe.",
+    text: "Cada operação tem as suas ferramentas e os seus roteiros. Por isso, a gente não vende robô pronto. Primeiro, uma conversa de 30 minutos, sem custo. Depois, um diagnóstico com escopo, prazo e valor fechados. Aí construímos, integramos e colocamos no ar com a sua equipe.",
+    say: "Cada operação tem as suas ferramentas e os seus roteiros. Por isso, a gente não vende robô pronto. Primeiro, uma conversa de trinta minutos, sem custo. Depois, um diagnóstico com escopo, prazo e valor fechados. Aí construímos, integramos e colocamos no ar com a sua equipe.",
+    piper: "Cada operação tem as suas ferramentas e os seus roteiros. Por isso, a gente não vende robô pronto. Primeiro, uma conversa de trinta minutos, sem custo. Depois, um diagnóstico com escopo, prazo e valor fechados. Aí construímos, integramos e colocamos no ar com a sua equipe.",
     pauseAfter: 0.6,
   },
   {
