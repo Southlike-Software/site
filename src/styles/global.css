@@ -3,17 +3,42 @@
 
 /* ------------------------------------------------------------------ tokens */
 :root {
-  --nevoa: #edeff2;
-  --branco: #ffffff;
-  --grafite: #1c2027;
+  /* Paleta: Sinal (laranja), a original do Ao vivo.
+     Cada paleta troca só este bloco. Os nomes dizem o papel, não a cor. */
+  color-scheme: light;
+
+  /* superfícies */
+  --pagina: #edeff2;
+  --superficie: #ffffff;
+  --painel: #f6f7f9;
+  --campo: #ffffff;
+
+  /* texto e linhas sobre página e superfícies */
+  --tinta: #1c2027;
   --chumbo: #59606c;
-  --sinal: #ff5b1f;
-  --sinal-escuro: #a93600;
   --linha: #d5d9e0;
   --borda-campo: #8b93a0;
+  --placeholder: #6b7280;
   --erro: #b42318;
-  --pane: #f6f7f9;
-  --sobre-grafite: #c9ced6;
+
+  /* blocos escuros: balão da IA, contato, rodapé, botão flutuante */
+  --escuro: #1c2027;
+  --sobre-escuro: #ffffff;
+  --sobre-escuro-suave: #c9ced6;
+
+  /* cor de sinal: ação principal e "feito pelo sistema" */
+  --sinal: #ff5b1f;
+  --sinal-hover: #ff733f;
+  --sobre-sinal: #1c2027;
+  --sinal-texto: #a93600; /* sinal como texto sobre página e superfícies */
+  --sinal-no-escuro: #ff5b1f; /* sinal como texto ou ícone sobre blocos escuros */
+  --marca-pagina: #ff5b1f; /* pontos e fios finos sobre página e superfícies */
+  --marca-bloco: #ff5b1f; /* os mesmos, sobre blocos escuros */
+  --marca: var(--marca-pagina);
+
+  --sombra: 28 32 39;
+  --sombra-demo: 0.38;
+  --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231c2027' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 
   --sans: "Mona Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -45,6 +70,16 @@
   --sec: clamp(3.5rem, 2.5rem + 4vw, 5.75rem);
 }
 
+/* Pontos e fios usam --marca; dentro de um bloco escuro ela muda de tom,
+   e volta ao normal no painel do formulário, que é uma superfície. */
+.on-dark {
+  --marca: var(--marca-bloco);
+}
+
+.on-dark .contact-panel {
+  --marca: var(--marca-pagina);
+}
+
 /* -------------------------------------------------------------------- base */
 *,
 *::before,
@@ -61,8 +96,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--nevoa);
-  color: var(--grafite);
+  background: var(--pagina);
+  color: var(--tinta);
   font-family: var(--sans);
   font-size: var(--fs-3);
   font-weight: 420;
@@ -110,18 +145,18 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--grafite);
+  outline: 2px solid var(--tinta);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 .on-dark :focus-visible {
-  outline-color: var(--branco);
+  outline-color: var(--sobre-escuro);
 }
 
 ::selection {
   background: var(--sinal);
-  color: var(--grafite);
+  color: var(--sobre-sinal);
 }
 
 .sr-only {
@@ -142,8 +177,8 @@ textarea {
   top: -4rem;
   z-index: 50;
   padding: 0.6rem 0.9rem;
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--escuro);
+  color: var(--sobre-escuro);
   border-radius: var(--r-md);
   text-decoration: none;
 }
@@ -210,12 +245,12 @@ textarea {
 }
 
 .textlink {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
   font-weight: 560;
 }
 
 .on-dark .textlink {
-  color: var(--sinal);
+  color: var(--sinal-no-escuro);
 }
 
 /* ----------------------------------------------------------------- buttons */
@@ -248,34 +283,34 @@ textarea {
 
 .btn--primary {
   background: var(--sinal);
-  color: var(--grafite);
+  color: var(--sobre-sinal);
 }
 
 .btn--primary:hover {
-  background: #ff733f;
+  background: var(--sinal-hover);
 }
 
 .btn--ghost {
-  background: var(--branco);
-  border-color: var(--grafite);
-  color: var(--grafite);
+  background: var(--superficie);
+  border-color: var(--tinta);
+  color: var(--tinta);
 }
 
 .btn--ghost:hover {
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--tinta);
+  color: var(--superficie);
 }
 
 .on-dark .btn--ghost {
   background: transparent;
-  border-color: var(--sobre-grafite);
-  color: var(--branco);
+  border-color: var(--sobre-escuro-suave);
+  color: var(--sobre-escuro);
 }
 
 .on-dark .btn--ghost:hover {
-  background: var(--branco);
-  border-color: var(--branco);
-  color: var(--grafite);
+  background: var(--sobre-escuro);
+  border-color: var(--sobre-escuro);
+  color: var(--escuro);
 }
 
 .btn--small {
@@ -310,12 +345,12 @@ textarea {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--sinal);
+  background: var(--marca);
   flex: none;
 }
 
 .on-dark .assure {
-  color: var(--sobre-grafite);
+  color: var(--sobre-escuro-suave);
 }
 
 /* ------------------------------------------------------------------ header */
@@ -347,8 +382,8 @@ textarea {
   width: 2rem;
   height: 2rem;
   border-radius: 8px;
-  background: var(--grafite);
-  color: var(--sinal);
+  background: var(--escuro);
+  color: var(--sinal-no-escuro);
   flex: none;
 }
 
@@ -393,11 +428,11 @@ textarea {
 
 .hd-nav a:hover,
 .hd-nav a[aria-current="page"] {
-  color: var(--grafite);
+  color: var(--tinta);
 }
 
 .hd-nav a[aria-current="page"] {
-  box-shadow: inset 0 -2px 0 var(--sinal);
+  box-shadow: inset 0 -2px 0 var(--marca);
 }
 
 .hd-actions {
@@ -413,7 +448,7 @@ textarea {
   gap: 0.5rem;
   min-height: 2.5rem;
   padding: 0.45rem 0.8rem;
-  border: 1.5px solid var(--grafite);
+  border: 1.5px solid var(--tinta);
   border-radius: var(--r-md);
   background: transparent;
   font-size: var(--fs-2);
@@ -454,7 +489,7 @@ textarea {
 .menu {
   border-top: 1px solid var(--linha);
   border-bottom: 1px solid var(--linha);
-  background: var(--branco);
+  background: var(--superficie);
 }
 
 .menu[hidden] {
@@ -480,7 +515,7 @@ textarea {
 }
 
 .menu a[aria-current="page"] {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
 }
 
 @media (min-width: 66rem) {
@@ -537,12 +572,12 @@ textarea {
 .demo {
   position: relative;
   width: 100%;
-  background: var(--branco);
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--r-lg);
   box-shadow:
-    0 1px 0 rgba(28, 32, 39, 0.04),
-    0 28px 56px -32px rgba(28, 32, 39, 0.38);
+    0 1px 0 rgb(var(--sombra) / 0.04),
+    0 28px 56px -32px rgb(var(--sombra) / var(--sombra-demo));
   overflow: hidden;
 }
 
@@ -559,8 +594,8 @@ textarea {
   flex: none;
   padding: 0.2rem 0.5rem;
   border-radius: var(--r-sm);
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--escuro);
+  color: var(--sobre-escuro);
   font-size: var(--fs-1);
   font-weight: 600;
   line-height: 1.3;
@@ -602,11 +637,11 @@ textarea {
 }
 
 .demo-tab:hover {
-  color: var(--grafite);
+  color: var(--tinta);
 }
 
 .demo-tab[aria-selected="true"] {
-  color: var(--grafite);
+  color: var(--tinta);
 }
 
 .demo-tab[aria-selected="true"]::after {
@@ -617,7 +652,7 @@ textarea {
   bottom: -1px;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: var(--sinal);
+  background: var(--marca);
 }
 
 .demo-tab:focus-visible {
@@ -649,7 +684,7 @@ textarea {
   align-content: start;
   gap: var(--s-4);
   padding: var(--s-4);
-  background: var(--pane);
+  background: var(--painel);
   min-width: 0;
 }
 
@@ -665,7 +700,7 @@ textarea {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background: var(--branco);
+  background: var(--superficie);
   border: 1px solid var(--linha);
   font-weight: 620;
   font-size: var(--fs-2);
@@ -704,15 +739,15 @@ textarea {
 
 .msg--cliente {
   justify-self: start;
-  background: var(--branco);
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-bottom-left-radius: 4px;
 }
 
 .msg--ia {
   justify-self: end;
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--escuro);
+  color: var(--sobre-escuro);
   border-bottom-right-radius: 4px;
 }
 
@@ -722,7 +757,7 @@ textarea {
   padding: 0.05rem 0.35rem;
   border-radius: 4px;
   background: var(--sinal);
-  color: var(--grafite);
+  color: var(--sobre-sinal);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1.4;
@@ -781,7 +816,7 @@ textarea {
   height: 1.0625rem;
   border-radius: 50%;
   background: var(--sinal);
-  color: var(--grafite);
+  color: var(--sobre-sinal);
 }
 
 .ev-dot svg {
@@ -853,12 +888,12 @@ textarea {
     min-height: 2.5rem;
     padding: 0 0.75rem;
     border-radius: 8px;
-    background: var(--pane);
+    background: var(--painel);
     text-align: left;
   }
   .demo-tab[aria-selected="true"] {
-    background: var(--grafite);
-    color: var(--branco);
+    background: var(--escuro);
+    color: var(--sobre-escuro);
   }
   .demo-tab[aria-selected="true"]::after {
     left: auto;
@@ -893,7 +928,7 @@ textarea {
 }
 
 .sec--white {
-  background: var(--branco);
+  background: var(--superficie);
 }
 
 .sec--tight {
@@ -977,8 +1012,8 @@ textarea {
 }
 
 .marks--done > li::before {
-  border-color: var(--sinal);
-  background: var(--sinal);
+  border-color: var(--marca);
+  background: var(--marca);
 }
 
 .marks--big > li {
@@ -1022,7 +1057,7 @@ textarea {
 
 /* Índice dos quatro nichos: linhas clicáveis, não cartões. */
 .index {
-  border-top: 1.5px solid var(--grafite);
+  border-top: 1.5px solid var(--tinta);
 }
 
 .index a {
@@ -1042,7 +1077,7 @@ textarea {
 
 .index-title {
   font-weight: 620;
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -1054,7 +1089,7 @@ textarea {
 
 .index a:hover .index-name,
 .index a:focus-visible .index-name {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
 }
 
 @media (min-width: 52rem) {
@@ -1087,8 +1122,8 @@ textarea {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--escuro);
+  color: var(--sobre-escuro);
   font-weight: 620;
 }
 
@@ -1159,7 +1194,7 @@ textarea {
 .steps--list > li p {
   grid-column: auto;
   max-width: 34ch;
-  color: var(--grafite);
+  color: var(--tinta);
 }
 
 /* Cronograma: quatro fases no tempo. */
@@ -1183,7 +1218,7 @@ textarea {
   width: 0.6875rem;
   height: 0.6875rem;
   border-radius: 50%;
-  background: var(--sinal);
+  background: var(--marca);
 }
 
 .timeline > li::after {
@@ -1300,13 +1335,13 @@ textarea {
 }
 
 .note a {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
   font-weight: 560;
 }
 
 /* Condições: tabela de definições. */
 .terms {
-  border-top: 1.5px solid var(--grafite);
+  border-top: 1.5px solid var(--tinta);
 }
 
 .terms > div {
@@ -1343,23 +1378,23 @@ textarea {
   gap: var(--s-2);
   align-content: start;
   padding: var(--s-5);
-  background: var(--branco);
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--r-lg);
 }
 
 .sec--white .pack {
-  background: var(--nevoa);
+  background: var(--pagina);
   border-color: transparent;
 }
 
 .pack--full {
-  border-color: var(--grafite);
+  border-color: var(--tinta);
   border-width: 1.5px;
 }
 
 .sec--white .pack--full {
-  border-color: var(--grafite);
+  border-color: var(--tinta);
 }
 
 .pack p {
@@ -1377,7 +1412,7 @@ textarea {
 
 /* --------------------------------------------------------------------- faq */
 .faq {
-  border-top: 1.5px solid var(--grafite);
+  border-top: 1.5px solid var(--tinta);
 }
 
 .faq details {
@@ -1424,13 +1459,13 @@ textarea {
 }
 
 .faq-a a {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
 }
 
 /* ----------------------------------------------------------------- contact */
 .contact {
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--escuro);
+  color: var(--sobre-escuro);
   padding-block: var(--sec);
 }
 
@@ -1447,7 +1482,7 @@ textarea {
 }
 
 .contact-text p {
-  color: var(--sobre-grafite);
+  color: var(--sobre-escuro-suave);
   font-size: var(--fs-4);
   line-height: 1.45;
   max-width: 32ch;
@@ -1457,14 +1492,14 @@ textarea {
   display: grid;
   gap: var(--s-5);
   padding: var(--s-5);
-  background: var(--branco);
-  color: var(--grafite);
+  background: var(--superficie);
+  color: var(--tinta);
   border-radius: var(--r-lg);
   scroll-margin-top: 1.5rem;
 }
 
 .on-dark .contact-panel :focus-visible {
-  outline-color: var(--grafite);
+  outline-color: var(--tinta);
 }
 
 .contact-promise {
@@ -1480,7 +1515,7 @@ textarea {
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 50%;
-  background: var(--sinal);
+  background: var(--marca);
   flex: none;
 }
 
@@ -1530,7 +1565,7 @@ textarea {
 }
 
 .lf-req {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
 }
 
 .lf-optional {
@@ -1544,30 +1579,30 @@ textarea {
   padding: 0.65rem 0.8rem;
   border: 1.5px solid var(--borda-campo);
   border-radius: var(--r-md);
-  background: var(--branco);
+  background: var(--campo);
   font-size: 1rem;
   line-height: 1.3;
 }
 
 .lf-input::placeholder {
-  color: #6b7280;
+  color: var(--placeholder);
 }
 
 .lf-input:hover {
-  border-color: var(--grafite);
+  border-color: var(--tinta);
 }
 
 .lf-input:focus-visible {
-  outline: 2px solid var(--grafite);
+  outline: 2px solid var(--tinta);
   outline-offset: 1px;
-  border-color: var(--grafite);
+  border-color: var(--tinta);
   border-radius: var(--r-md);
 }
 
 .lf-select {
   appearance: none;
   padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231c2027' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-image: var(--seta-select);
   background-repeat: no-repeat;
   background-position: right 0.8rem center;
   background-size: 1rem;
@@ -1617,7 +1652,7 @@ textarea {
   border: 0;
   border-radius: var(--r-md);
   background: var(--sinal);
-  color: var(--grafite);
+  color: var(--sobre-sinal);
   font-weight: 620;
   font-size: var(--fs-3);
   letter-spacing: -0.01em;
@@ -1626,7 +1661,7 @@ textarea {
 }
 
 .lf-submit:hover {
-  background: #ff733f;
+  background: var(--sinal-hover);
 }
 
 .lf-submit:disabled {
@@ -1642,7 +1677,7 @@ textarea {
 
 .lf-legal a,
 .lf-alt a {
-  color: var(--grafite);
+  color: var(--tinta);
   font-weight: 560;
 }
 
@@ -1656,8 +1691,8 @@ textarea {
 
 /* ------------------------------------------------------------------ footer */
 .ft {
-  background: var(--grafite);
-  color: var(--sobre-grafite);
+  background: var(--escuro);
+  color: var(--sobre-escuro-suave);
   font-size: var(--fs-2);
 }
 
@@ -1669,12 +1704,12 @@ textarea {
 }
 
 .ft .brand {
-  color: var(--branco);
+  color: var(--sobre-escuro);
 }
 
 .ft .brand-mark {
   background: var(--sinal);
-  color: var(--grafite);
+  color: var(--sobre-sinal);
 }
 
 .ft-brand {
@@ -1693,7 +1728,7 @@ textarea {
 
 .ft-title {
   margin-bottom: var(--s-2);
-  color: var(--branco);
+  color: var(--sobre-escuro);
   font-size: var(--fs-2);
   font-weight: 620;
 }
@@ -1705,7 +1740,7 @@ textarea {
 }
 
 .ft-cols a:hover {
-  color: var(--branco);
+  color: var(--sobre-escuro);
   text-decoration: underline;
 }
 
@@ -1727,7 +1762,7 @@ textarea {
 }
 
 .ft-legal a {
-  color: var(--branco);
+  color: var(--sobre-escuro);
 }
 
 @media (min-width: 40rem) {
@@ -1759,12 +1794,12 @@ textarea {
   padding: 0 1rem;
   border-radius: 999px;
   border: 1.5px solid rgba(255, 255, 255, 0.5);
-  background: var(--grafite);
-  color: var(--branco);
+  background: var(--escuro);
+  color: var(--sobre-escuro);
   font-size: var(--fs-2);
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 10px 24px -10px rgba(28, 32, 39, 0.6);
+  box-shadow: 0 10px 24px -10px rgb(var(--sombra) / 0.6);
   transition:
     opacity 0.2s,
     transform 0.2s,
@@ -1774,7 +1809,7 @@ textarea {
 .wa svg {
   width: 1.4rem;
   height: 1.4rem;
-  color: var(--sinal);
+  color: var(--sinal-no-escuro);
 }
 
 .wa[data-hidden] {
@@ -1847,7 +1882,7 @@ textarea {
 }
 
 .prose a {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
   font-weight: 520;
 }
 
@@ -1858,7 +1893,7 @@ textarea {
 .prose blockquote {
   margin: 0;
   padding-left: var(--s-4);
-  border-left: 3px solid var(--sinal);
+  border-left: 3px solid var(--marca);
   color: var(--chumbo);
 }
 
@@ -1886,7 +1921,7 @@ textarea {
 
 .prose th {
   font-weight: 620;
-  border-bottom: 1.5px solid var(--grafite);
+  border-bottom: 1.5px solid var(--tinta);
 }
 
 .prose code {
@@ -1896,7 +1931,7 @@ textarea {
 
 /* ------------------------------------------------------------------- posts */
 .posts {
-  border-top: 1.5px solid var(--grafite);
+  border-top: 1.5px solid var(--tinta);
 }
 
 .posts a {
@@ -1913,7 +1948,7 @@ textarea {
 }
 
 .posts a:hover .h3 {
-  color: var(--sinal-escuro);
+  color: var(--sinal-texto);
 }
 
 .posts p {
@@ -1934,7 +1969,7 @@ textarea {
 .archive {
   padding: var(--s-4);
   border-radius: var(--r-md);
-  background: var(--branco);
+  background: var(--superficie);
   border: 1px solid var(--linha);
   font-size: var(--fs-2);
   max-width: 44rem;
