@@ -27,7 +27,7 @@ const blogLastmod = Object.fromEntries(
 );
 
 // https://astro.build/config
-// Redirects (www → apex, /automacao-para-imobiliarias → /) ficam no vercel.json.
+// Redirects (www → apex, páginas e posts aposentados) ficam no vercel.json.
 export default defineConfig({
   output: 'static',
   // URLs sem barra no fim, iguais aos links internos: canonical, sitemap e

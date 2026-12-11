@@ -1995,54 +1995,6 @@ html:not(.js) .demo-panel[hidden] {
   }
 }
 
-/* ---------------------------------------------------------- whatsapp float */
-.wa {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3.25rem;
-  padding: 0 1rem;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  background: var(--escuro);
-  color: var(--sobre-escuro);
-  font-size: var(--fs-2);
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 10px 24px -10px rgb(var(--sombra) / 0.6);
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-
-.wa svg {
-  width: 1.4rem;
-  height: 1.4rem;
-  color: var(--sinal-no-escuro);
-}
-
-.wa[data-hidden] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-}
-
-@media (max-width: 39.99rem) {
-  .wa {
-    width: 3.25rem;
-    padding: 0;
-    justify-content: center;
-  }
-  .wa-label {
-    display: none;
-  }
-}
-
 /* ------------------------------------------------------------------- prose */
 .prose {
   max-width: 44rem;
@@ -2178,15 +2130,6 @@ html:not(.js) .demo-panel[hidden] {
     display: grid;
     gap: 0.25rem;
   }
-}
-
-.archive {
-  padding: var(--s-4);
-  border-radius: var(--r-md);
-  background: var(--superficie);
-  border: 1px solid var(--linha);
-  font-size: var(--fs-2);
-  max-width: 44rem;
 }
 
 .post-meta {

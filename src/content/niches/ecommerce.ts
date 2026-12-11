@@ -5,8 +5,6 @@ export const ecommerce: NicheContent = {
   slug: "ecommerce",
   name: "E-commerce",
   service: "Atendimento com IA no WhatsApp e recuperação de carrinho abandonado para e-commerce",
-  whatsappMessage:
-    "Olá! Vim pelo site da Southlike e quero saber mais sobre atendimento e recuperação de carrinho com IA.",
 
   seo: {
     title: "IA para atendimento e carrinho abandonado | Southlike",

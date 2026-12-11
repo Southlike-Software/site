@@ -1,4 +1,4 @@
-import { CAL_URL, FORM_ANCHOR, PRIVACY_PATH, whatsappUrl } from "../config/site";
+import { CAL_URL, FORM_ANCHOR, PRIVACY_PATH } from "../config/site";
 
 const escapeHtml = (s: string) =>
   s
@@ -8,18 +8,14 @@ const escapeHtml = (s: string) =>
     .replace(/"/g, "&quot;");
 
 interface RichOptions {
-  /** Mensagem pré-preenchida para links com alvo "whatsapp". */
-  whatsappMessage?: string;
   /** Classe aplicada aos <a> gerados. */
   linkClass?: string;
 }
 
-function resolve(target: string, opts: RichOptions): { href: string; external: boolean } {
+function resolve(target: string): { href: string; external: boolean } {
   switch (target) {
     case "cal":
       return { href: CAL_URL, external: true };
-    case "whatsapp":
-      return { href: whatsappUrl(opts.whatsappMessage), external: true };
     case "privacidade":
       return { href: PRIVACY_PATH, external: false };
     case "formulario":
@@ -38,7 +34,7 @@ export function rich(text: string, opts: RichOptions = {}): string {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, target: string) => {
-      const { href, external } = resolve(target, opts);
+      const { href, external } = resolve(target);
       const rel = external ? ' target="_blank" rel="noopener"' : "";
       return `<a href="${escapeHtml(href)}"${cls}${rel}>${label}</a>`;
     });

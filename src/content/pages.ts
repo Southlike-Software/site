@@ -6,14 +6,14 @@ import type { ClosingCta, Item } from "./types";
 
 export const sobre = {
   seo: {
-    title: "Sobre a Southlike Software e o fundador, Marcus Quirino",
+    title: "Sobre a Southlike Software | Automação com IA",
     description:
-      "A Southlike foi fundada por Marcus Quirino, engenheiro de software com experiência em sistemas de missão crítica. Veja como trabalhamos.",
+      "A Southlike Software é uma empresa brasileira de software que constrói automação com IA para quem já vende online. Veja como trabalhamos.",
   },
   title: "Engenharia de missão crítica, a serviço de quem vende online.",
   paragraphs: [
-    "A Southlike foi fundada por Marcus Quirino, engenheiro de software com experiência em sistemas de missão crítica na ADP Brasil Labs, um dos maiores provedores de tecnologia de RH e folha de pagamento do mundo.",
-    "Hoje esse rigor resolve um problema simples de explicar: responder rápido, qualificar bem e não deixar venda parada.",
+    "A Southlike Software é uma empresa brasileira de software. Construímos automação com IA para clínicas, e-commerce, agências e produtos digitais, em todo o Brasil, com trabalho 100% remoto.",
+    "Levamos o rigor de sistemas de missão crítica a um problema simples de explicar: responder rápido, qualificar bem e não deixar venda parada.",
   ],
   principlesTitle: "Como trabalhamos",
   principles: [
@@ -31,7 +31,7 @@ export const sobre = {
     },
   ] satisfies Item[],
   cta: {
-    title: "Quer conversar com o Marcus?",
+    title: "Quer conversar com a gente?",
     text: "30 minutos, sem custo e sem pressão.",
   } satisfies ClosingCta,
 };
@@ -50,7 +50,7 @@ export const servicos = {
     return { ...card, packages: n.packages };
   }),
   includes:
-    "Em todos os pacotes: implementação sob medida, integração com as ferramentas do escopo, treinamento da equipe, suporte direto do fundador e ajuste contínuo.",
+    "Em todos os pacotes: implementação sob medida, integração com as ferramentas do escopo, treinamento da equipe, suporte direto e ajuste contínuo.",
   linkLabel: "Ver detalhes",
 };
 
@@ -59,7 +59,7 @@ export const obrigado = {
   title: "Recebemos seus dados.",
   stepsTitle: "O que acontece agora",
   steps: [
-    "Em até 2 horas úteis você recebe uma mensagem no WhatsApp.",
+    "Em até 2 horas úteis a gente entra em contato.",
     "Marcamos uma conversa de 30 minutos.",
     "Se houver encaixe, você recebe um plano com escopo, prazo e valor.",
   ],
@@ -79,9 +79,6 @@ export const blog = {
   empty: "Ainda não há artigos por aqui.",
   back: "Voltar ao blog",
   updated: "atualizado em",
-  archiveLabel: "Arquivo",
-  archiveNotice:
-    "Artigo da época em que a Southlike atendia imobiliárias. Hoje trabalhamos com clínicas, e-commerce, agências e produtos digitais.",
 };
 
 export const privacidade = {

@@ -2,7 +2,7 @@
  * Formato da copy (rodada 2: texto curto, escrito do zero).
  *
  * Strings marcadas como "rich" aceitam **negrito** e links [texto](alvo), onde
- * alvo é uma URL ou um token: cal, whatsapp, privacidade, formulario.
+ * alvo é uma URL ou um token: cal, privacidade, formulario.
  * Use `rich()` de src/lib/rich.ts com set:html para renderizar.
  */
 
@@ -71,8 +71,6 @@ export interface NicheContent {
   name: string;
   /** O serviço, por extenso (schema.org serviceType e /llms.txt). */
   service: string;
-  /** Mensagem pré-preenchida do WhatsApp nesta página. */
-  whatsappMessage: string;
   seo: Seo;
   hero: { h1: string; sub: string };
   pains: { title: string; items: string[] };

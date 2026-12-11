@@ -43,7 +43,7 @@ function setupForm(form: HTMLFormElement) {
   const msg = {
     required: form.dataset.msgRequired ?? "Preencha este campo.",
     select: form.dataset.msgSelect ?? "Escolha uma opção.",
-    phone: form.dataset.msgPhone ?? "Informe um WhatsApp com DDD.",
+    phone: form.dataset.msgPhone ?? "Informe um telefone com DDD.",
     sending: form.dataset.msgSending ?? "Enviando…",
     failed: form.dataset.msgFailed ?? "Não foi possível enviar agora.",
   };

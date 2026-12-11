@@ -9,6 +9,7 @@
       "permanent": true
     },
     { "source": "/automacao-para-imobiliarias", "destination": "/", "permanent": true },
+    { "source": "/blog/por-que-sua-imobiliaria-precisa-de-ia", "destination": "/blog", "permanent": true },
     { "source": "/automation", "destination": "/", "permanent": true },
     { "source": "/about", "destination": "/sobre", "permanent": true }
   ]

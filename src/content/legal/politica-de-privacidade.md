@@ -2,7 +2,7 @@
 
 **Última atualização:** 11 de dezembro de 2026
 
-Esta política explica como a **Southlike Software** (CNPJ 54.321.835/0001-72) trata os dados pessoais de quem navega em southlikesoftware.com e de quem entra em contato com a gente pelo formulário, pelo WhatsApp ou pela agenda. Ela segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
+Esta política explica como a **Southlike Software** (CNPJ 54.321.835/0001-72) trata os dados pessoais de quem navega em southlikesoftware.com e de quem entra em contato com a gente pelo formulário, pelo e-mail ou pela agenda. Ela segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
 
 Se você quiser a versão curta: pedimos só o necessário para responder o seu contato, não vendemos seus dados e você pode pedir acesso, correção ou exclusão a qualquer momento pelo e-mail [contato@southlikesoftware.com](mailto:contato@southlikesoftware.com).
 
@@ -20,8 +20,8 @@ Esta política cobre apenas o site e os nossos canais de contato. Quando prestam
 
 **Dados que você nos envia**
 
-- No formulário: nome, empresa, número de WhatsApp e as respostas sobre a sua operação (tipo de negócio, ferramenta que usa, volume aproximado e principal dificuldade), além de qualquer texto que você decidir escrever.
-- No WhatsApp e no e-mail: o seu número ou endereço e o conteúdo das mensagens que você enviar.
+- No formulário: nome, empresa, telefone e as respostas sobre a sua operação (tipo de negócio, ferramenta que usa, volume aproximado e principal dificuldade), além de qualquer texto que você decidir escrever.
+- No e-mail: o seu endereço e o conteúdo das mensagens que você enviar.
 - No agendamento pelo Cal.com: nome, e-mail e as informações que você preencher ao marcar o horário.
 
 **Dados coletados automaticamente**
@@ -29,7 +29,7 @@ Esta política cobre apenas o site e os nossos canais de contato. Quando prestam
 - Dados técnicos do envio do formulário: endereço IP, navegador e sistema (user agent), página de origem e data e hora.
 - Dados de navegação: páginas visitadas, cliques em botões, origem do acesso e identificadores gerados por cookies ou tecnologias semelhantes, por meio das ferramentas de análise listadas na seção 5.
 
-Não pedimos dados sensíveis (como dados de saúde) pelo site. Por favor, não envie esse tipo de informação pelo formulário ou pelo WhatsApp.
+Não pedimos dados sensíveis (como dados de saúde) pelo site. Por favor, não envie esse tipo de informação pelo formulário ou pelo e-mail.
 
 ## 3. Para que usamos e com qual base legal
 
@@ -51,7 +51,6 @@ Compartilhamos dados apenas com fornecedores que nos ajudam a operar o site e o 
 - **Convex** — banco de dados onde ficam os contatos recebidos pelo formulário.
 - **PostHog** — análise de uso do site.
 - **Cal.com** — agendamento da consulta.
-- **WhatsApp (Meta)** — conversa com você, quando você escolhe esse canal.
 - **Discord** — ferramenta interna em que a nossa equipe recebe o aviso de um novo contato.
 
 Também podemos compartilhar dados quando houver obrigação legal ou ordem de autoridade competente.

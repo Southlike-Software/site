@@ -1,31 +1,28 @@
 ---
-// Os dois botões que se repetem: agendar 30 minutos e chamar no WhatsApp.
-import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
-import { CAL_URL, whatsappUrl } from "../../config/site";
+// Os botões que se repetem: agendar 30 minutos e, onde a página tem formulário,
+// pedir a análise gratuita.
+import { CAL_URL, FORM_ANCHOR } from "../../config/site";
 import { cta } from "../../content/ui";
 
 interface Props {
   /** Onde o par aparece, para o evento de clique. */
   location: string;
-  whatsappMessage?: string;
+  /** Mostra o botão que leva ao formulário (#formulario). Desligue onde ele não existe ou já está ao lado. */
+  form?: boolean;
 }
 
-const { location, whatsappMessage } = Astro.props;
+const { location, form = true } = Astro.props;
 ---
 
 <div class="actions">
   <a class="btn btn--primary" href={CAL_URL} target="_blank" rel="noopener" data-cta="cal" data-cta-location={location}>
     {cta.cal}
   </a>
-  <a
-    class="btn btn--ghost"
-    href={whatsappUrl(whatsappMessage)}
-    target="_blank"
-    rel="noopener"
-    data-cta="whatsapp"
-    data-cta-location={location}
-  >
-    <WhatsAppIcon />
-    {cta.whatsapp}
-  </a>
+  {
+    form && (
+      <a class="btn btn--ghost" href={FORM_ANCHOR} data-cta="form" data-cta-location={location}>
+        {cta.form}
+      </a>
+    )
+  }
 </div>

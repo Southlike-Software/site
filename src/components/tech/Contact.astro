@@ -1,5 +1,5 @@
 ---
-// Fechamento de toda página: chamada, os dois botões e o formulário.
+// Fechamento de toda página: chamada, o botão de agendar e o formulário.
 import LeadForm from "../forms/LeadForm.astro";
 import type { FormId } from "../../content/forms";
 import type { ClosingCta } from "../../content/types";
@@ -10,10 +10,9 @@ import Cta from "./Cta.astro";
 interface Props {
   cta: ClosingCta;
   form?: FormId;
-  whatsappMessage?: string;
 }
 
-const { cta, form = "home", whatsappMessage } = Astro.props;
+const { cta, form = "home" } = Astro.props;
 ---
 
 <section class="contact on-dark" aria-labelledby="contato-titulo">
@@ -21,7 +20,7 @@ const { cta, form = "home", whatsappMessage } = Astro.props;
     <div class="contact-text">
       <h2 class="h2" id="contato-titulo">{cta.title}</h2>
       <p>{cta.text}</p>
-      <Cta location="contact" whatsappMessage={whatsappMessage} />
+      <Cta location="contact" form={false} />
       <Assure />
     </div>
     <div class="contact-panel" id="formulario">

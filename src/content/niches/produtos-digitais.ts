@@ -5,8 +5,6 @@ export const produtosDigitais: NicheContent = {
   slug: "produtos-digitais",
   name: "Produtos digitais",
   service: "Qualificação de leads e recuperação de checkout com IA para produtos digitais",
-  whatsappMessage:
-    "Olá! Vim pelo site da Southlike e quero saber mais sobre qualificação e recuperação de checkout com IA.",
 
   seo: {
     title: "IA para lançamentos e checkout abandonado | Southlike",

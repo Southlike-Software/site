@@ -28,13 +28,13 @@ No lint or test scripts are configured. `astro check` needs TypeScript 6.x (7 is
 
 **Astro SSG/SSR hybrid** — most pages are statically generated; API routes use server-side rendering via the Vercel adapter.
 
-Copy lives in `src/content/` as typed data (home, one file per niche, shared labels in `ui.ts`, forms, legal); site-wide constants (WhatsApp number, Cal.com URL, CNPJ, nav) in `src/config/site.ts`. Components decide how copy looks, never what it says.
+Copy lives in `src/content/` as typed data (home, one file per niche, shared labels in `ui.ts`, forms, legal); site-wide constants (Cal.com URL, CNPJ, nav) in `src/config/site.ts`. Components decide how copy looks, never what it says.
 
 `components/forms/LeadForm.astro` (fields per page from `src/content/forms.ts`, behaviour in `src/scripts/lead-form.ts`) → POST to `/api/lead` → Zod validation → Convex `leads:create` mutation (shared-secret guarded) → `/obrigado`. Works without JS (native POST + 303).
 
 The lead API captures metadata (user-agent, referer, IP, page) alongside form fields (name, company, phone, leadVolume, plus optional segment, tool, pain, projectFor, salesModel, message). On Vercel **preview** deployments it validates but does not write to Convex.
 
-Redirects (www → apex, retired `/automacao-para-imobiliarias` → `/`) live in `vercel.json`.
+Redirects (www → apex, retired `/automacao-para-imobiliarias` → `/`, deleted imobiliária blog post → `/blog`) live in `vercel.json`.
 
 SEO/GEO: URLs have no trailing slash (`trailingSlash: 'never'`; `/page/` 308s to `/page`), so canonical, `og:url`, sitemap and internal links all match. `components/seo/BaseHead.astro` emits one JSON-LD `@graph` per page (Organization, founder, WebSite, the page, breadcrumbs, plus page nodes from `src/lib/schema.ts`); validate changes at validator.schema.org. Company facts for schema and `/llms.txt` live in `src/content/entity.ts`: facts only, nothing invented. `/llms.txt` (`src/pages/llms.txt.ts`) is generated from the same copy. Blog posts take `updatedDate` only for real content changes; it feeds `dateModified` and the sitemap `lastmod`.
 
