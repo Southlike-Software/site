@@ -37,10 +37,10 @@ acompanha. Se uma palavra usada como marca sumir do texto, o render avisa.
 ## Voz
 
 - **ElevenLabs** (final): `ELEVENLABS_API_KEY` em `video/.env` (já no
-  `.gitignore`; só para renderizar, não vai para a Vercel). Voz padrão: Eric
-  (pronta, verificada em pt-BR, modelo `eleven_multilingual_v2`). Outra voz:
-  `ELEVENLABS_VOICE_ID`. Vozes da biblioteca (as brasileiras) só funcionam em
-  plano pago, e **uso comercial do áudio exige plano pago** na hora de gerar.
+  `.gitignore`; só para renderizar, não vai para a Vercel). Voz padrão: Li de Sá
+  (biblioteca, pt-BR), modelo `eleven_multilingual_v2`. Outra voz:
+  `ELEVENLABS_VOICE_ID`. Vozes da biblioteca só funcionam em plano pago, e
+  **uso comercial do áudio exige plano pago** (Starter ou acima) na hora de gerar.
   Os MP3 ficam em cache em `.cache/tts`; apague a pasta para gerar de novo.
 - **Piper** (rascunho, `--piper`): voz local `pt_BR-faber-medium` em
   `~/.cache/southlike-vsl`. Só para testar o fluxo: a voz foi treinada a partir

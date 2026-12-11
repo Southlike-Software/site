@@ -1,179 +1,179 @@
 {
  "provider": "elevenlabs",
- "voice": "elevenlabs cjVigY5qzO86Huf0OWal eleven_multilingual_v2",
+ "voice": "elevenlabs wKWBnOlPYvl4CyUsQPoY eleven_multilingual_v2",
  "segments": [
   {
    "id": "hook",
    "file": "narration/hook.wav",
-   "duration": 9.243,
+   "duration": 8.754,
    "pauseAfter": 0.7,
    "words": [
     {
      "text": "São",
      "start": 0.04,
-     "end": 0.648,
+     "end": 0.68,
      "sentence": 0
     },
     {
      "text": "22h40.",
-     "start": 0.648,
-     "end": 1.526,
+     "start": 0.68,
+     "end": 1.605,
      "sentence": 0
     },
     {
      "text": "Alguém",
-     "start": 1.926,
-     "end": 2.251,
+     "start": 2.005,
+     "end": 2.29,
      "sentence": 1
     },
     {
      "text": "acabou",
-     "start": 2.251,
-     "end": 2.576,
+     "start": 2.29,
+     "end": 2.574,
      "sentence": 1
     },
     {
      "text": "de",
-     "start": 2.576,
-     "end": 2.727,
+     "start": 2.574,
+     "end": 2.707,
      "sentence": 1
     },
     {
      "text": "perguntar",
-     "start": 2.727,
-     "end": 3.181,
+     "start": 2.707,
+     "end": 3.105,
      "sentence": 1
     },
     {
      "text": "se",
-     "start": 3.181,
-     "end": 3.333,
+     "start": 3.105,
+     "end": 3.237,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 3.333,
-     "end": 3.441,
+     "start": 3.237,
+     "end": 3.332,
      "sentence": 1
     },
     {
      "text": "seu",
-     "start": 3.441,
-     "end": 3.636,
+     "start": 3.332,
+     "end": 3.503,
      "sentence": 1
     },
     {
      "text": "produto",
-     "start": 3.636,
-     "end": 4.004,
+     "start": 3.503,
+     "end": 3.825,
      "sentence": 1
     },
     {
      "text": "tem",
-     "start": 4.004,
-     "end": 4.198,
+     "start": 3.825,
+     "end": 3.995,
      "sentence": 1
     },
     {
      "text": "no",
-     "start": 4.198,
-     "end": 4.35,
+     "start": 3.995,
+     "end": 4.128,
      "sentence": 1
     },
     {
      "text": "tamanho",
-     "start": 4.35,
-     "end": 4.718,
+     "start": 4.128,
+     "end": 4.45,
      "sentence": 1
     },
     {
      "text": "dela.",
-     "start": 4.718,
-     "end": 4.956,
+     "start": 4.45,
+     "end": 4.659,
      "sentence": 1
     },
     {
      "text": "Ela",
-     "start": 5.356,
-     "end": 5.547,
+     "start": 5.059,
+     "end": 5.214,
      "sentence": 2
     },
     {
      "text": "quer",
-     "start": 5.547,
-     "end": 5.781,
+     "start": 5.214,
+     "end": 5.403,
      "sentence": 2
     },
     {
      "text": "comprar",
-     "start": 5.781,
-     "end": 6.143,
+     "start": 5.403,
+     "end": 5.695,
      "sentence": 2
     },
     {
      "text": "agora.",
-     "start": 6.143,
-     "end": 6.42,
+     "start": 5.695,
+     "end": 5.919,
      "sentence": 2
     },
     {
      "text": "E",
-     "start": 6.82,
-     "end": 6.941,
+     "start": 6.319,
+     "end": 6.441,
      "sentence": 3
     },
     {
      "text": "a",
-     "start": 6.941,
-     "end": 7.063,
+     "start": 6.441,
+     "end": 6.563,
      "sentence": 3
     },
     {
      "text": "sua",
-     "start": 7.063,
-     "end": 7.282,
+     "start": 6.563,
+     "end": 6.783,
      "sentence": 3
     },
     {
      "text": "equipe",
-     "start": 7.282,
-     "end": 7.647,
+     "start": 6.783,
+     "end": 7.15,
      "sentence": 3
     },
     {
      "text": "só",
-     "start": 7.647,
-     "end": 7.817,
+     "start": 7.15,
+     "end": 7.321,
      "sentence": 3
     },
     {
      "text": "vai",
-     "start": 7.817,
-     "end": 8.036,
+     "start": 7.321,
+     "end": 7.541,
      "sentence": 3
     },
     {
      "text": "ver",
-     "start": 8.036,
-     "end": 8.254,
+     "start": 7.541,
+     "end": 7.761,
      "sentence": 3
     },
     {
      "text": "a",
-     "start": 8.254,
-     "end": 8.376,
+     "start": 7.761,
+     "end": 7.883,
      "sentence": 3
     },
     {
      "text": "mensagem",
-     "start": 8.376,
-     "end": 8.838,
+     "start": 7.883,
+     "end": 8.347,
      "sentence": 3
     },
     {
      "text": "amanhã.",
-     "start": 8.838,
-     "end": 9.203,
+     "start": 8.347,
+     "end": 8.714,
      "sentence": 3
     }
    ]
@@ -181,247 +181,247 @@
   {
    "id": "problem",
    "file": "narration/problem.wav",
-   "duration": 14.556,
+   "duration": 14.44,
    "pauseAfter": 0.7,
    "words": [
     {
      "text": "Você",
      "start": 0.04,
-     "end": 0.347,
+     "end": 0.379,
      "sentence": 0
     },
     {
      "text": "pagou",
-     "start": 0.347,
-     "end": 0.71,
+     "start": 0.379,
+     "end": 0.779,
      "sentence": 0
     },
     {
      "text": "para",
-     "start": 0.71,
-     "end": 1.017,
+     "start": 0.779,
+     "end": 1.118,
      "sentence": 0
     },
     {
      "text": "esse",
-     "start": 1.017,
-     "end": 1.324,
+     "start": 1.118,
+     "end": 1.457,
      "sentence": 0
     },
     {
      "text": "cliente",
-     "start": 1.324,
-     "end": 1.799,
+     "start": 1.457,
+     "end": 1.98,
      "sentence": 0
     },
     {
      "text": "chegar:",
-     "start": 1.799,
-     "end": 2.218,
+     "start": 1.98,
+     "end": 2.442,
      "sentence": 0
     },
     {
      "text": "anúncio,",
-     "start": 2.218,
-     "end": 2.692,
+     "start": 2.442,
+     "end": 2.966,
      "sentence": 0
     },
     {
      "text": "conteúdo,",
-     "start": 2.692,
-     "end": 3.223,
+     "start": 2.966,
+     "end": 3.551,
      "sentence": 0
     },
     {
      "text": "indicação.",
-     "start": 3.223,
-     "end": 3.809,
+     "start": 3.551,
+     "end": 4.198,
      "sentence": 0
     },
     {
      "text": "Mas",
-     "start": 4.209,
-     "end": 4.397,
+     "start": 4.598,
+     "end": 4.816,
      "sentence": 1
     },
     {
      "text": "a",
-     "start": 4.397,
-     "end": 4.501,
+     "start": 4.816,
+     "end": 4.937,
      "sentence": 1
     },
     {
      "text": "venda",
-     "start": 4.501,
-     "end": 4.773,
+     "start": 4.937,
+     "end": 5.252,
      "sentence": 1
     },
     {
      "text": "se",
-     "start": 4.773,
-     "end": 4.919,
+     "start": 5.252,
+     "end": 5.422,
      "sentence": 1
     },
     {
      "text": "perde",
-     "start": 4.919,
-     "end": 5.191,
+     "start": 5.422,
+     "end": 5.737,
      "sentence": 1
     },
     {
      "text": "no",
-     "start": 5.191,
-     "end": 5.337,
+     "start": 5.737,
+     "end": 5.907,
      "sentence": 1
     },
     {
      "text": "caminho.",
-     "start": 5.337,
-     "end": 5.692,
+     "start": 5.907,
+     "end": 6.319,
      "sentence": 1
     },
     {
      "text": "A",
-     "start": 6.092,
-     "end": 6.249,
-     "sentence": 2
-    },
-    {
-     "text": "mensagem",
-     "start": 6.249,
+     "start": 6.719,
      "end": 6.845,
      "sentence": 2
     },
     {
-     "text": "fica",
+     "text": "mensagem",
      "start": 6.845,
-     "end": 7.19,
+     "end": 7.323,
+     "sentence": 2
+    },
+    {
+     "text": "fica",
+     "start": 7.323,
+     "end": 7.6,
      "sentence": 2
     },
     {
      "text": "sem",
-     "start": 7.19,
-     "end": 7.472,
+     "start": 7.6,
+     "end": 7.827,
      "sentence": 2
     },
     {
      "text": "resposta.",
-     "start": 7.472,
-     "end": 8.068,
+     "start": 7.827,
+     "end": 8.305,
      "sentence": 2
     },
     {
      "text": "O",
-     "start": 8.468,
-     "end": 8.589,
+     "start": 8.705,
+     "end": 8.817,
      "sentence": 3
     },
     {
      "text": "carrinho",
-     "start": 8.589,
-     "end": 9.047,
+     "start": 8.817,
+     "end": 9.241,
      "sentence": 3
     },
     {
      "text": "fica",
-     "start": 9.047,
-     "end": 9.313,
+     "start": 9.241,
+     "end": 9.487,
      "sentence": 3
     },
     {
      "text": "parado.",
-     "start": 9.313,
-     "end": 9.675,
+     "start": 9.487,
+     "end": 9.822,
      "sentence": 3
     },
     {
      "text": "E",
-     "start": 10.075,
-     "end": 10.208,
+     "start": 10.222,
+     "end": 10.347,
      "sentence": 4
     },
     {
      "text": "quem",
-     "start": 10.208,
-     "end": 10.5,
+     "start": 10.347,
+     "end": 10.623,
      "sentence": 4
     },
     {
      "text": "atende",
-     "start": 10.5,
-     "end": 10.899,
+     "start": 10.623,
+     "end": 10.998,
      "sentence": 4
     },
     {
      "text": "passa",
-     "start": 10.899,
-     "end": 11.245,
+     "start": 10.998,
+     "end": 11.323,
      "sentence": 4
     },
     {
      "text": "o",
-     "start": 11.245,
-     "end": 11.378,
+     "start": 11.323,
+     "end": 11.448,
      "sentence": 4
     },
     {
      "text": "dia",
-     "start": 11.378,
-     "end": 11.617,
+     "start": 11.448,
+     "end": 11.673,
      "sentence": 4
     },
     {
      "text": "copiando",
-     "start": 11.617,
-     "end": 12.123,
+     "start": 11.673,
+     "end": 12.149,
      "sentence": 4
     },
     {
      "text": "conversa",
-     "start": 12.123,
-     "end": 12.628,
+     "start": 12.149,
+     "end": 12.624,
      "sentence": 4
     },
     {
      "text": "para",
-     "start": 12.628,
-     "end": 12.92,
+     "start": 12.624,
+     "end": 12.899,
      "sentence": 4
     },
     {
      "text": "o",
-     "start": 12.92,
-     "end": 13.053,
+     "start": 12.899,
+     "end": 13.024,
      "sentence": 4
     },
     {
      "text": "sistema,",
-     "start": 13.053,
-     "end": 13.506,
+     "start": 13.024,
+     "end": 13.45,
      "sentence": 4
     },
     {
      "text": "em",
-     "start": 13.506,
-     "end": 13.692,
+     "start": 13.45,
+     "end": 13.625,
      "sentence": 4
     },
     {
      "text": "vez",
-     "start": 13.692,
-     "end": 13.931,
+     "start": 13.625,
+     "end": 13.85,
      "sentence": 4
     },
     {
      "text": "de",
-     "start": 13.931,
-     "end": 14.117,
+     "start": 13.85,
+     "end": 14.025,
      "sentence": 4
     },
     {
      "text": "vender.",
-     "start": 14.117,
-     "end": 14.516,
+     "start": 14.025,
+     "end": 14.4,
      "sentence": 4
     }
    ]
@@ -429,265 +429,265 @@
   {
    "id": "intro",
    "file": "narration/intro.wav",
-   "duration": 14.389,
+   "duration": 14.478,
    "pauseAfter": 0.6,
    "words": [
     {
      "text": "A",
      "start": 0.04,
-     "end": 0.19,
+     "end": 0.192,
      "sentence": 0
     },
     {
      "text": "Southlike",
-     "start": 0.19,
-     "end": 0.822,
+     "start": 0.192,
+     "end": 0.829,
      "sentence": 0
     },
     {
      "text": "constrói",
-     "start": 0.822,
-     "end": 1.393,
+     "start": 0.829,
+     "end": 1.405,
      "sentence": 0
     },
     {
      "text": "um",
-     "start": 1.393,
-     "end": 1.603,
+     "start": 1.405,
+     "end": 1.617,
      "sentence": 0
     },
     {
      "text": "agente",
-     "start": 1.603,
-     "end": 2.054,
+     "start": 1.617,
+     "end": 2.072,
      "sentence": 0
     },
     {
      "text": "de",
-     "start": 2.054,
-     "end": 2.265,
+     "start": 2.072,
+     "end": 2.285,
      "sentence": 0
     },
     {
      "text": "IA",
-     "start": 2.265,
-     "end": 2.475,
+     "start": 2.285,
+     "end": 2.497,
      "sentence": 0
     },
     {
      "text": "que",
-     "start": 2.475,
-     "end": 2.746,
+     "start": 2.497,
+     "end": 2.77,
      "sentence": 0
     },
     {
      "text": "atende",
-     "start": 2.746,
-     "end": 3.197,
+     "start": 2.77,
+     "end": 3.225,
      "sentence": 0
     },
     {
      "text": "no",
-     "start": 3.197,
-     "end": 3.407,
+     "start": 3.225,
+     "end": 3.437,
      "sentence": 0
     },
     {
      "text": "WhatsApp,",
-     "start": 3.407,
-     "end": 3.979,
+     "start": 3.437,
+     "end": 4.014,
      "sentence": 0
     },
     {
      "text": "segue",
-     "start": 3.979,
-     "end": 4.37,
+     "start": 4.014,
+     "end": 4.408,
      "sentence": 0
     },
     {
      "text": "os",
-     "start": 4.37,
-     "end": 4.58,
+     "start": 4.408,
+     "end": 4.621,
      "sentence": 0
     },
     {
      "text": "roteiros",
-     "start": 4.58,
-     "end": 5.151,
+     "start": 4.621,
+     "end": 5.197,
      "sentence": 0
     },
     {
      "text": "de",
-     "start": 5.151,
-     "end": 5.362,
+     "start": 5.197,
+     "end": 5.409,
      "sentence": 0
     },
     {
      "text": "venda",
-     "start": 5.362,
-     "end": 5.753,
+     "start": 5.409,
+     "end": 5.804,
      "sentence": 0
     },
     {
      "text": "que",
-     "start": 5.753,
-     "end": 6.023,
+     "start": 5.804,
+     "end": 6.077,
      "sentence": 0
     },
     {
      "text": "a",
-     "start": 6.023,
-     "end": 6.174,
+     "start": 6.077,
+     "end": 6.228,
      "sentence": 0
     },
     {
      "text": "sua",
-     "start": 6.174,
-     "end": 6.444,
+     "start": 6.228,
+     "end": 6.501,
      "sentence": 0
     },
     {
      "text": "equipe",
-     "start": 6.444,
-     "end": 6.895,
+     "start": 6.501,
+     "end": 6.956,
      "sentence": 0
     },
     {
      "text": "já",
-     "start": 6.895,
-     "end": 7.106,
+     "start": 6.956,
+     "end": 7.169,
      "sentence": 0
     },
     {
      "text": "usa",
-     "start": 7.106,
-     "end": 7.376,
+     "start": 7.169,
+     "end": 7.442,
      "sentence": 0
     },
     {
      "text": "e",
-     "start": 7.376,
-     "end": 7.527,
+     "start": 7.442,
+     "end": 7.593,
      "sentence": 0
     },
     {
      "text": "trabalha",
-     "start": 7.527,
-     "end": 8.098,
+     "start": 7.593,
+     "end": 8.17,
      "sentence": 0
     },
     {
      "text": "ligado",
-     "start": 8.098,
-     "end": 8.549,
+     "start": 8.17,
+     "end": 8.625,
      "sentence": 0
     },
     {
      "text": "aos",
-     "start": 8.549,
-     "end": 8.82,
+     "start": 8.625,
+     "end": 8.898,
      "sentence": 0
     },
     {
      "text": "sistemas",
-     "start": 8.82,
-     "end": 9.391,
+     "start": 8.898,
+     "end": 9.474,
      "sentence": 0
     },
     {
      "text": "da",
-     "start": 9.391,
-     "end": 9.601,
+     "start": 9.474,
+     "end": 9.686,
      "sentence": 0
     },
     {
      "text": "empresa.",
-     "start": 9.601,
-     "end": 10.112,
+     "start": 9.686,
+     "end": 10.202,
      "sentence": 0
     },
     {
      "text": "Veja",
-     "start": 10.512,
-     "end": 10.755,
+     "start": 10.602,
+     "end": 10.86,
      "sentence": 1
     },
     {
      "text": "um",
-     "start": 10.755,
-     "end": 10.91,
+     "start": 10.86,
+     "end": 11.024,
      "sentence": 1
     },
     {
      "text": "exemplo,",
-     "start": 10.91,
-     "end": 11.285,
+     "start": 11.024,
+     "end": 11.422,
      "sentence": 1
     },
     {
      "text": "do",
-     "start": 11.285,
-     "end": 11.44,
+     "start": 11.422,
+     "end": 11.586,
      "sentence": 1
     },
     {
      "text": "começo",
-     "start": 11.44,
-     "end": 11.771,
+     "start": 11.586,
+     "end": 11.937,
      "sentence": 1
     },
     {
      "text": "ao",
-     "start": 11.771,
-     "end": 11.926,
+     "start": 11.937,
+     "end": 12.101,
      "sentence": 1
     },
     {
      "text": "fim.",
-     "start": 11.926,
-     "end": 12.125,
+     "start": 12.101,
+     "end": 12.311,
      "sentence": 1
     },
     {
      "text": "A",
-     "start": 12.525,
-     "end": 12.653,
+     "start": 12.711,
+     "end": 12.833,
      "sentence": 2
     },
     {
      "text": "loja",
-     "start": 12.653,
-     "end": 12.936,
+     "start": 12.833,
+     "end": 13.1,
      "sentence": 2
     },
     {
      "text": "e",
-     "start": 12.936,
-     "end": 13.064,
+     "start": 13.1,
+     "end": 13.222,
      "sentence": 2
     },
     {
      "text": "os",
-     "start": 13.064,
-     "end": 13.244,
+     "start": 13.222,
+     "end": 13.392,
      "sentence": 2
     },
     {
      "text": "dados",
-     "start": 13.244,
-     "end": 13.578,
+     "start": 13.392,
+     "end": 13.708,
      "sentence": 2
     },
     {
      "text": "são",
-     "start": 13.578,
-     "end": 13.81,
+     "start": 13.708,
+     "end": 13.927,
      "sentence": 2
     },
     {
      "text": "fictícios.",
-     "start": 13.81,
-     "end": 14.349,
+     "start": 13.927,
+     "end": 14.438,
      "sentence": 2
     }
    ]
@@ -695,193 +695,193 @@
   {
    "id": "inbound",
    "file": "narration/inbound.wav",
-   "duration": 11.103,
+   "duration": 10.285,
    "pauseAfter": 0.4,
    "words": [
     {
      "text": "A",
      "start": 0.04,
-     "end": 0.197,
+     "end": 0.186,
      "sentence": 0
     },
     {
      "text": "Carla",
-     "start": 0.197,
-     "end": 0.607,
+     "start": 0.186,
+     "end": 0.566,
      "sentence": 0
     },
     {
      "text": "pergunta",
-     "start": 0.607,
-     "end": 1.205,
+     "start": 0.566,
+     "end": 1.12,
      "sentence": 0
     },
     {
      "text": "pelo",
-     "start": 1.205,
-     "end": 1.552,
+     "start": 1.12,
+     "end": 1.442,
      "sentence": 0
     },
     {
      "text": "tênis",
-     "start": 1.552,
-     "end": 1.961,
+     "start": 1.442,
+     "end": 1.821,
      "sentence": 0
     },
     {
      "text": "no",
-     "start": 1.961,
-     "end": 2.182,
+     "start": 1.821,
+     "end": 2.026,
      "sentence": 0
     },
     {
      "text": "38.",
-     "start": 2.182,
-     "end": 2.402,
+     "start": 2.026,
+     "end": 2.23,
      "sentence": 0
     },
     {
      "text": "Antes",
-     "start": 2.802,
-     "end": 3.136,
+     "start": 2.63,
+     "end": 2.977,
      "sentence": 1
     },
     {
      "text": "de",
-     "start": 3.136,
-     "end": 3.316,
+     "start": 2.977,
+     "end": 3.163,
      "sentence": 1
     },
     {
      "text": "responder,",
-     "start": 3.316,
-     "end": 3.855,
+     "start": 3.163,
+     "end": 3.723,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 3.855,
-     "end": 3.984,
+     "start": 3.723,
+     "end": 3.857,
      "sentence": 1
     },
     {
      "text": "agente",
-     "start": 3.984,
-     "end": 4.369,
+     "start": 3.857,
+     "end": 4.256,
      "sentence": 1
     },
     {
      "text": "consulta",
-     "start": 4.369,
-     "end": 4.857,
+     "start": 4.256,
+     "end": 4.763,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 4.857,
-     "end": 4.986,
+     "start": 4.763,
+     "end": 4.896,
      "sentence": 1
     },
     {
      "text": "estoque",
-     "start": 4.986,
-     "end": 5.422,
+     "start": 4.896,
+     "end": 5.35,
      "sentence": 1
     },
     {
      "text": "no",
-     "start": 5.422,
-     "end": 5.602,
+     "start": 5.35,
+     "end": 5.536,
      "sentence": 1
     },
     {
      "text": "ERP.",
-     "start": 5.602,
-     "end": 5.833,
+     "start": 5.536,
+     "end": 5.776,
      "sentence": 1
     },
     {
      "text": "Tem.",
-     "start": 6.233,
-     "end": 6.409,
+     "start": 6.176,
+     "end": 6.36,
      "sentence": 2
     },
     {
      "text": "E",
-     "start": 6.809,
-     "end": 6.956,
+     "start": 6.76,
+     "end": 6.88,
      "sentence": 3
     },
     {
      "text": "a",
-     "start": 6.956,
-     "end": 7.102,
+     "start": 6.88,
+     "end": 7,
      "sentence": 3
     },
     {
      "text": "resposta",
-     "start": 7.102,
-     "end": 7.66,
+     "start": 7,
+     "end": 7.457,
      "sentence": 3
     },
     {
      "text": "chega",
-     "start": 7.66,
-     "end": 8.041,
+     "start": 7.457,
+     "end": 7.769,
      "sentence": 3
     },
     {
      "text": "em",
-     "start": 8.041,
-     "end": 8.247,
+     "start": 7.769,
+     "end": 7.937,
      "sentence": 3
     },
     {
      "text": "segundos,",
-     "start": 8.247,
-     "end": 8.804,
+     "start": 7.937,
+     "end": 8.394,
      "sentence": 3
     },
     {
      "text": "com",
-     "start": 8.804,
-     "end": 9.068,
+     "start": 8.394,
+     "end": 8.61,
      "sentence": 3
     },
     {
      "text": "o",
-     "start": 9.068,
-     "end": 9.215,
+     "start": 8.61,
+     "end": 8.731,
      "sentence": 3
     },
     {
      "text": "que",
-     "start": 9.215,
-     "end": 9.479,
+     "start": 8.731,
+     "end": 8.947,
      "sentence": 3
     },
     {
      "text": "ela",
-     "start": 9.479,
-     "end": 9.743,
+     "start": 8.947,
+     "end": 9.163,
      "sentence": 3
     },
     {
      "text": "precisa",
-     "start": 9.743,
-     "end": 10.242,
+     "start": 9.163,
+     "end": 9.572,
      "sentence": 3
     },
     {
      "text": "para",
-     "start": 10.242,
-     "end": 10.564,
+     "start": 9.572,
+     "end": 9.836,
      "sentence": 3
     },
     {
      "text": "decidir.",
-     "start": 10.564,
-     "end": 11.063,
+     "start": 9.836,
+     "end": 10.245,
      "sentence": 3
     }
    ]
@@ -889,247 +889,247 @@
   {
    "id": "upsell",
    "file": "narration/upsell.wav",
-   "duration": 12.324,
+   "duration": 13.201,
    "pauseAfter": 0.4,
    "words": [
     {
      "text": "Agora",
      "start": 0.04,
-     "end": 0.31,
+     "end": 0.328,
      "sentence": 0
     },
     {
      "text": "entra",
-     "start": 0.31,
-     "end": 0.58,
+     "start": 0.328,
+     "end": 0.616,
      "sentence": 0
     },
     {
      "text": "o",
-     "start": 0.58,
-     "end": 0.684,
+     "start": 0.616,
+     "end": 0.727,
      "sentence": 0
     },
     {
      "text": "roteiro",
-     "start": 0.684,
-     "end": 1.037,
+     "start": 0.727,
+     "end": 1.103,
      "sentence": 0
     },
     {
      "text": "do",
-     "start": 1.037,
-     "end": 1.182,
+     "start": 1.103,
+     "end": 1.258,
      "sentence": 0
     },
     {
      "text": "seu",
-     "start": 1.182,
-     "end": 1.369,
+     "start": 1.258,
+     "end": 1.457,
      "sentence": 0
     },
     {
      "text": "comercial.",
-     "start": 1.369,
-     "end": 1.805,
+     "start": 1.457,
+     "end": 1.923,
      "sentence": 0
     },
     {
      "text": "Quem",
-     "start": 2.205,
-     "end": 2.463,
+     "start": 2.323,
+     "end": 2.594,
      "sentence": 1
     },
     {
      "text": "leva",
-     "start": 2.463,
-     "end": 2.721,
+     "start": 2.594,
+     "end": 2.866,
      "sentence": 1
     },
     {
      "text": "esse",
-     "start": 2.721,
-     "end": 2.978,
+     "start": 2.866,
+     "end": 3.138,
      "sentence": 1
     },
     {
      "text": "tênis",
-     "start": 2.978,
-     "end": 3.283,
+     "start": 3.138,
+     "end": 3.459,
      "sentence": 1
     },
     {
      "text": "costuma",
-     "start": 3.283,
-     "end": 3.681,
+     "start": 3.459,
+     "end": 3.879,
      "sentence": 1
     },
     {
      "text": "levar",
-     "start": 3.681,
-     "end": 3.986,
+     "start": 3.879,
+     "end": 4.2,
      "sentence": 1
     },
     {
      "text": "a",
-     "start": 3.986,
-     "end": 4.103,
+     "start": 4.2,
+     "end": 4.323,
      "sentence": 1
     },
     {
      "text": "meia",
-     "start": 4.103,
-     "end": 4.361,
+     "start": 4.323,
+     "end": 4.595,
      "sentence": 1
     },
     {
      "text": "de",
-     "start": 4.361,
-     "end": 4.525,
+     "start": 4.595,
+     "end": 4.768,
      "sentence": 1
     },
     {
      "text": "corrida,",
-     "start": 4.525,
-     "end": 4.923,
+     "start": 4.768,
+     "end": 5.188,
      "sentence": 1
     },
     {
      "text": "e",
-     "start": 4.923,
-     "end": 5.041,
+     "start": 5.188,
+     "end": 5.311,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 5.041,
-     "end": 5.158,
+     "start": 5.311,
+     "end": 5.435,
      "sentence": 1
     },
     {
      "text": "roteiro",
-     "start": 5.158,
-     "end": 5.556,
+     "start": 5.435,
+     "end": 5.855,
      "sentence": 1
     },
     {
      "text": "manda",
-     "start": 5.556,
-     "end": 5.861,
+     "start": 5.855,
+     "end": 6.176,
      "sentence": 1
     },
     {
      "text": "oferecer",
-     "start": 5.861,
-     "end": 6.306,
+     "start": 6.176,
+     "end": 6.645,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 6.306,
-     "end": 6.423,
+     "start": 6.645,
+     "end": 6.769,
      "sentence": 1
     },
     {
      "text": "kit.",
-     "start": 6.423,
-     "end": 6.634,
+     "start": 6.769,
+     "end": 6.991,
      "sentence": 1
     },
     {
      "text": "O",
-     "start": 7.034,
-     "end": 7.175,
+     "start": 7.391,
+     "end": 7.546,
      "sentence": 2
     },
     {
      "text": "agente",
-     "start": 7.175,
-     "end": 7.599,
+     "start": 7.546,
+     "end": 8.011,
      "sentence": 2
     },
     {
      "text": "oferece",
-     "start": 7.599,
-     "end": 8.078,
+     "start": 8.011,
+     "end": 8.539,
      "sentence": 2
     },
     {
      "text": "como",
-     "start": 8.078,
-     "end": 8.389,
+     "start": 8.539,
+     "end": 8.88,
      "sentence": 2
     },
     {
      "text": "o",
-     "start": 8.389,
-     "end": 8.53,
+     "start": 8.88,
+     "end": 9.035,
      "sentence": 2
     },
     {
      "text": "seu",
-     "start": 8.53,
-     "end": 8.784,
+     "start": 9.035,
+     "end": 9.314,
      "sentence": 2
     },
     {
      "text": "melhor",
-     "start": 8.784,
-     "end": 9.207,
+     "start": 9.314,
+     "end": 9.78,
      "sentence": 2
     },
     {
      "text": "vendedor",
-     "start": 9.207,
-     "end": 9.744,
+     "start": 9.78,
+     "end": 10.369,
      "sentence": 2
     },
     {
      "text": "faria:",
-     "start": 9.744,
-     "end": 10.11,
+     "start": 10.369,
+     "end": 10.772,
      "sentence": 2
     },
     {
      "text": "uma",
-     "start": 10.11,
-     "end": 10.364,
+     "start": 10.772,
+     "end": 11.052,
      "sentence": 2
     },
     {
      "text": "vez,",
-     "start": 10.364,
-     "end": 10.618,
+     "start": 11.052,
+     "end": 11.331,
      "sentence": 2
     },
     {
      "text": "com",
-     "start": 10.618,
-     "end": 10.872,
+     "start": 11.331,
+     "end": 11.61,
      "sentence": 2
     },
     {
      "text": "um",
-     "start": 10.872,
-     "end": 11.07,
+     "start": 11.61,
+     "end": 11.827,
      "sentence": 2
     },
     {
      "text": "motivo,",
-     "start": 11.07,
-     "end": 11.493,
+     "start": 11.827,
+     "end": 12.292,
      "sentence": 2
     },
     {
      "text": "sem",
-     "start": 11.493,
-     "end": 11.747,
+     "start": 12.292,
+     "end": 12.572,
      "sentence": 2
     },
     {
      "text": "empurrar.",
-     "start": 11.747,
-     "end": 12.284,
+     "start": 12.572,
+     "end": 13.161,
      "sentence": 2
     }
    ]
@@ -1137,241 +1137,241 @@
   {
    "id": "hood",
    "file": "narration/hood.wav",
-   "duration": 12.09,
+   "duration": 12.844,
    "pauseAfter": 0.5,
    "words": [
     {
      "text": "Ela",
      "start": 0.04,
-     "end": 0.26,
+     "end": 0.338,
      "sentence": 0
     },
     {
      "text": "aceita.",
-     "start": 0.26,
-     "end": 0.626,
+     "start": 0.338,
+     "end": 0.834,
      "sentence": 0
     },
     {
      "text": "Por",
-     "start": 1.026,
-     "end": 1.264,
+     "start": 1.234,
+     "end": 1.483,
      "sentence": 1
     },
     {
      "text": "baixo,",
-     "start": 1.264,
-     "end": 1.608,
+     "start": 1.483,
+     "end": 1.844,
      "sentence": 1
     },
     {
      "text": "sem",
-     "start": 1.608,
-     "end": 1.846,
+     "start": 1.844,
+     "end": 2.094,
      "sentence": 1
     },
     {
      "text": "ninguém",
-     "start": 1.846,
-     "end": 2.295,
+     "start": 2.094,
+     "end": 2.566,
      "sentence": 1
     },
     {
      "text": "da",
-     "start": 2.295,
-     "end": 2.48,
+     "start": 2.566,
+     "end": 2.76,
      "sentence": 1
     },
     {
      "text": "equipe",
-     "start": 2.48,
-     "end": 2.877,
+     "start": 2.76,
+     "end": 3.176,
      "sentence": 1
     },
     {
      "text": "tocar",
-     "start": 2.877,
-     "end": 3.221,
+     "start": 3.176,
+     "end": 3.537,
      "sentence": 1
     },
     {
      "text": "em",
-     "start": 3.221,
-     "end": 3.406,
+     "start": 3.537,
+     "end": 3.731,
      "sentence": 1
     },
     {
      "text": "nada,",
-     "start": 3.406,
-     "end": 3.696,
+     "start": 3.731,
+     "end": 4.036,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 3.696,
-     "end": 3.829,
+     "start": 4.036,
+     "end": 4.175,
      "sentence": 1
     },
     {
      "text": "negócio",
-     "start": 3.829,
-     "end": 4.278,
+     "start": 4.175,
+     "end": 4.646,
      "sentence": 1
     },
     {
      "text": "é",
-     "start": 4.278,
-     "end": 4.41,
+     "start": 4.646,
+     "end": 4.785,
      "sentence": 1
     },
     {
      "text": "criado",
-     "start": 4.41,
-     "end": 4.807,
+     "start": 4.785,
+     "end": 5.201,
      "sentence": 1
     },
     {
      "text": "no",
-     "start": 4.807,
-     "end": 4.992,
+     "start": 5.201,
+     "end": 5.396,
      "sentence": 1
     },
     {
      "text": "CRM",
-     "start": 4.992,
-     "end": 5.23,
+     "start": 5.396,
+     "end": 5.645,
      "sentence": 1
     },
     {
      "text": "com",
-     "start": 5.23,
-     "end": 5.468,
+     "start": 5.645,
+     "end": 5.895,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 5.468,
-     "end": 5.6,
+     "start": 5.895,
+     "end": 6.034,
      "sentence": 1
     },
     {
      "text": "resumo",
-     "start": 5.6,
-     "end": 5.996,
+     "start": 6.034,
+     "end": 6.45,
      "sentence": 1
     },
     {
      "text": "da",
-     "start": 5.996,
-     "end": 6.181,
+     "start": 6.45,
+     "end": 6.644,
      "sentence": 1
     },
     {
      "text": "conversa,",
-     "start": 6.181,
-     "end": 6.684,
+     "start": 6.644,
+     "end": 7.171,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 6.684,
-     "end": 6.816,
+     "start": 7.171,
+     "end": 7.31,
      "sentence": 1
     },
     {
      "text": "link",
-     "start": 6.816,
-     "end": 7.107,
+     "start": 7.31,
+     "end": 7.615,
      "sentence": 1
     },
     {
      "text": "de",
-     "start": 7.107,
-     "end": 7.292,
+     "start": 7.615,
+     "end": 7.81,
      "sentence": 1
     },
     {
      "text": "pagamento",
-     "start": 7.292,
-     "end": 7.847,
+     "start": 7.81,
+     "end": 8.392,
      "sentence": 1
     },
     {
      "text": "é",
-     "start": 7.847,
-     "end": 7.979,
+     "start": 8.392,
+     "end": 8.531,
      "sentence": 1
     },
     {
      "text": "gerado",
-     "start": 7.979,
-     "end": 8.376,
+     "start": 8.531,
+     "end": 8.947,
      "sentence": 1
     },
     {
      "text": "e",
-     "start": 8.376,
-     "end": 8.508,
+     "start": 8.947,
+     "end": 9.086,
      "sentence": 1
     },
     {
      "text": "um",
-     "start": 8.508,
-     "end": 8.693,
+     "start": 9.086,
+     "end": 9.28,
      "sentence": 1
     },
     {
      "text": "acompanhamento",
-     "start": 8.693,
-     "end": 9.512,
+     "start": 9.28,
+     "end": 10.14,
      "sentence": 1
     },
     {
      "text": "fica",
-     "start": 9.512,
-     "end": 9.803,
+     "start": 10.14,
+     "end": 10.445,
      "sentence": 1
     },
     {
      "text": "agendado,",
-     "start": 9.803,
-     "end": 10.306,
+     "start": 10.445,
+     "end": 10.973,
      "sentence": 1
     },
     {
      "text": "caso",
-     "start": 10.306,
-     "end": 10.596,
+     "start": 10.973,
+     "end": 11.278,
      "sentence": 1
     },
     {
      "text": "ela",
-     "start": 10.596,
-     "end": 10.834,
+     "start": 11.278,
+     "end": 11.527,
      "sentence": 1
     },
     {
      "text": "não",
-     "start": 10.834,
-     "end": 11.072,
+     "start": 11.527,
+     "end": 11.777,
      "sentence": 1
     },
     {
      "text": "termine",
-     "start": 11.072,
-     "end": 11.522,
+     "start": 11.777,
+     "end": 12.249,
      "sentence": 1
     },
     {
      "text": "a",
-     "start": 11.522,
-     "end": 11.654,
+     "start": 12.249,
+     "end": 12.388,
      "sentence": 1
     },
     {
      "text": "compra.",
-     "start": 11.654,
-     "end": 12.05,
+     "start": 12.388,
+     "end": 12.804,
      "sentence": 1
     }
    ]
@@ -1379,349 +1379,349 @@
   {
    "id": "recovery",
    "file": "narration/recovery.wav",
-   "duration": 18.087,
+   "duration": 17.832,
    "pauseAfter": 0.4,
    "words": [
     {
      "text": "E",
      "start": 0.04,
-     "end": 0.145,
+     "end": 0.135,
      "sentence": 0
     },
     {
      "text": "ela",
-     "start": 0.145,
-     "end": 0.334,
+     "start": 0.135,
+     "end": 0.305,
      "sentence": 0
     },
     {
      "text": "não",
-     "start": 0.334,
-     "end": 0.524,
+     "start": 0.305,
+     "end": 0.476,
      "sentence": 0
     },
     {
      "text": "termina.",
-     "start": 0.524,
-     "end": 0.881,
+     "start": 0.476,
+     "end": 0.798,
      "sentence": 0
     },
     {
      "text": "Abre",
-     "start": 1.281,
-     "end": 1.659,
+     "start": 1.198,
+     "end": 1.498,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 1.659,
-     "end": 1.831,
+     "start": 1.498,
+     "end": 1.634,
      "sentence": 1
     },
     {
      "text": "checkout",
-     "start": 1.831,
-     "end": 2.484,
+     "start": 1.634,
+     "end": 2.152,
      "sentence": 1
     },
     {
      "text": "e",
-     "start": 2.484,
-     "end": 2.656,
+     "start": 2.152,
+     "end": 2.288,
      "sentence": 1
     },
     {
      "text": "para",
-     "start": 2.656,
-     "end": 3.034,
+     "start": 2.288,
+     "end": 2.588,
      "sentence": 1
     },
     {
      "text": "no",
-     "start": 3.034,
-     "end": 3.275,
+     "start": 2.588,
+     "end": 2.779,
      "sentence": 1
     },
     {
      "text": "frete.",
-     "start": 3.275,
-     "end": 3.722,
+     "start": 2.779,
+     "end": 3.133,
      "sentence": 1
     },
     {
      "text": "Quarenta",
-     "start": 4.122,
-     "end": 4.662,
+     "start": 3.533,
+     "end": 4.085,
      "sentence": 2
     },
     {
      "text": "minutos",
-     "start": 4.662,
-     "end": 5.146,
+     "start": 4.085,
+     "end": 4.58,
      "sentence": 2
     },
     {
      "text": "depois,",
-     "start": 5.146,
-     "end": 5.573,
+     "start": 4.58,
+     "end": 5.016,
      "sentence": 2
     },
     {
      "text": "o",
-     "start": 5.573,
-     "end": 5.715,
+     "start": 5.016,
+     "end": 5.162,
      "sentence": 2
     },
     {
      "text": "agente",
-     "start": 5.715,
-     "end": 6.142,
+     "start": 5.162,
+     "end": 5.598,
      "sentence": 2
     },
     {
      "text": "volta",
-     "start": 6.142,
-     "end": 6.512,
+     "start": 5.598,
+     "end": 5.976,
      "sentence": 2
     },
     {
      "text": "à",
-     "start": 6.512,
-     "end": 6.654,
+     "start": 5.976,
+     "end": 6.121,
      "sentence": 2
     },
     {
      "text": "conversa",
-     "start": 6.654,
-     "end": 7.195,
+     "start": 6.121,
+     "end": 6.674,
      "sentence": 2
     },
     {
      "text": "com",
-     "start": 7.195,
-     "end": 7.451,
+     "start": 6.674,
+     "end": 6.936,
      "sentence": 2
     },
     {
      "text": "o",
-     "start": 7.451,
-     "end": 7.593,
+     "start": 6.936,
+     "end": 7.081,
      "sentence": 2
     },
     {
      "text": "roteiro",
-     "start": 7.593,
-     "end": 8.077,
+     "start": 7.081,
+     "end": 7.576,
      "sentence": 2
     },
     {
      "text": "de",
-     "start": 8.077,
-     "end": 8.276,
+     "start": 7.576,
+     "end": 7.779,
      "sentence": 2
     },
     {
      "text": "recuperação:",
-     "start": 8.276,
-     "end": 8.988,
+     "start": 7.779,
+     "end": 8.506,
      "sentence": 2
     },
     {
      "text": "lembra",
-     "start": 8.988,
-     "end": 9.415,
+     "start": 8.506,
+     "end": 8.942,
      "sentence": 2
     },
     {
      "text": "o",
-     "start": 9.415,
-     "end": 9.557,
+     "start": 8.942,
+     "end": 9.088,
      "sentence": 2
     },
     {
      "text": "que",
-     "start": 9.557,
-     "end": 9.813,
+     "start": 9.088,
+     "end": 9.35,
      "sentence": 2
     },
     {
      "text": "ficou",
-     "start": 9.813,
-     "end": 10.183,
+     "start": 9.35,
+     "end": 9.728,
      "sentence": 2
     },
     {
      "text": "no",
-     "start": 10.183,
-     "end": 10.382,
+     "start": 9.728,
+     "end": 9.931,
      "sentence": 2
     },
     {
      "text": "carrinho",
-     "start": 10.382,
-     "end": 10.923,
+     "start": 9.931,
+     "end": 10.484,
      "sentence": 2
     },
     {
      "text": "e",
-     "start": 10.923,
-     "end": 11.065,
+     "start": 10.484,
+     "end": 10.629,
      "sentence": 2
     },
     {
      "text": "pergunta",
-     "start": 11.065,
-     "end": 11.606,
+     "start": 10.629,
+     "end": 11.182,
      "sentence": 2
     },
     {
      "text": "o",
-     "start": 11.606,
-     "end": 11.748,
+     "start": 11.182,
+     "end": 11.327,
      "sentence": 2
     },
     {
      "text": "que",
-     "start": 11.748,
-     "end": 12.004,
+     "start": 11.327,
+     "end": 11.589,
      "sentence": 2
     },
     {
      "text": "travou.",
-     "start": 12.004,
-     "end": 12.431,
+     "start": 11.589,
+     "end": 12.025,
      "sentence": 2
     },
     {
      "text": "Ela",
-     "start": 12.831,
-     "end": 13.015,
+     "start": 12.425,
+     "end": 12.606,
      "sentence": 3
     },
     {
      "text": "diz",
-     "start": 13.015,
-     "end": 13.2,
+     "start": 12.606,
+     "end": 12.787,
      "sentence": 3
     },
     {
      "text": "que",
-     "start": 13.2,
-     "end": 13.384,
+     "start": 12.787,
+     "end": 12.968,
      "sentence": 3
     },
     {
      "text": "ficou",
-     "start": 13.384,
-     "end": 13.65,
+     "start": 12.968,
+     "end": 13.23,
      "sentence": 3
     },
     {
      "text": "na",
-     "start": 13.65,
-     "end": 13.794,
+     "start": 13.23,
+     "end": 13.37,
      "sentence": 3
     },
     {
      "text": "dúvida",
-     "start": 13.794,
-     "end": 14.101,
+     "start": 13.37,
+     "end": 13.672,
      "sentence": 3
     },
     {
      "text": "do",
-     "start": 14.101,
-     "end": 14.244,
+     "start": 13.672,
+     "end": 13.813,
      "sentence": 3
     },
     {
      "text": "frete.",
-     "start": 14.244,
-     "end": 14.511,
+     "start": 13.813,
+     "end": 14.074,
      "sentence": 3
     },
     {
      "text": "O",
-     "start": 14.911,
-     "end": 15.021,
+     "start": 14.474,
+     "end": 14.591,
      "sentence": 4
     },
     {
      "text": "agente",
-     "start": 15.021,
-     "end": 15.352,
+     "start": 14.591,
+     "end": 14.942,
      "sentence": 4
     },
     {
      "text": "confere",
-     "start": 15.352,
-     "end": 15.728,
+     "start": 14.942,
+     "end": 15.339,
      "sentence": 4
     },
     {
      "text": "a",
-     "start": 15.728,
-     "end": 15.838,
+     "start": 15.339,
+     "end": 15.456,
      "sentence": 4
     },
     {
      "text": "regra",
-     "start": 15.838,
-     "end": 16.125,
+     "start": 15.456,
+     "end": 15.759,
      "sentence": 4
     },
     {
      "text": "da",
-     "start": 16.125,
-     "end": 16.28,
+     "start": 15.759,
+     "end": 15.923,
      "sentence": 4
     },
     {
      "text": "loja,",
-     "start": 16.28,
-     "end": 16.523,
+     "start": 15.923,
+     "end": 16.18,
      "sentence": 4
     },
     {
      "text": "explica",
-     "start": 16.523,
-     "end": 16.898,
+     "start": 16.18,
+     "end": 16.577,
      "sentence": 4
     },
     {
      "text": "e",
-     "start": 16.898,
-     "end": 17.009,
+     "start": 16.577,
+     "end": 16.694,
      "sentence": 4
     },
     {
      "text": "manda",
-     "start": 17.009,
-     "end": 17.296,
+     "start": 16.694,
+     "end": 16.998,
      "sentence": 4
     },
     {
      "text": "o",
-     "start": 17.296,
-     "end": 17.406,
+     "start": 16.998,
+     "end": 17.115,
      "sentence": 4
     },
     {
      "text": "link",
-     "start": 17.406,
-     "end": 17.649,
+     "start": 17.115,
+     "end": 17.372,
      "sentence": 4
     },
     {
      "text": "de",
-     "start": 17.649,
-     "end": 17.804,
+     "start": 17.372,
+     "end": 17.535,
      "sentence": 4
     },
     {
      "text": "novo.",
-     "start": 17.804,
-     "end": 18.047,
+     "start": 17.535,
+     "end": 17.792,
      "sentence": 4
     }
    ]
@@ -1729,229 +1729,229 @@
   {
    "id": "won",
    "file": "narration/won.wav",
-   "duration": 11.999,
+   "duration": 11.966,
    "pauseAfter": 0.8,
    "words": [
     {
      "text": "Pagamento",
      "start": 0.04,
-     "end": 0.48,
+     "end": 0.501,
      "sentence": 0
     },
     {
      "text": "aprovado.",
-     "start": 0.48,
-     "end": 0.879,
+     "start": 0.501,
+     "end": 0.918,
      "sentence": 0
     },
     {
      "text": "O",
-     "start": 1.279,
-     "end": 1.414,
+     "start": 1.318,
+     "end": 1.454,
      "sentence": 1
     },
     {
      "text": "pedido",
-     "start": 1.414,
-     "end": 1.821,
+     "start": 1.454,
+     "end": 1.864,
      "sentence": 1
     },
     {
      "text": "entra",
-     "start": 1.821,
-     "end": 2.173,
+     "start": 1.864,
+     "end": 2.219,
      "sentence": 1
     },
     {
      "text": "no",
-     "start": 2.173,
-     "end": 2.363,
+     "start": 2.219,
+     "end": 2.41,
      "sentence": 1
     },
     {
      "text": "ERP,",
-     "start": 2.363,
-     "end": 2.607,
+     "start": 2.41,
+     "end": 2.656,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 2.607,
-     "end": 2.742,
+     "start": 2.656,
+     "end": 2.792,
      "sentence": 1
     },
     {
      "text": "negócio",
-     "start": 2.742,
-     "end": 3.203,
+     "start": 2.792,
+     "end": 3.256,
      "sentence": 1
     },
     {
      "text": "vira",
-     "start": 3.203,
-     "end": 3.501,
+     "start": 3.256,
+     "end": 3.557,
      "sentence": 1
     },
     {
      "text": "ganho",
-     "start": 3.501,
-     "end": 3.854,
+     "start": 3.557,
+     "end": 3.911,
      "sentence": 1
     },
     {
      "text": "no",
-     "start": 3.854,
-     "end": 4.043,
+     "start": 3.911,
+     "end": 4.103,
      "sentence": 1
     },
     {
      "text": "CRM",
-     "start": 4.043,
-     "end": 4.287,
+     "start": 4.103,
+     "end": 4.348,
      "sentence": 1
     },
     {
      "text": "e",
-     "start": 4.287,
-     "end": 4.423,
+     "start": 4.348,
+     "end": 4.485,
      "sentence": 1
     },
     {
      "text": "o",
-     "start": 4.423,
-     "end": 4.558,
+     "start": 4.485,
+     "end": 4.621,
      "sentence": 1
     },
     {
      "text": "pós-venda",
-     "start": 4.558,
-     "end": 5.073,
+     "start": 4.621,
+     "end": 5.14,
      "sentence": 1
     },
     {
      "text": "já",
-     "start": 5.073,
-     "end": 5.263,
+     "start": 5.14,
+     "end": 5.331,
      "sentence": 1
     },
     {
      "text": "fica",
-     "start": 5.263,
-     "end": 5.561,
+     "start": 5.331,
+     "end": 5.632,
      "sentence": 1
     },
     {
      "text": "programado.",
-     "start": 5.561,
-     "end": 6.185,
+     "start": 5.632,
+     "end": 6.26,
      "sentence": 1
     },
     {
      "text": "E",
-     "start": 6.585,
-     "end": 6.72,
+     "start": 6.66,
+     "end": 6.792,
      "sentence": 2
     },
     {
      "text": "se",
-     "start": 6.72,
-     "end": 6.91,
+     "start": 6.792,
+     "end": 6.979,
      "sentence": 2
     },
     {
      "text": "a",
-     "start": 6.91,
-     "end": 7.046,
+     "start": 6.979,
+     "end": 7.112,
      "sentence": 2
     },
     {
      "text": "conversa",
-     "start": 7.046,
-     "end": 7.562,
+     "start": 7.112,
+     "end": 7.617,
      "sentence": 2
     },
     {
      "text": "sair",
-     "start": 7.562,
-     "end": 7.86,
+     "start": 7.617,
+     "end": 7.91,
      "sentence": 2
     },
     {
      "text": "do",
-     "start": 7.86,
-     "end": 8.05,
+     "start": 7.91,
+     "end": 8.096,
      "sentence": 2
     },
     {
      "text": "roteiro,",
-     "start": 8.05,
-     "end": 8.512,
+     "start": 8.096,
+     "end": 8.548,
      "sentence": 2
     },
     {
      "text": "o",
-     "start": 8.512,
-     "end": 8.647,
+     "start": 8.548,
+     "end": 8.681,
      "sentence": 2
     },
     {
      "text": "agente",
-     "start": 8.647,
-     "end": 9.055,
+     "start": 8.681,
+     "end": 9.08,
      "sentence": 2
     },
     {
      "text": "passa",
-     "start": 9.055,
-     "end": 9.407,
+     "start": 9.08,
+     "end": 9.426,
      "sentence": 2
     },
     {
      "text": "para",
-     "start": 9.407,
-     "end": 9.706,
+     "start": 9.426,
+     "end": 9.718,
      "sentence": 2
     },
     {
      "text": "a",
-     "start": 9.706,
-     "end": 9.842,
+     "start": 9.718,
+     "end": 9.851,
      "sentence": 2
     },
     {
      "text": "sua",
-     "start": 9.842,
-     "end": 10.086,
+     "start": 9.851,
+     "end": 10.09,
      "sentence": 2
     },
     {
      "text": "equipe,",
-     "start": 10.086,
-     "end": 10.493,
+     "start": 10.09,
+     "end": 10.489,
      "sentence": 2
     },
     {
      "text": "com",
-     "start": 10.493,
-     "end": 10.737,
+     "start": 10.489,
+     "end": 10.729,
      "sentence": 2
     },
     {
      "text": "o",
-     "start": 10.737,
-     "end": 10.873,
+     "start": 10.729,
+     "end": 10.862,
      "sentence": 2
     },
     {
      "text": "histórico",
-     "start": 10.873,
-     "end": 11.443,
+     "start": 10.862,
+     "end": 11.42,
      "sentence": 2
     },
     {
      "text": "completo.",
-     "start": 11.443,
-     "end": 11.959,
+     "start": 11.42,
+     "end": 11.926,
      "sentence": 2
     }
    ]
@@ -1959,283 +1959,283 @@
   {
    "id": "process",
    "file": "narration/process.wav",
-   "duration": 17.639,
+   "duration": 15.533,
    "pauseAfter": 0.6,
    "words": [
     {
      "text": "Cada",
      "start": 0.04,
-     "end": 0.282,
+     "end": 0.337,
      "sentence": 0
     },
     {
      "text": "operação",
-     "start": 0.282,
-     "end": 0.7,
+     "start": 0.337,
+     "end": 0.849,
      "sentence": 0
     },
     {
      "text": "tem",
-     "start": 0.7,
-     "end": 0.898,
+     "start": 0.849,
+     "end": 1.092,
      "sentence": 0
     },
     {
      "text": "as",
-     "start": 0.898,
-     "end": 1.053,
+     "start": 1.092,
+     "end": 1.281,
      "sentence": 0
     },
     {
      "text": "suas",
-     "start": 1.053,
-     "end": 1.295,
+     "start": 1.281,
+     "end": 1.578,
      "sentence": 0
     },
     {
      "text": "ferramentas",
-     "start": 1.295,
-     "end": 1.845,
+     "start": 1.578,
+     "end": 2.252,
      "sentence": 0
     },
     {
      "text": "e",
-     "start": 1.845,
-     "end": 1.955,
+     "start": 2.252,
+     "end": 2.387,
      "sentence": 0
     },
     {
      "text": "os",
-     "start": 1.955,
-     "end": 2.109,
+     "start": 2.387,
+     "end": 2.576,
      "sentence": 0
     },
     {
      "text": "seus",
-     "start": 2.109,
-     "end": 2.351,
+     "start": 2.576,
+     "end": 2.873,
      "sentence": 0
     },
     {
      "text": "roteiros.",
-     "start": 2.351,
-     "end": 2.77,
+     "start": 2.873,
+     "end": 3.385,
      "sentence": 0
     },
     {
      "text": "Por",
-     "start": 3.17,
-     "end": 3.341,
+     "start": 3.785,
+     "end": 3.945,
      "sentence": 1
     },
     {
      "text": "isso",
-     "start": 3.341,
-     "end": 3.551,
+     "start": 3.945,
+     "end": 4.142,
      "sentence": 1
     },
     {
      "text": "a",
-     "start": 3.551,
-     "end": 3.647,
+     "start": 4.142,
+     "end": 4.231,
      "sentence": 1
     },
     {
      "text": "gente",
-     "start": 3.647,
-     "end": 3.895,
+     "start": 4.231,
+     "end": 4.462,
      "sentence": 1
     },
     {
      "text": "não",
-     "start": 3.895,
-     "end": 4.066,
+     "start": 4.462,
+     "end": 4.623,
      "sentence": 1
     },
     {
      "text": "vende",
-     "start": 4.066,
-     "end": 4.315,
+     "start": 4.623,
+     "end": 4.854,
      "sentence": 1
     },
     {
      "text": "robô",
-     "start": 4.315,
-     "end": 4.525,
+     "start": 4.854,
+     "end": 5.05,
      "sentence": 1
     },
     {
      "text": "pronto.",
-     "start": 4.525,
-     "end": 4.811,
+     "start": 5.05,
+     "end": 5.318,
      "sentence": 1
     },
     {
      "text": "Primeiro,",
-     "start": 5.211,
-     "end": 5.768,
+     "start": 5.718,
+     "end": 6.169,
      "sentence": 2
     },
     {
      "text": "uma",
-     "start": 5.768,
-     "end": 6.031,
+     "start": 6.169,
+     "end": 6.382,
      "sentence": 2
     },
     {
      "text": "conversa",
-     "start": 6.031,
-     "end": 6.588,
+     "start": 6.382,
+     "end": 6.833,
      "sentence": 2
     },
     {
      "text": "de",
-     "start": 6.588,
-     "end": 6.793,
-     "sentence": 2
-    },
-    {
-     "text": "30",
-     "start": 6.793,
+     "start": 6.833,
      "end": 6.999,
      "sentence": 2
     },
     {
-     "text": "minutos,",
+     "text": "30",
      "start": 6.999,
-     "end": 7.497,
+     "end": 7.165,
+     "sentence": 2
+    },
+    {
+     "text": "minutos,",
+     "start": 7.165,
+     "end": 7.568,
      "sentence": 2
     },
     {
      "text": "sem",
-     "start": 7.497,
-     "end": 7.761,
+     "start": 7.568,
+     "end": 7.782,
      "sentence": 2
     },
     {
      "text": "custo.",
-     "start": 7.761,
-     "end": 8.142,
+     "start": 7.782,
+     "end": 8.09,
      "sentence": 2
     },
     {
      "text": "Depois,",
-     "start": 8.542,
-     "end": 9.105,
+     "start": 8.49,
+     "end": 8.909,
      "sentence": 3
     },
     {
      "text": "um",
-     "start": 9.105,
-     "end": 9.368,
+     "start": 8.909,
+     "end": 9.105,
      "sentence": 3
     },
     {
      "text": "diagnóstico",
-     "start": 9.368,
-     "end": 10.307,
+     "start": 9.105,
+     "end": 9.804,
      "sentence": 3
     },
     {
      "text": "com",
-     "start": 10.307,
-     "end": 10.645,
+     "start": 9.804,
+     "end": 10.055,
      "sentence": 3
     },
     {
      "text": "escopo,",
-     "start": 10.645,
-     "end": 11.208,
+     "start": 10.055,
+     "end": 10.475,
      "sentence": 3
     },
     {
      "text": "prazo",
-     "start": 11.208,
-     "end": 11.696,
+     "start": 10.475,
+     "end": 10.838,
      "sentence": 3
     },
     {
      "text": "e",
-     "start": 11.696,
-     "end": 11.884,
+     "start": 10.838,
+     "end": 10.978,
      "sentence": 3
     },
     {
      "text": "valor",
-     "start": 11.884,
-     "end": 12.372,
+     "start": 10.978,
+     "end": 11.341,
      "sentence": 3
     },
     {
      "text": "fechados.",
-     "start": 12.372,
-     "end": 13.086,
+     "start": 11.341,
+     "end": 11.873,
      "sentence": 3
     },
     {
      "text": "Aí",
-     "start": 13.486,
-     "end": 13.702,
+     "start": 12.273,
+     "end": 12.442,
      "sentence": 4
     },
     {
      "text": "construímos,",
-     "start": 13.702,
-     "end": 14.475,
+     "start": 12.442,
+     "end": 13.048,
      "sentence": 4
     },
     {
      "text": "integramos",
-     "start": 14.475,
-     "end": 15.187,
+     "start": 13.048,
+     "end": 13.605,
      "sentence": 4
     },
     {
      "text": "e",
-     "start": 15.187,
-     "end": 15.341,
+     "start": 13.605,
+     "end": 13.726,
      "sentence": 4
     },
     {
      "text": "colocamos",
-     "start": 15.341,
-     "end": 15.991,
+     "start": 13.726,
+     "end": 14.234,
      "sentence": 4
     },
     {
      "text": "no",
-     "start": 15.991,
-     "end": 16.207,
+     "start": 14.234,
+     "end": 14.404,
      "sentence": 4
     },
     {
      "text": "ar",
-     "start": 16.207,
-     "end": 16.424,
+     "start": 14.404,
+     "end": 14.573,
      "sentence": 4
     },
     {
      "text": "com",
-     "start": 16.424,
-     "end": 16.702,
+     "start": 14.573,
+     "end": 14.791,
      "sentence": 4
     },
     {
      "text": "a",
-     "start": 16.702,
-     "end": 16.857,
+     "start": 14.791,
+     "end": 14.912,
      "sentence": 4
     },
     {
      "text": "sua",
-     "start": 16.857,
-     "end": 17.135,
+     "start": 14.912,
+     "end": 15.13,
      "sentence": 4
     },
     {
      "text": "equipe.",
-     "start": 17.135,
-     "end": 17.599,
+     "start": 15.13,
+     "end": 15.493,
      "sentence": 4
     }
    ]
@@ -2243,211 +2243,211 @@
   {
    "id": "cta",
    "file": "narration/cta.wav",
-   "duration": 12.776,
+   "duration": 12.876,
    "pauseAfter": 1.6,
    "words": [
     {
      "text": "Mensalidade",
      "start": 0.04,
-     "end": 0.838,
+     "end": 0.847,
      "sentence": 0
     },
     {
      "text": "fixa,",
-     "start": 0.838,
-     "end": 1.19,
+     "start": 0.847,
+     "end": 1.203,
      "sentence": 0
     },
     {
      "text": "sem",
-     "start": 1.19,
-     "end": 1.477,
+     "start": 1.203,
+     "end": 1.493,
      "sentence": 0
     },
     {
      "text": "cobrança",
-     "start": 1.477,
-     "end": 2.084,
+     "start": 1.493,
+     "end": 2.107,
      "sentence": 0
     },
     {
      "text": "por",
-     "start": 2.084,
-     "end": 2.371,
+     "start": 2.107,
+     "end": 2.398,
      "sentence": 0
     },
     {
      "text": "conversa",
-     "start": 2.371,
-     "end": 2.978,
+     "start": 2.398,
+     "end": 3.011,
      "sentence": 0
     },
     {
      "text": "ou",
-     "start": 2.978,
-     "end": 3.202,
+     "start": 3.011,
+     "end": 3.237,
      "sentence": 0
     },
     {
      "text": "por",
-     "start": 3.202,
-     "end": 3.489,
+     "start": 3.237,
+     "end": 3.528,
      "sentence": 0
     },
     {
      "text": "venda,",
-     "start": 3.489,
-     "end": 3.904,
+     "start": 3.528,
+     "end": 3.948,
      "sentence": 0
     },
     {
      "text": "e",
-     "start": 3.904,
-     "end": 4.064,
+     "start": 3.948,
+     "end": 4.109,
      "sentence": 0
     },
     {
      "text": "garantia",
-     "start": 4.064,
-     "end": 4.671,
+     "start": 4.109,
+     "end": 4.723,
      "sentence": 0
     },
     {
      "text": "de",
-     "start": 4.671,
-     "end": 4.894,
+     "start": 4.723,
+     "end": 4.949,
      "sentence": 0
     },
     {
      "text": "30",
-     "start": 4.894,
-     "end": 5.118,
+     "start": 4.949,
+     "end": 5.175,
      "sentence": 0
     },
     {
      "text": "dias.",
-     "start": 5.118,
-     "end": 5.469,
+     "start": 5.175,
+     "end": 5.53,
      "sentence": 0
     },
     {
      "text": "Se",
-     "start": 5.869,
-     "end": 6.05,
+     "start": 5.93,
+     "end": 6.112,
      "sentence": 1
     },
     {
      "text": "fizer",
-     "start": 6.05,
-     "end": 6.385,
+     "start": 6.112,
+     "end": 6.45,
      "sentence": 1
     },
     {
      "text": "sentido",
-     "start": 6.385,
-     "end": 6.824,
+     "start": 6.45,
+     "end": 6.891,
      "sentence": 1
     },
     {
      "text": "para",
-     "start": 6.824,
-     "end": 7.108,
+     "start": 6.891,
+     "end": 7.177,
      "sentence": 1
     },
     {
      "text": "você,",
-     "start": 7.108,
-     "end": 7.392,
+     "start": 7.177,
+     "end": 7.462,
      "sentence": 1
     },
     {
      "text": "responda",
-     "start": 7.392,
-     "end": 7.883,
+     "start": 7.462,
+     "end": 7.955,
      "sentence": 1
     },
     {
      "text": "algumas",
-     "start": 7.883,
-     "end": 8.321,
+     "start": 7.955,
+     "end": 8.397,
      "sentence": 1
     },
     {
      "text": "perguntas",
-     "start": 8.321,
-     "end": 8.864,
+     "start": 8.397,
+     "end": 8.942,
      "sentence": 1
     },
     {
      "text": "rápidas",
-     "start": 8.864,
-     "end": 9.302,
+     "start": 8.942,
+     "end": 9.383,
      "sentence": 1
     },
     {
      "text": "aqui",
-     "start": 9.302,
-     "end": 9.586,
+     "start": 9.383,
+     "end": 9.669,
      "sentence": 1
     },
     {
      "text": "embaixo",
-     "start": 9.586,
-     "end": 10.025,
+     "start": 9.669,
+     "end": 10.11,
      "sentence": 1
     },
     {
      "text": "e",
-     "start": 10.025,
-     "end": 10.154,
+     "start": 10.11,
+     "end": 10.24,
      "sentence": 1
     },
     {
      "text": "escolha",
-     "start": 10.154,
-     "end": 10.593,
+     "start": 10.24,
+     "end": 10.681,
      "sentence": 1
     },
     {
      "text": "um",
-     "start": 10.593,
-     "end": 10.774,
+     "start": 10.681,
+     "end": 10.863,
      "sentence": 1
     },
     {
      "text": "horário",
-     "start": 10.774,
-     "end": 11.213,
+     "start": 10.863,
+     "end": 11.304,
      "sentence": 1
     },
     {
      "text": "para",
-     "start": 11.213,
-     "end": 11.497,
+     "start": 11.304,
+     "end": 11.59,
      "sentence": 1
     },
     {
      "text": "conversar",
-     "start": 11.497,
-     "end": 12.039,
+     "start": 11.59,
+     "end": 12.135,
      "sentence": 1
     },
     {
      "text": "com",
-     "start": 12.039,
-     "end": 12.271,
+     "start": 12.135,
+     "end": 12.369,
      "sentence": 1
     },
     {
      "text": "a",
-     "start": 12.271,
-     "end": 12.4,
+     "start": 12.369,
+     "end": 12.499,
      "sentence": 1
     },
     {
      "text": "gente.",
-     "start": 12.4,
-     "end": 12.736,
+     "start": 12.499,
+     "end": 12.836,
      "sentence": 1
     }
    ]

@@ -1,7 +1,7 @@
 {
-  "duration": 141.83,
-  "label": "2:22",
-  "voice": "elevenlabs cjVigY5qzO86Huf0OWal eleven_multilingual_v2",
+  "duration": 139.83,
+  "label": "2:20",
+  "voice": "elevenlabs wKWBnOlPYvl4CyUsQPoY eleven_multilingual_v2",
   "provider": "elevenlabs",
   "chapters": [
     {
@@ -10,17 +10,17 @@
       "title": "Onde a venda se perde"
     },
     {
-      "start": 25.4,
-      "label": "0:25",
+      "start": 24.8,
+      "label": "0:24",
       "title": "O agente e as integrações"
     },
     {
-      "start": 40.4,
-      "label": "0:40",
+      "start": 39.9,
+      "label": "0:39",
       "title": "Atendimento e upsell com o roteiro do comercial"
     },
     {
-      "start": 77.2,
+      "start": 77.5,
       "label": "1:17",
       "title": "Carrinho abandonado e recuperado"
     },

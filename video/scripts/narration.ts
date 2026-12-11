@@ -29,10 +29,11 @@ const SENTENCE_GAP = 0.32;
 
 const key = process.env.ELEVENLABS_API_KEY;
 const provider: Manifest["provider"] = process.argv.includes("--piper") || !key ? "piper" : "elevenlabs";
-// Voz padrão: "Eric" (pronta, verificada em pt-BR no Multilingual v2; funciona
-// em qualquer plano). Vozes da biblioteca, como as brasileiras, exigem plano
-// pago: ponha o ID em ELEVENLABS_VOICE_ID. Uso comercial exige plano pago.
-const VOICE = process.env.ELEVENLABS_VOICE_ID || "cjVigY5qzO86Huf0OWal";
+// Voz padrão: "Li de Sá" (biblioteca, brasileira, séria e confiante). Vozes da
+// biblioteca e uso comercial exigem plano pago (Starter ou acima). Outra voz:
+// ELEVENLABS_VOICE_ID. "Eric" (cjVigY5qzO86Huf0OWal) é uma voz pronta que fala
+// pt-BR e funciona em qualquer plano.
+const VOICE = process.env.ELEVENLABS_VOICE_ID || "wKWBnOlPYvl4CyUsQPoY";
 const MODEL = process.env.ELEVENLABS_MODEL_ID || "eleven_multilingual_v2";
 
 mkdirSync(OUT, { recursive: true });
@@ -85,7 +86,9 @@ for (const [n, segment] of narration.entries()) {
   let t = 0;
 
   for (const [k, sentence] of said.entries()) {
-    const file = join(TMP, `${provider}-${segment.id}-${k}.wav`);
+    // O cache muda com a voz, o modelo e o texto: trocar qualquer um gera de novo.
+    const tag = Bun.hash(`${provider}|${VOICE}|${MODEL}|${sentence}`).toString(36);
+    const file = join(TMP, `${provider}-${segment.id}-${k}-${tag}.wav`);
     const flat = all.flat();
     const index = all.slice(0, n).flat().length + k;
     if (provider === "piper") await synthPiper(sentence, file);
