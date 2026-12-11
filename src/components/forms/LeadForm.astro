@@ -12,9 +12,13 @@ interface Props {
   /** Sufixo para ids únicos quando houver mais de um formulário na página. */
   idPrefix?: string;
   class?: string;
+  /** Para onde ir depois de enviar. Padrão: /obrigado. */
+  thanks?: string;
+  /** Mostrar o link "Prefere marcar direto?" (o funil já leva à agenda). */
+  altLink?: boolean;
 }
 
-const { form = "home", idPrefix = "lf", class: className } = Astro.props;
+const { form = "home", idPrefix = "lf", class: className, thanks = THANKS_PATH, altLink = true } = Astro.props;
 const spec = forms[form];
 const id = (name: string) => `${idPrefix}-${name}`;
 ---
@@ -25,7 +29,7 @@ const id = (name: string) => `${idPrefix}-${name}`;
   action={LEAD_ENDPOINT}
   data-lead-form
   data-form-id={spec.id}
-  data-thanks={THANKS_PATH}
+  data-thanks={thanks}
   data-msg-required={formMessages.required}
   data-msg-select={formMessages.selectRequired}
   data-msg-phone={formMessages.phone}
@@ -115,7 +119,7 @@ const id = (name: string) => `${idPrefix}-${name}`;
 
   {spec.segment && <input type="hidden" name="segment" value={spec.segment} />}
   <input type="hidden" name="page" value={Astro.url.pathname} />
-  <input type="hidden" name="redirect" value={THANKS_PATH} />
+  <input type="hidden" name="redirect" value={thanks} />
 
   {/* Honeypot: invisível para pessoas, preenchido por robôs. */}
   <div class="lf-hp" aria-hidden="true">
@@ -133,7 +137,7 @@ const id = (name: string) => `${idPrefix}-${name}`;
     </button>
     <p class="lf-legal" set:html={rich(formLegal)} />
   </div>
-  <p class="lf-alt" set:html={rich(formAltLink)} />
+  {altLink && <p class="lf-alt" set:html={rich(formAltLink)} />}
 </form>
 
 <script>

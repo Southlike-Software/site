@@ -1,0 +1,7 @@
+node_modules
+.cache
+out
+.env
+# Gerados: `bun run narration` e `bun run music` refazem (os MP3 da ElevenLabs ficam em cache em .cache/tts)
+public/narration/*.wav
+public/audio

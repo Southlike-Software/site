@@ -34,6 +34,10 @@ Copy lives in `src/content/` as typed data (home, one file per niche, shared lab
 
 The lead API captures metadata (user-agent, referer, IP, page) alongside form fields (name, company, phone, leadVolume, plus optional segment, tool, pain, projectFor, salesModel, message). On Vercel **preview** deployments it validates but does not write to Convex.
 
+**Funil da demonstração** (`/demonstracao` → `/demonstracao/diagnostico` → `/demonstracao/agendar` → `/demonstracao/confirmado`): VSL com vídeo carregado só no clique (`components/funnel/VslPlayer.astro`), formulário `funil` (mesmo `/api/lead`, redireciona para a agenda), agenda do Cal.com embutida e carregada no clique (`components/funnel/Booking.astro`). Copy em `src/content/funnel.ts`; eventos PostHog listados em `src/scripts/funnel.ts`. Layout com `funnel="<etapa>"` troca cabeçalho/rodapé pelos enxutos. Etapas 2–4 são noindex e fora do sitemap.
+
+**Vídeo (VSL)**: projeto Remotion separado em `video/` (deps próprias, fora de `astro check` e do build). Gera `public/vsl/*.mp4`, `src/assets/vsl/poster.jpg` e `src/assets/vsl/meta.json` (duração, capítulos, transcrição). Ver `video/README.md`.
+
 Redirects (www → apex, retired `/automacao-para-imobiliarias` → `/`, deleted imobiliária blog post → `/blog`) live in `vercel.json`.
 
 SEO/GEO: URLs have no trailing slash (`trailingSlash: 'never'`; `/page/` 308s to `/page`), so canonical, `og:url`, sitemap and internal links all match. `components/seo/BaseHead.astro` emits one JSON-LD `@graph` per page (Organization, founder, WebSite, the page, breadcrumbs, plus page nodes from `src/lib/schema.ts`); validate changes at validator.schema.org. Company facts for schema and `/llms.txt` live in `src/content/entity.ts`: facts only, nothing invented. `/llms.txt` (`src/pages/llms.txt.ts`) is generated from the same copy. Blog posts take `updatedDate` only for real content changes; it feeds `dateModified` and the sitemap `lastmod`. Optional `service` (niche slug) links the post to that page's `Service` node (`about`); optional `faq` renders the FAQ block after the post and its `FAQPage` node.

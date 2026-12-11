@@ -1,0 +1,28 @@
+{
+  "name": "southlike-vsl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "narration": "bun scripts/narration.ts",
+    "music": "bun scripts/music.ts",
+    "render": "bun scripts/render.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/install-whisper-cpp": "4.0.549",
+    "@types/react": "^19.3.3",
+    "bun-types": "^1.4.5",
+    "typescript": "^5.9"
+  }
+}

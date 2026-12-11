@@ -3,6 +3,9 @@ import BaseHead from "../components/seo/BaseHead.astro";
 import Contact from "../components/tech/Contact.astro";
 import Footer from "../components/tech/Footer.astro";
 import Header from "../components/tech/Header.astro";
+import FunnelFooter from "../components/funnel/FunnelFooter.astro";
+import FunnelHeader from "../components/funnel/FunnelHeader.astro";
+import type { FunnelStep } from "../content/funnel";
 import type { Crumb, PageType, SchemaNode } from "../lib/schema";
 import { contatoPadrao } from "../content/pages";
 import { chrome } from "../design/demo";
@@ -24,9 +27,11 @@ interface Props {
   contact?: "default" | "none";
   /** A página tem formulário (#formulario)? Só é falso em /obrigado. */
   hasForm?: boolean;
+  /** Etapa do funil da demonstração: cabeçalho e rodapé enxutos, sem navegação. */
+  funnel?: FunnelStep | "confirmado";
 }
 
-const { contact = "default", hasForm = true, ...head } = Astro.props;
+const { contact = "default", hasForm = true, funnel, ...head } = Astro.props;
 ---
 
 <!doctype html>
@@ -57,12 +62,12 @@ const { contact = "default", hasForm = true, ...head } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#conteudo">{chrome.skip}</a>
-    <Header />
+    {funnel ? <FunnelHeader step={funnel} /> : <Header />}
     <main id="conteudo">
       <slot />
-      {contact === "default" && <Contact cta={contatoPadrao} />}
+      {contact === "default" && !funnel && <Contact cta={contatoPadrao} />}
     </main>
-    <Footer hasForm={hasForm} />
+    {funnel ? <FunnelFooter /> : <Footer hasForm={hasForm} />}
 
     <script>
       // Um único listener para os cliques em CTAs (PostHog).

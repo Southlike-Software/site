@@ -1,0 +1,13 @@
+---
+// Rodapé do funil: só o que a lei e a confiança pedem.
+import { CNPJ, EMAIL, FOOTER_LEGAL, copyrightLine } from "../../config/site";
+---
+
+<footer class="funil-ft">
+  <div class="wrap funil-ft-in">
+    <span>{copyrightLine()}</span>
+    <span>CNPJ {CNPJ}</span>
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    {FOOTER_LEGAL.map((link) => <a href={link.href}>{link.label}</a>)}
+  </div>
+</footer>

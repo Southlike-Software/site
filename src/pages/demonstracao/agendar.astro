@@ -1,0 +1,35 @@
+---
+// Funil, etapa 3: escolher o horário da conversa de 30 minutos.
+import Booking from "../../components/funnel/Booking.astro";
+import { agendarPage } from "../../content/funnel";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title={agendarPage.seo.title} noindex funnel="marcar" contact="none" hasForm={false}>
+  <section class="funil-hero funil-hero--page">
+    <div class="wrap funil-col">
+      <h1 class="h1">{agendarPage.h1}</h1>
+      <p class="lede">{agendarPage.sub}</p>
+    </div>
+  </section>
+
+  <section class="funil-body">
+    <div class="wrap funil-book-grid">
+      <div class="contact-panel funil-panel">
+        <Booking />
+      </div>
+      <aside class="funil-aside" aria-labelledby="conversa-titulo">
+        <h2 class="h3" id="conversa-titulo">{agendarPage.agendaTitle}</h2>
+        <ul class="marks">
+          {agendarPage.agenda.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="muted small">{agendarPage.later}</p>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { stepViewed } from "../../scripts/funnel";
+  stepViewed("marcar");
+</script>

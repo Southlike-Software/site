@@ -5,7 +5,8 @@ import type { NicheSlug } from "./types";
  * `name` é o nome enviado para POST /api/lead — ver src/pages/api/lead.ts.
  */
 
-export type FormId = "home" | NicheSlug;
+/** "funil": a etapa de perguntas da demonstração em vídeo (/demonstracao/diagnostico). */
+export type FormId = "home" | "funil" | NicheSlug;
 
 export interface FormField {
   name:
@@ -97,6 +98,66 @@ export const forms: Record<FormId, FormSpec> = {
         type: "textarea",
         required: false,
         placeholder: "Em uma ou duas frases",
+        wide: true,
+      },
+    ],
+  },
+
+  funil: {
+    id: "funil",
+    submitLabel: "Continuar para a agenda",
+    fields: [
+      nome,
+      empresa("Empresa", "Nome da empresa"),
+      phone,
+      {
+        name: "segment",
+        label: "Tipo de negócio",
+        type: "select",
+        required: true,
+        options: ["Clínica", "E-commerce", "Agência", "Produto digital", "Outro"],
+      },
+      {
+        name: "tool",
+        label: "Onde a venda acontece hoje",
+        type: "select",
+        required: true,
+        options: [
+          "Loja virtual",
+          "WhatsApp e redes sociais",
+          "Plataforma de infoproduto",
+          "Sistema da clínica",
+          "Outro (especificar)",
+        ],
+        otherOption: "Outro (especificar)",
+      },
+      {
+        name: "leadVolume",
+        label: "Conversas ou leads por mês",
+        type: "select",
+        required: true,
+        options: VOLUME_PADRAO,
+      },
+      {
+        name: "pain",
+        label: "Onde a venda mais se perde",
+        type: "select",
+        required: true,
+        options: [
+          "Resposta lenta",
+          "Atendimento fora do horário",
+          "Carrinho ou checkout abandonado",
+          "Lead sem qualificação",
+          "Equipe sobrecarregada",
+          "Outro",
+        ],
+      },
+      {
+        name: "message",
+        label: "Algo que a gente deva saber antes da conversa?",
+        type: "textarea",
+        required: false,
+        placeholder: "Ferramentas, roteiro de vendas, o que já tentou",
         wide: true,
       },
     ],
