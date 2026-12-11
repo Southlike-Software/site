@@ -4,6 +4,7 @@ import { closingText } from "../ui";
 export const agencias: NicheContent = {
   slug: "agencias",
   name: "Agências",
+  service: "SDR de IA no WhatsApp para agências de marketing",
   whatsappMessage: "Olá! Vim pelo site da Southlike e quero saber mais sobre o SDR de IA para agências.",
 
   seo: {
@@ -75,6 +76,10 @@ export const agencias: NicheContent = {
   ],
 
   faq: [
+    {
+      q: "O que é um SDR de IA?",
+      a: "É um pré-vendedor no WhatsApp que responde o lead assim que ele chega, faz as perguntas de qualificação com o critério da agência, registra tudo no CRM e entrega ao closer só quem vale a reunião, com resumo da conversa.",
+    },
     {
       q: "O lead sabe que fala com uma IA?",
       a: "Não fingimos ser gente. O objetivo é ser rápido, claro e útil. Quem pede uma pessoa, fala com uma pessoa.",

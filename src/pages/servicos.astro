@@ -1,10 +1,18 @@
 ---
 import Cta from "../components/tech/Cta.astro";
 import { servicos } from "../content/pages";
+import { niches } from "../content/niches";
 import Layout from "../layouts/Layout.astro";
+import { serviceListSchema } from "../lib/schema";
 ---
 
-<Layout title={servicos.seo.title} description={servicos.seo.description}>
+<Layout
+  title={servicos.seo.title}
+  description={servicos.seo.description}
+  pageType="CollectionPage"
+  breadcrumb={[{ name: "Serviços", path: "/servicos" }]}
+  schema={[serviceListSchema(niches)]}
+>
   <section class="hero hero--page">
     <div class="wrap">
       <div class="hero-text">

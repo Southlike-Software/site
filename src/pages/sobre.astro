@@ -4,7 +4,13 @@ import { sobre } from "../content/pages";
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title={sobre.seo.title} description={sobre.seo.description} contact="none">
+<Layout
+  title={sobre.seo.title}
+  description={sobre.seo.description}
+  pageType="AboutPage"
+  breadcrumb={[{ name: "Sobre", path: "/sobre" }]}
+  contact="none"
+>
   <section class="hero hero--page">
     <div class="wrap">
       <div class="hero-text">

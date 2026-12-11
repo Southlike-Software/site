@@ -4,6 +4,7 @@ import { closingText } from "../ui";
 export const produtosDigitais: NicheContent = {
   slug: "produtos-digitais",
   name: "Produtos digitais",
+  service: "Qualificação de leads e recuperação de checkout com IA para produtos digitais",
   whatsappMessage:
     "Olá! Vim pelo site da Southlike e quero saber mais sobre qualificação e recuperação de checkout com IA.",
 
@@ -76,6 +77,10 @@ export const produtosDigitais: NicheContent = {
   ],
 
   faq: [
+    {
+      q: "Como a IA recupera o checkout abandonado?",
+      a: "Quando alguém começa a compra na Hotmart ou na Kiwify e não conclui, a IA retoma a conversa no WhatsApp, responde a dúvida que travou a compra e, se precisar, passa para uma pessoa. Ela só afirma o que está no roteiro aprovado.",
+    },
     {
       q: "A IA pode inventar algo sobre o meu produto?",
       a: "Ela só afirma o que está no roteiro aprovado. Fora disso, transfere para uma pessoa.",

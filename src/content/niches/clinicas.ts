@@ -4,6 +4,7 @@ import { closingText } from "../ui";
 export const clinicas: NicheContent = {
   slug: "clinicas",
   name: "Clínicas",
+  service: "Recepcionista com IA no WhatsApp para clínicas",
   whatsappMessage: "Olá! Vim pelo site da Southlike e quero saber mais sobre a recepção com IA para clínicas.",
 
   seo: {
@@ -86,6 +87,10 @@ export const clinicas: NicheContent = {
   ],
 
   faq: [
+    {
+      q: "O que é uma recepcionista com IA?",
+      a: "É um atendimento no WhatsApp da clínica que responde o paciente a qualquer hora, agenda na agenda real, confirma presença e chama a recepção quando o caso pede uma pessoa. Na Southlike, integrado ao Feegow ou ao iClinic.",
+    },
     {
       q: "A IA substitui a recepcionista?",
       a: "Não. Ela assume o repetitivo e o fora de hora. Acolhimento e casos sensíveis continuam com a equipe.",

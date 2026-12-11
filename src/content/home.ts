@@ -3,7 +3,7 @@ import { closingText, steps, terms } from "./ui";
 
 export const home: HomeContent = {
   seo: {
-    title: "Automação com IA para quem vende online | Southlike Software",
+    title: "Automação com IA no WhatsApp para quem vende online | Southlike",
     description:
       "IA que atende no WhatsApp, qualifica leads e recupera vendas paradas. Para clínicas, e-commerce, agências e produtos digitais. Conversa gratuita de 30 minutos.",
     ogTitle: "Quem responde primeiro, vende",
@@ -112,6 +112,10 @@ export const home: HomeContent = {
 
   faq: [
     {
+      q: "O que a Southlike Software faz?",
+      a: "Constrói automação com IA para quem já vende online: atendimento no WhatsApp, qualificação de leads e recuperação de vendas paradas, ligados ao CRM e aos sistemas que a empresa já usa. Para clínicas, e-commerce, agências e produtos digitais, em todo o Brasil.",
+    },
+    {
       q: "Preciso trocar de sistema?",
       a: "Em geral, não. Integramos o que você já usa. Se algo não encaixar, você fica sabendo no diagnóstico, antes da proposta.",
     },
@@ -122,6 +126,10 @@ export const home: HomeContent = {
     {
       q: "É só um chatbot de WhatsApp?",
       a: "Não. O WhatsApp é o canal. A entrega é o sistema inteiro: atendimento, qualificação, integração e acompanhamento.",
+    },
+    {
+      q: "Quanto tempo leva para colocar no ar?",
+      a: "No cronograma típico, o atendimento no WhatsApp entra em teste entre a terceira e a quarta semana, e o sistema completo fica pronto em cerca de três meses. O prazo exato vem na proposta.",
     },
     {
       q: "Vocês atendem em qual região?",

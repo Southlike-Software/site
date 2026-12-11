@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { blog } from "../../content/pages";
 import Layout from "../../layouts/Layout.astro";
+import { ids, pageUrl } from "../../lib/schema";
 
 const posts = (await getCollection("blog"))
   .filter((post) => !post.data.draft)
@@ -10,11 +11,35 @@ const posts = (await getCollection("blog"))
 const current = posts.filter((post) => !post.data.archived);
 const archived = posts.filter((post) => post.data.archived);
 
+const blogSchema = {
+  "@type": "Blog",
+  "@id": ids.blog,
+  name: "Blog da Southlike Software",
+  description: blog.seo.description,
+  url: pageUrl("/blog"),
+  inLanguage: "pt-BR",
+  publisher: { "@id": ids.organization },
+  mainEntityOfPage: { "@id": ids.webpage("/blog") },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    "@id": `${pageUrl(`/blog/${post.id}`)}#article`,
+    headline: post.data.title,
+    url: pageUrl(`/blog/${post.id}`),
+    datePublished: post.data.pubDate.toISOString(),
+  })),
+};
+
 const formatDate = (date: Date) =>
   date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
 
-<Layout title={blog.seo.title} description={blog.seo.description}>
+<Layout
+  title={blog.seo.title}
+  description={blog.seo.description}
+  pageType="CollectionPage"
+  breadcrumb={[{ name: "Blog", path: "/blog" }]}
+  schema={[blogSchema]}
+>
   <section class="hero hero--page">
     <div class="wrap">
       <div class="hero-text">

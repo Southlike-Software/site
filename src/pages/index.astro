@@ -9,7 +9,7 @@ import Terms from "../components/tech/Terms.astro";
 import { home } from "../content/home";
 import { tidy } from "../design/text";
 import Layout from "../layouts/Layout.astro";
-import { faqSchema, websiteSchema } from "../lib/schema";
+import { faqSchema } from "../lib/schema";
 
 const { seo, hero, problem, niches, how, why, integrations, terms, faq, cta } = home;
 ---
@@ -19,7 +19,7 @@ const { seo, hero, problem, niches, how, why, integrations, terms, faq, cta } = 
   description={seo.description}
   ogTitle={seo.ogTitle}
   ogDescription={seo.ogDescription}
-  schema={[websiteSchema(), faqSchema(faq)]}
+  schema={[faqSchema(faq, "/")]}
   contact="none"
 >
   <section class="hero">
