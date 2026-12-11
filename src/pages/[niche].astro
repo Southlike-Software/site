@@ -1,0 +1,168 @@
+---
+import Assure from "../components/tech/Assure.astro";
+import Contact from "../components/tech/Contact.astro";
+import Cta from "../components/tech/Cta.astro";
+import Demo from "../components/tech/Demo.astro";
+import Faq from "../components/tech/Faq.astro";
+import Steps from "../components/tech/Steps.astro";
+import Terms from "../components/tech/Terms.astro";
+import { FORM_ANCHOR } from "../config/site";
+import { niches } from "../content/niches";
+import type { NicheContent } from "../content/types";
+import { cta as labels, packagesNote, sections, terms } from "../content/ui";
+import { tidy } from "../design/text";
+import Layout from "../layouts/Layout.astro";
+import { rich } from "../lib/rich";
+import { faqSchema, serviceSchema } from "../lib/schema";
+
+export function getStaticPaths() {
+  return niches.map((niche) => ({ params: { niche: niche.slug }, props: { niche } }));
+}
+
+interface Props {
+  niche: NicheContent;
+}
+
+const { niche } = Astro.props;
+const { seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta, whatsappMessage } = niche;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[serviceSchema(niche), faqSchema(faq)]}
+  contact="none"
+  whatsappMessage={whatsappMessage}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 class="h1">{hero.h1}</h1>
+        <p class="lede" set:html={tidy(hero.sub)} />
+        <Cta location="hero" whatsappMessage={whatsappMessage} />
+        <Assure />
+      </div>
+      <Demo only={niche.slug} />
+    </div>
+  </section>
+
+  <section class="sec sec--rule sec--tight">
+    <div class="wrap compare">
+      <div class="compare-col">
+        <h2 class="h2">{pains.title}</h2>
+        <ul class="marks">
+          {pains.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h2 class="h2">{does.title}</h2>
+        <ul class="marks marks--done">
+          {
+            does.items.map((item) => (
+              <li>
+                <h3 class="h3">{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    lgpd && (
+      <section class="sec sec--white" id="lgpd" aria-labelledby="lgpd-titulo">
+        <div class="wrap split">
+          <div class="split-head">
+            <h2 class="h2" id="lgpd-titulo">
+              {lgpd.title}
+            </h2>
+          </div>
+          <div class="stack">
+            <ul class="marks marks--done">
+              {lgpd.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <p class="note" set:html={rich(lgpd.note)} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class:list={["sec", { "sec--white": !lgpd }]} aria-labelledby="pacotes-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="pacotes-titulo">{sections.packages}</h2>
+        <p class="note">{packagesNote}</p>
+      </div>
+      <div class="stack">
+        <ul class="packs">
+          {
+            packages.map((pack, n) => (
+              <li class:list={["pack", { "pack--full": n === 1 }]}>
+                <h3 class="h3">{pack.name}</h3>
+                <p>{pack.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="actions">
+          <a class="btn btn--primary" href={FORM_ANCHOR} data-cta="form" data-cta-location="packages">{labels.form}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class:list={["sec", { "sec--white": !!lgpd }]} aria-labelledby="integracoes-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="integracoes-titulo">{sections.integrations}</h2>
+        <p class="note">{integrations.note}</p>
+      </div>
+      <ul class="tools">
+        {integrations.tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="como-funciona" aria-labelledby="como-titulo">
+    <div class="wrap stack">
+      <h2 class="h2" id="como-titulo">{sections.how}</h2>
+      <Steps />
+      <div class="stack" style="margin-top: var(--s-6)">
+        <p>
+          <strong class="h3">{sections.timeline}</strong>
+          <span class="muted small">&ensp;{sections.timelineNote}</span>
+        </p>
+        <ol class="timeline">
+          {
+            timeline.map((phase) => (
+              <li>
+                <span class="timeline-when">{phase.when}</span>
+                <span class="timeline-text">{phase.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--white" aria-labelledby="condicoes-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="condicoes-titulo">{sections.terms}</h2>
+      </div>
+      <Terms items={terms} />
+    </div>
+  </section>
+
+  <Faq items={faq} whatsappMessage={whatsappMessage} />
+
+  <Contact cta={cta} form={niche.slug} whatsappMessage={whatsappMessage} />
+</Layout>

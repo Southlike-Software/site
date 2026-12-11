@@ -1,0 +1,71 @@
+---
+import { getCollection } from "astro:content";
+import { blog } from "../../content/pages";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const current = posts.filter((post) => !post.data.archived);
+const archived = posts.filter((post) => post.data.archived);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+---
+
+<Layout title={blog.seo.title} description={blog.seo.description}>
+  <section class="hero hero--page">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="h1">{blog.title}</h1>
+        <p class="lede">{blog.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight">
+    <div class="wrap stack">
+      {
+        current.length > 0 ? (
+          <ul class="posts">
+            {current.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}`}>
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <div>
+                    <h2 class="h3">{post.data.title}</h2>
+                    <p>{post.data.description}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted">{blog.empty}</p>
+        )
+      }
+
+      {
+        archived.length > 0 && (
+          <div class="stack" style="gap: var(--s-4); margin-top: var(--s-6)">
+            <h2 class="h3">{blog.archiveLabel}</h2>
+            <ul class="posts">
+              {archived.map((post) => (
+                <li>
+                  <a href={`/blog/${post.id}`}>
+                    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                    <div>
+                      <h3 class="h3">{post.data.title}</h3>
+                      <p>{post.data.description}</p>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>

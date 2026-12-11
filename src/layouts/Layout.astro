@@ -1,0 +1,87 @@
+---
+import BaseHead from "../components/seo/BaseHead.astro";
+import WhatsAppIcon from "../components/brand/WhatsAppIcon.astro";
+import Contact from "../components/tech/Contact.astro";
+import Footer from "../components/tech/Footer.astro";
+import Header from "../components/tech/Header.astro";
+import { whatsappUrl } from "../config/site";
+import { contatoPadrao } from "../content/pages";
+import { cta } from "../content/ui";
+import { chrome } from "../design/demo";
+import monaUrl from "@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  noindex?: boolean;
+  type?: "website" | "article";
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** "default": fechamento padrão antes do rodapé. "none": a página cuida disso (ou não tem). */
+  contact?: "default" | "none";
+  /** A página tem formulário (#formulario)? Só é falso em /obrigado. */
+  hasForm?: boolean;
+  whatsappMessage?: string;
+}
+
+const { contact = "default", hasForm = true, whatsappMessage, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead {...head} themeColor="#edeff2" />
+    <link rel="preload" href={monaUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{chrome.skip}</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+      {contact === "default" && <Contact cta={contatoPadrao} whatsappMessage={whatsappMessage} />}
+    </main>
+    <Footer hasForm={hasForm} whatsappMessage={whatsappMessage} />
+
+    <a
+      class="wa"
+      href={whatsappUrl(whatsappMessage)}
+      target="_blank"
+      rel="noopener"
+      aria-label={cta.whatsapp}
+      data-cta="whatsapp"
+      data-cta-location="float"
+      data-wa
+    >
+      <WhatsAppIcon />
+      <span class="wa-label" aria-hidden="true">WhatsApp</span>
+    </a>
+
+    <script>
+      // O botão flutuante sai da frente enquanto o formulário está na tela:
+      // ali já existe um botão de WhatsApp, e ele cobriria o de enviar.
+      const float = document.querySelector<HTMLElement>("[data-wa]");
+      const panel = document.getElementById("formulario");
+      if (float && panel && "IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => float.toggleAttribute("data-hidden", entry.isIntersecting), {
+          rootMargin: "0px 0px -15% 0px",
+        }).observe(panel);
+      }
+
+      // Um único listener para os cliques em CTAs (PostHog).
+      document.addEventListener("click", (event) => {
+        const link = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-cta]");
+        if (!link) return;
+        try {
+          window.posthog?.capture?.("cta_click", {
+            cta: link.dataset.cta,
+            location: link.dataset.ctaLocation,
+          });
+        } catch {
+          /* analytics nunca pode atrapalhar a navegação */
+        }
+      });
+    </script>
+  </body>
+</html>

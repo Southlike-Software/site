@@ -1,0 +1,116 @@
+---
+import Assure from "../components/tech/Assure.astro";
+import Contact from "../components/tech/Contact.astro";
+import Cta from "../components/tech/Cta.astro";
+import Demo from "../components/tech/Demo.astro";
+import Faq from "../components/tech/Faq.astro";
+import Steps from "../components/tech/Steps.astro";
+import Terms from "../components/tech/Terms.astro";
+import { home } from "../content/home";
+import { tidy } from "../design/text";
+import Layout from "../layouts/Layout.astro";
+import { faqSchema, websiteSchema } from "../lib/schema";
+
+const { seo, hero, problem, niches, how, why, integrations, terms, faq, cta } = home;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[websiteSchema(), faqSchema(faq)]}
+  contact="none"
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 class="h1 h1--short">{hero.h1}</h1>
+        <p class="lede" set:html={tidy(hero.sub)} />
+        <Cta location="hero" />
+        <Assure />
+      </div>
+      <Demo />
+    </div>
+  </section>
+
+  <section class="sec sec--rule sec--tight" aria-labelledby="problema-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="problema-titulo">{problem.title}</h2>
+      </div>
+      <ul class="marks marks--big">
+        {problem.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--white" id="solucoes" aria-labelledby="solucoes-titulo">
+    <div class="wrap stack">
+      <h2 class="h2" id="solucoes-titulo">{niches.title}</h2>
+      <ul class="index">
+        {
+          niches.cards.map((card) => (
+            <li>
+              <a href={card.href}>
+                <span class="index-name">{card.name}</span>
+                <span class="index-title">{card.title}</span>
+                <span class="index-text">{card.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="como-funciona" aria-labelledby="como-titulo">
+    <div class="wrap stack">
+      <h2 class="h2" id="como-titulo">{how.title}</h2>
+      <Steps />
+    </div>
+  </section>
+
+  <section class="sec sec--rule sec--tight" aria-labelledby="integracoes-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="integracoes-titulo">{integrations.title}</h2>
+        <p class="note">{integrations.note}</p>
+      </div>
+      <ul class="tools tools--many">
+        {integrations.tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--white" aria-labelledby="porque-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="porque-titulo">{why.title}</h2>
+      </div>
+      <ul class="pairs">
+        {
+          why.items.map((item) => (
+            <li>
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="condicoes-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="condicoes-titulo">{terms.title}</h2>
+      </div>
+      <Terms items={terms.items} />
+    </div>
+  </section>
+
+  <Faq items={faq} white />
+
+  <Contact cta={cta} form="home" />
+</Layout>

@@ -1,0 +1,94 @@
+---
+import Mark from "../brand/Mark.astro";
+import { CAL_URL, NAV_MAIN, NAV_CTA_LABEL } from "../../config/site";
+import { chrome } from "../../design/demo";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+const desktop = NAV_MAIN.filter((link) => link.href !== "/");
+---
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="/" aria-label="Southlike Software, início">
+      <span class="brand-mark"><Mark /></span>
+      <span>Southlike</span>
+    </a>
+
+    <nav class="hd-nav" aria-label="Principal">
+      <ul>
+        {
+          desktop.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hd-actions">
+      <a
+        class="btn btn--primary btn--small"
+        href={CAL_URL}
+        target="_blank"
+        rel="noopener"
+        data-cta="cal"
+        data-cta-location="header"
+      >
+        {NAV_CTA_LABEL}
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <svg class="icon-open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6.5h14M3 13.5h14"></path>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15"></path>
+        </svg>
+        <span>{chrome.menu}</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="menu" id="menu" aria-label="Principal" hidden data-menu>
+    <div class="wrap">
+      <ul>
+        {
+          NAV_MAIN.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  if (button && menu) {
+    const set = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+    };
+    button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        set(false);
+        button.focus();
+      }
+    });
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) set(false);
+    });
+    window.matchMedia("(min-width: 66rem)").addEventListener("change", (event) => {
+      if (event.matches) set(false);
+    });
+  }
+</script>

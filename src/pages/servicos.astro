@@ -1,0 +1,53 @@
+---
+import Cta from "../components/tech/Cta.astro";
+import { servicos } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={servicos.seo.title} description={servicos.seo.description}>
+  <section class="hero hero--page">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="h1">{servicos.title}</h1>
+        <p class="lede">{servicos.intro}</p>
+        <Cta location="hero" />
+      </div>
+    </div>
+  </section>
+
+  {
+    servicos.niches.map((niche, n) => (
+      <section class:list={["sec", n === 0 ? "sec--rule sec--tight" : n % 2 === 1 ? "sec--white" : ""]} aria-labelledby={`servico-${niche.slug}`}>
+        <div class="wrap split">
+          <div class="split-head">
+            <h2 class="h2" id={`servico-${niche.slug}`}>
+              {niche.name}
+            </h2>
+            <p class="muted">{niche.text}</p>
+            <p>
+              <a class="textlink" href={niche.href}>
+                {servicos.linkLabel}
+                <span class="sr-only"> de {niche.name}</span>
+              </a>
+            </p>
+          </div>
+          <ul class="packs">
+            {niche.packages.map((pack, k) => (
+              <li class:list={["pack", { "pack--full": k === 1 }]}>
+                <h3 class="h3">{pack.name}</h3>
+                <p>{pack.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split-head"></div>
+      <p class="lede" style="max-width: 44ch; color: var(--grafite)">{servicos.includes}</p>
+    </div>
+  </section>
+</Layout>

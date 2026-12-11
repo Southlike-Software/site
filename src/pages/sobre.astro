@@ -1,0 +1,44 @@
+---
+import Contact from "../components/tech/Contact.astro";
+import { sobre } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={sobre.seo.title} description={sobre.seo.description} contact="none">
+  <section class="hero hero--page">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="h1">{sobre.title}</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--rule sec--tight">
+    <div class="wrap split">
+      <div class="split-head"></div>
+      <div class="stack" style="gap: var(--s-4); max-width: 44rem">
+        {sobre.paragraphs.map((text, n) => <p class={n === 0 ? "lede" : undefined} style={n === 0 ? "max-width: none; color: var(--grafite)" : "color: var(--chumbo)"}>{text}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--white" aria-labelledby="principios-titulo">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="principios-titulo">{sobre.principlesTitle}</h2>
+      </div>
+      <ul class="pairs pairs--3">
+        {
+          sobre.principles.map((item) => (
+            <li>
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Contact cta={sobre.cta} form="home" />
+</Layout>
