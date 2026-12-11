@@ -3,8 +3,8 @@
 
 /* ------------------------------------------------------------------ tokens */
 :root {
-  /* Paleta: Azul elétrico.
-     Cada paleta troca só este bloco. Os nomes dizem o papel, não a cor. */
+  /* Tema claro: Azul elétrico. O escuro (Meia-noite) vem logo abaixo e troca
+     só as cores. Os nomes dizem o papel, não a cor. */
   color-scheme: light;
 
   /* superfícies */
@@ -39,11 +39,12 @@
 
   /* selo da marca no cabeçalho */
   --logo-fundo: var(--sinal);
-  --logo-agulha: #ffffff;
+  --logo-agulha: var(--sobre-sinal);
 
   --sombra: 18 26 43;
   --sombra-demo: 0.38;
   --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23121a2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  --lua: 0; /* 0 no tema claro, 1 no escuro: move o ícone do botão de tema entre sol e lua */
 
   --sans: "Mona Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -73,6 +74,77 @@
 
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --sec: clamp(3.5rem, 2.5rem + 4vw, 5.75rem);
+}
+
+/* Tema escuro: Meia-noite.
+   O mesmo bloco aparece duas vezes e precisa ficar idêntico. O primeiro vale
+   quando o visitante não escolheu nada e o sistema pede escuro (funciona sem
+   JavaScript). O segundo, quando ele escolheu escuro no botão do cabeçalho,
+   que grava data-theme no <html> (ver Layout.astro e ThemeToggle.astro). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --pagina: #0a1020;
+    --superficie: #121a2e;
+    --painel: #0e1526;
+    --campo: #0a1020;
+
+    --tinta: #e9eef8;
+    --chumbo: #9ba8c0;
+    --linha: #26324c;
+    --borda-campo: #66769a;
+    --placeholder: #8793ae;
+    --erro: #ff8f80;
+
+    --escuro: #1b3276;
+    --sobre-escuro-suave: #c9d4ee;
+
+    --sinal: #6aa6ff;
+    --sinal-hover: #8fbcff;
+    --sobre-sinal: #07122b;
+    --sinal-texto: #84b4ff;
+    --sinal-no-escuro: #b3d0ff;
+    --marca-pagina: #6aa6ff;
+    --marca-bloco: #9cc2ff;
+
+    --sombra: 0 0 0;
+    --sombra-demo: 0.6;
+    --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e9eef8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    --lua: 1;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --pagina: #0a1020;
+  --superficie: #121a2e;
+  --painel: #0e1526;
+  --campo: #0a1020;
+
+  --tinta: #e9eef8;
+  --chumbo: #9ba8c0;
+  --linha: #26324c;
+  --borda-campo: #66769a;
+  --placeholder: #8793ae;
+  --erro: #ff8f80;
+
+  --escuro: #1b3276;
+  --sobre-escuro-suave: #c9d4ee;
+
+  --sinal: #6aa6ff;
+  --sinal-hover: #8fbcff;
+  --sobre-sinal: #07122b;
+  --sinal-texto: #84b4ff;
+  --sinal-no-escuro: #b3d0ff;
+  --marca-pagina: #6aa6ff;
+  --marca-bloco: #9cc2ff;
+
+  --sombra: 0 0 0;
+  --sombra-demo: 0.6;
+  --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e9eef8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  --lua: 1;
 }
 
 /* Pontos e fios usam --marca; dentro de um bloco escuro ela muda de tom,
@@ -446,6 +518,96 @@ textarea {
   align-items: center;
   gap: var(--s-2);
   margin-left: auto;
+}
+
+/* Em telas estreitas o botão do cabeçalho diz só "Agendar", para caber o de tema. */
+.hd-cta-short {
+  display: none;
+}
+
+@media (max-width: 33.99rem) {
+  .hd-cta-full {
+    display: none;
+  }
+  .hd-cta-short {
+    display: inline;
+  }
+}
+
+/* Botão de tema: o controle mais discreto do cabeçalho. Só o ícone, na cor dos
+   links; o contorno aparece ao passar o mouse. Sem JavaScript ele não existe. */
+.theme-btn {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--chumbo);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+.js .theme-btn {
+  display: inline-grid;
+}
+
+.theme-btn:hover {
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--borda-campo);
+}
+
+/* Celulares estreitos: o botão de tema encosta no de agendar para tudo caber. */
+@media (max-width: 24.99rem) {
+  .hd-in {
+    gap: var(--s-3);
+  }
+  .theme-btn {
+    width: 2rem;
+    margin-right: -0.25rem;
+  }
+}
+
+.theme-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  overflow: visible;
+}
+
+/* Sol no claro, lua no escuro: o disco cresce, os raios recolhem e um recorte
+   entra pela direita. Tudo sai de --lua (0 ou 1), definido junto das cores. */
+.theme-icon-disc,
+.theme-icon-rays {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+.theme-icon-disc {
+  transform: scale(calc(1 + var(--lua)));
+}
+
+.theme-icon-rays {
+  opacity: calc(1 - var(--lua));
+  transform: rotate(calc(var(--lua) * -60deg)) scale(calc(1 - var(--lua) * 0.5));
+}
+
+.theme-icon-cut {
+  transform: translate(calc(var(--lua) * -10px), calc(var(--lua) * 5px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-icon-disc,
+  .theme-icon-rays,
+  .theme-icon-cut {
+    transition:
+      transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+      opacity 0.2s;
+  }
 }
 
 .menu-btn {

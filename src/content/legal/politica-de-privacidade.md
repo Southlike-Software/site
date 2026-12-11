@@ -60,6 +60,8 @@ Também podemos compartilhar dados quando houver obrigação legal ou ordem de a
 
 O site usa o PostHog e o Vercel Web Analytics para medir visitas e cliques. O PostHog pode gravar cookies ou dados no armazenamento do seu navegador para reconhecer visitas repetidas. Você pode bloquear ou apagar cookies nas configurações do navegador; o site continua funcionando normalmente.
 
+Se você trocar o tema do site (claro ou escuro), a escolha fica guardada no armazenamento do seu navegador para valer nas próximas visitas. Ela não identifica você e não é enviada a nós nem a terceiros.
+
 ## 6. Transferência internacional
 
 Alguns dos fornecedores acima armazenam ou processam dados fora do Brasil, principalmente nos Estados Unidos. Nesses casos, a transferência acontece com base nas hipóteses previstas na LGPD (arts. 33 a 36), com fornecedores que mantêm compromissos contratuais de proteção de dados.

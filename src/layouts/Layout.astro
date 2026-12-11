@@ -8,6 +8,7 @@ import { whatsappUrl } from "../config/site";
 import { contatoPadrao } from "../content/pages";
 import { cta } from "../content/ui";
 import { chrome } from "../design/demo";
+import { THEME_COLOR, THEME_KEY } from "../design/theme";
 import monaUrl from "@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 
@@ -32,7 +33,27 @@ const { contact = "default", hasForm = true, whatsappMessage, ...head } = Astro.
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <BaseHead {...head} themeColor="#eef1f6" />
+    <BaseHead {...head} themeColor={THEME_COLOR.light} themeColorDark={THEME_COLOR.dark} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline define:vars={{ key: THEME_KEY, colors: THEME_COLOR }}>
+      // Antes da primeira pintura, para a página não piscar no tema errado:
+      // aplica o tema que o visitante escolheu no botão do cabeçalho. Sem escolha
+      // gravada, o CSS segue o sistema (prefers-color-scheme) sozinho.
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem(key);
+        if (saved === "light" || saved === "dark") {
+          root.dataset.theme = saved;
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+            meta.content = colors[saved];
+          });
+        }
+      } catch (error) {
+        /* sem acesso ao armazenamento: segue o sistema */
+      }
+    </script>
     <link rel="preload" href={monaUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>

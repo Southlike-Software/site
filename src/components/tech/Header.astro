@@ -1,6 +1,7 @@
 ---
 import Mark from "../brand/Mark.astro";
-import { CAL_URL, NAV_MAIN, NAV_CTA_LABEL } from "../../config/site";
+import ThemeToggle from "./ThemeToggle.astro";
+import { CAL_URL, NAV_MAIN, NAV_CTA_LABEL, NAV_CTA_SHORT } from "../../config/site";
 import { chrome } from "../../design/demo";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -30,15 +31,18 @@ const desktop = NAV_MAIN.filter((link) => link.href !== "/");
     </nav>
 
     <div class="hd-actions">
+      <ThemeToggle />
       <a
-        class="btn btn--primary btn--small"
+        class="btn btn--primary btn--small hd-cta"
         href={CAL_URL}
         target="_blank"
         rel="noopener"
+        aria-label={NAV_CTA_LABEL}
         data-cta="cal"
         data-cta-location="header"
       >
-        {NAV_CTA_LABEL}
+        <span class="hd-cta-full">{NAV_CTA_LABEL}</span>
+        <span class="hd-cta-short" aria-hidden="true">{NAV_CTA_SHORT}</span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
         <svg class="icon-open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">

@@ -36,6 +36,8 @@ The lead API captures metadata (user-agent, referer, IP, page) alongside form fi
 
 Redirects (www → apex, retired `/automacao-para-imobiliarias` → `/`) live in `vercel.json`.
 
+Two themes, light (default) and dark. Colours are role-named tokens at the top of `src/styles/global.css`; the dark block appears twice there (system preference, and explicit choice via `data-theme` on `<html>`) and both copies must match. The header toggle is `components/tech/ThemeToggle.astro`; the choice is stored in `localStorage` (`tema`) and applied before first paint by the inline script in `layouts/Layout.astro`. New colours must pass WCAG AA in both themes.
+
 ## Environment Variables
 
 Leads live in **Convex** (team `marcus-filipus`, project `southlike-site`); schema + functions in `convex/`.

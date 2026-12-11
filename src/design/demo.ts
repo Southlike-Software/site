@@ -121,6 +121,8 @@ export const scenarioBySlug = Object.fromEntries(scenarios.map((s) => [s.slug, s
 export const chrome = {
   skip: "Pular para o conteúdo",
   menu: "Menu",
+  themeDark: "Usar tema escuro",
+  themeLight: "Usar tema claro",
   footerSolutions: "Soluções",
   footerCompany: "Empresa",
   footerContact: "Contato",

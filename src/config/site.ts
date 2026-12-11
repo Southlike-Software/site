@@ -73,6 +73,8 @@ export const NAV_PAGES: NavLink[] = [
 /** Navegação principal. */
 export const NAV_MAIN: NavLink[] = [{ label: "Início", href: "/" }, ...NAV_NICHES, ...NAV_PAGES];
 export const NAV_CTA_LABEL = "Agendar conversa";
+/** Versão curta, para o cabeçalho em telas estreitas. */
+export const NAV_CTA_SHORT = "Agendar";
 
 /** Navegação do rodapé. */
 export const NAV_FOOTER: NavLink[] = [...NAV_MAIN, { label: "Contato", href: FORM_ANCHOR }];
