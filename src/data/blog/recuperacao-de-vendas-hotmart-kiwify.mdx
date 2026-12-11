@@ -1,0 +1,115 @@
+---
+title: "Recuperação de vendas na Hotmart e na Kiwify: guia para produtos digitais"
+description: "Como recuperar vendas na Hotmart e na Kiwify: carrinho abandonado, Pix e boleto não pagos, cartão recusado, e onde o WhatsApp com IA entra no lançamento."
+pubDate: 2026-12-11
+author: "Marcus Quirino"
+tags: ["recuperação de vendas", "hotmart", "kiwify", "carrinho abandonado", "checkout", "produtos digitais", "lançamento", "whatsapp"]
+category: "produtos digitais"
+service: "produtos-digitais"
+draft: false
+faq:
+  - q: "Qual a diferença entre carrinho abandonado e compra recusada?"
+    a: "No carrinho abandonado, a pessoa preencheu os dados no checkout e saiu sem tentar pagar: o que trava é dúvida ou objeção. Na compra recusada, ela tentou pagar e o pagamento não passou: o que trava é o meio de pagamento. A primeira pede conversa; a segunda, uma alternativa de pagamento."
+  - q: "Quanto tempo depois do abandono devo entrar em contato?"
+    a: "Para carrinho abandonado e cartão recusado, o quanto antes: minutos ou poucas horas, enquanto a decisão de compra está fresca. Para Pix e boleto gerados, um lembrete antes do vencimento costuma bastar. Em lançamento, com carrinho aberto por poucos dias, a janela é ainda mais curta."
+  - q: "A recuperação pelo WhatsApp pode oferecer desconto ou bônus?"
+    a: "Só se a oferta existir de verdade e estiver no roteiro aprovado. Inventar escassez ou bônus para fechar a venda queima a confiança e pode gerar reembolso. Na maioria dos casos, responder a dúvida que travou a compra resolve mais do que desconto."
+  - q: "Funciona no lançamento e no perpétuo?"
+    a: "Sim, mas com ritmos diferentes. No lançamento, o foco é atender o pico de dúvidas e recuperar rápido, antes de o carrinho fechar. No perpétuo, a recuperação roda todos os dias, com cadência mais espaçada. A [recuperação de checkout com IA](/produtos-digitais) da Southlike é integrada à Hotmart ou à Kiwify."
+---
+
+Recuperação de vendas, em produto digital, é retomar o contato com quem chegou ao checkout e não concluiu a compra: abandonou a página, gerou um Pix ou boleto e não pagou, ou teve o cartão recusado. Cada caso tem um motivo diferente e pede uma abordagem diferente. Tratar todos com o mesmo e-mail padrão é a forma mais comum de deixar dinheiro na mesa.
+
+Este guia separa os tipos de venda perdida, mostra o que a Hotmart e a Kiwify já oferecem e onde o WhatsApp, com uma pessoa ou com IA, completa o trabalho.
+
+## Os quatro tipos de venda perdida
+
+| Situação | O que aconteceu | O que costuma travar | Abordagem |
+| --- | --- | --- | --- |
+| Carrinho (checkout) abandonado | Preencheu os dados e saiu sem pagar | Dúvida, objeção, distração | Conversa: tirar a dúvida |
+| Pix gerado e não pago | Gerou o código e não concluiu | Esqueceu, saldo, adiou | Lembrete com o código |
+| Boleto gerado e não pago | Gerou o boleto e não pagou | Esqueceu, vencimento | Lembrete antes do vencimento |
+| Compra recusada | Tentou pagar e o pagamento não passou | Limite, dados, bloqueio do banco | Alternativa de pagamento |
+
+Essa separação não é teórica. A Kiwify, por exemplo, permite receber cada uma dessas situações como um evento diferente por webhook: na [documentação da API](https://docs.kiwify.com.br/api-reference/webhooks/create) aparecem os gatilhos `carrinho_abandonado`, `pix_gerado`, `boleto_gerado` e `compra_recusada`, além de `compra_aprovada`. É a partir desses eventos que uma ferramenta externa sabe quem contatar, quando e com qual mensagem.
+
+## O que a Hotmart já oferece
+
+A Hotmart reúne ferramentas de recuperação no próprio painel. Duas merecem atenção:
+
+- **Recuperador Automático de Vendas:** segundo o [blog da Hotmart](https://hotmart.com/pt-br/blog/recuperacao-de-vendas), quando uma compra parcelada no cartão é recusada por limite insuficiente, a ferramenta transforma a transação em cobrança recorrente mensal, para a venda não se perder. Funciona em produtos com opção de parcelamento e precisa ser habilitada na configuração do preço.
+- **Abandono de carrinho:** a plataforma registra quem iniciou a compra e desistiu antes de finalizar, e esse evento também pode ser enviado por webhook para outras ferramentas.
+
+Essas ferramentas resolvem bem o problema de **pagamento**. O que elas não fazem é **conversar**: responder a pessoa que travou porque não entendeu se o curso tem certificado, se dá para assistir pelo celular ou como funciona a garantia.
+
+## O que a Kiwify já oferece
+
+Na Kiwify, além do painel de vendas, os webhooks cobrem os quatro tipos de venda perdida citados acima, por produto ou para todos os produtos da conta. Isso facilita montar uma régua de recuperação por situação, em vez de uma única mensagem genérica para todos.
+
+## Uma régua de recuperação por situação
+
+Uma régua simples, para adaptar ao seu produto e ao seu ritmo de vendas:
+
+### Carrinho abandonado
+
+- **Em até 1 hora:** mensagem curta, citando o produto e oferecendo ajuda com a dúvida.
+- **Cerca de 24 horas depois:** a objeção mais comum do seu produto, respondida (garantia, formato, acesso).
+- **Depois disso:** nutrição por e-mail ou conteúdo, sem insistir no WhatsApp.
+
+> Oi, [nome]! Vi que você começou a inscrição no [produto] e não concluiu. Ficou alguma dúvida sobre o conteúdo, o acesso ou a garantia? Posso te ajudar por aqui.
+
+### Pix gerado e não pago
+
+O código Pix costuma ter validade curta. Um lembrete logo depois, com o código ou o link do pedido, resolve a maior parte dos casos de esquecimento.
+
+> Oi, [nome]! Seu Pix do [produto] foi gerado, mas ainda não identificamos o pagamento. Se quiser concluir, o link do pedido é este: [link]. Qualquer dúvida, é só responder.
+
+### Boleto gerado e não pago
+
+Lembrete um dia antes do vencimento e, se fizer sentido, outro no dia. Ofereça a troca para Pix ou cartão para quem prefere pagar na hora.
+
+### Compra recusada
+
+Aqui não há objeção a resolver, e sim um problema de pagamento. Diga o que aconteceu sem constranger e ofereça caminhos: outro cartão, Pix, ou o parcelamento disponível.
+
+> Oi, [nome]! O pagamento do [produto] não foi aprovado pelo banco. Isso acontece por limite ou por bloqueio de segurança do cartão. Quer tentar com outro cartão ou por Pix? O link é este: [link]
+
+## Lançamento e perpétuo pedem ritmos diferentes
+
+**No lançamento**, o carrinho fica aberto poucos dias e as dúvidas chegam todas ao mesmo tempo. O gargalo é atender o pico: a fila de mensagens vira silêncio justamente quando mais gente está decidindo. Recuperar em minutos, não em horas, faz diferença, porque no dia seguinte o carrinho pode estar fechado.
+
+**No perpétuo**, o volume é constante e menor. A régua pode ser mais espaçada, e o trabalho é manter a recuperação rodando todos os dias, sem depender de alguém lembrar de olhar o painel.
+
+## Onde o WhatsApp com IA entra
+
+E-mail automático e ferramentas de pagamento cuidam de boa parte da recuperação. O que sobra é a conversa: a pessoa que quer perguntar antes de comprar. No pico do lançamento, ninguém dá conta de responder todas; no perpétuo, ninguém está online às 23h.
+
+Uma IA no WhatsApp, ligada aos eventos da Hotmart ou da Kiwify, faz o seguinte:
+
+1. **Recebe o evento** (carrinho abandonado, Pix gerado, compra recusada) e começa a conversa com uma mensagem aprovada.
+2. **Responde a dúvida** com base no roteiro que você aprovou: conteúdo, formato, acesso, garantia.
+3. **Qualifica** quem está conhecendo, comparando ou pronto para comprar.
+4. **Encaminha** para o closer, o suporte ou a nutrição, conforme a regra do seu funil.
+5. **Para** quando a pessoa compra, pede para sair ou é passada para alguém do time.
+
+O cuidado principal: a IA só afirma o que está no roteiro aprovado. Fora disso, transfere para uma pessoa. Promessa de resultado, bônus que não existe ou escassez inventada não entram.
+
+## Cuidados que valem para qualquer canal
+
+- **Autorização.** A [política do WhatsApp Business](https://business.whatsapp.com/policy) exige que a pessoa tenha passado o número e autorizado receber mensagens. No checkout, deixe isso claro.
+- **Não contatar quem já comprou.** Confira o status do pedido antes de cada envio. Pix pago com atraso e compra em outro cartão são comuns.
+- **Respeitar quem pede para sair.** Na hora, sem mais uma mensagem "de despedida".
+- **Desconto com critério.** Desconto automático para todo abandono ensina o público a esperar o cupom.
+
+## Como medir
+
+- **Taxa de recuperação por situação:** vendas recuperadas ÷ casos contatados, separando carrinho, Pix, boleto e recusa.
+- **Receita recuperada** no período.
+- **Tempo até o primeiro contato**, principalmente no lançamento.
+- **Taxa de reembolso das vendas recuperadas.** Se for muito maior que a das demais, a abordagem está empurrando venda para quem não devia comprar.
+
+## Onde a Southlike entra
+
+A Southlike constrói [qualificação de leads e recuperação de checkout com IA para produtos digitais](/produtos-digitais): atendimento no WhatsApp que segura o pico do lançamento, separa quem está pronto para comprar e retoma, com contexto, quem começou a compra e parou. É integrada à Hotmart ou à Kiwify e funciona no lançamento e no perpétuo.
+
+Se quiser ver como isso fica no seu funil, [deixe seus dados no formulário](#formulario) ou agende uma conversa de 30 minutos, sem custo.
