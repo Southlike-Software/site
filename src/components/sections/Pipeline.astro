@@ -1,0 +1,23 @@
+---
+// Assinatura da opção "Sistema": o fluxo que a copy descreve, desenhado como
+// diagrama. Um sinal percorre os nós uma vez ao carregar (só CSS).
+import type { Pipeline } from "../../design/pipelines";
+
+interface Props {
+  pipeline: Pipeline;
+  class?: string;
+}
+const { pipeline, class: className } = Astro.props;
+---
+
+<ol class:list={["pipe", className]} aria-label={pipeline.label} style={`--n:${pipeline.nodes.length}`}>
+  {
+    pipeline.nodes.map((node, i) => (
+      <li class="pipe-node" style={`--i:${i}`}>
+        <span class="lamp" aria-hidden="true" />
+        <span>{node}</span>
+        {i < pipeline.nodes.length - 1 && <span class="pipe-link" aria-hidden="true" />}
+      </li>
+    ))
+  }
+</ol>

@@ -1,0 +1,73 @@
+---
+import Mark from "../brand/Mark.astro";
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import {
+  CNPJ,
+  EMAIL,
+  FOOTER_LEGAL,
+  FOOTER_TAGLINE,
+  LOCATION_LABEL,
+  NAV_FOOTER,
+  copyrightLine,
+  whatsappUrl,
+} from "../../config/site";
+
+interface Props {
+  whatsappMessage?: string;
+  noForm?: boolean;
+}
+const { whatsappMessage, noForm = false } = Astro.props;
+const href = (link: string) => (noForm && link.startsWith("#") ? `/${link}` : link);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Southlike Software — início">
+          <Mark class="brand__mark" />
+          <span>Southlike Software</span>
+        </a>
+        <p class="site-footer__tagline">{FOOTER_TAGLINE}</p>
+      </div>
+
+      <nav aria-labelledby="rodape-navegacao">
+        <h2 id="rodape-navegacao">Navegação</h2>
+        <ul class="site-footer__list site-footer__nav">
+          {
+            NAV_FOOTER.map((link) => (
+              <li>
+                <a href={href(link.href)}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2>Contato</h2>
+        <ul class="site-footer__list">
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li>
+            <a
+              href={whatsappUrl(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              onclick="posthog?.capture?.('cta_click', { location: 'footer', cta: 'whatsapp' })"
+            >
+              <WhatsAppIcon />
+              WhatsApp
+            </a>
+          </li>
+          <li><span>{LOCATION_LABEL}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <span>{copyrightLine()}</span>
+      <span>CNPJ {CNPJ}</span>
+      {FOOTER_LEGAL.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,168 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Problem from "../components/sections/Problem.astro";
+import Steps from "../components/sections/Steps.astro";
+import Founding from "../components/sections/Founding.astro";
+import Guarantees from "../components/sections/Guarantees.astro";
+import Faq from "../components/sections/Faq.astro";
+import Contact from "../components/sections/Contact.astro";
+import { niches } from "../content/niches";
+import type { NicheContent } from "../content/types";
+import { pipelines } from "../design/pipelines";
+import { rich } from "../lib/rich";
+import { faqSchema, serviceSchema } from "../lib/schema";
+
+export function getStaticPaths() {
+  return niches.map((niche) => ({ params: { niche: niche.slug }, props: { niche } }));
+}
+
+interface Props {
+  niche: NicheContent;
+}
+const { niche } = Astro.props;
+const { seo, hero, problem, solution, how, integrations, offer, founding, faq, cta, guarantees, whatsappMessage } = niche;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[serviceSchema(niche), faqSchema(faq)]}
+  whatsappMessage={whatsappMessage}
+>
+  <Hero hero={hero} pipeline={pipelines[niche.slug]} whatsappMessage={whatsappMessage} stack />
+
+  <Problem problem={problem} />
+
+  <section class="band band--paper" aria-labelledby="solucao-titulo">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__head split__head--sticky">
+          <h2 class="h2" id="solucao-titulo">{solution.title}</h2>
+          <p class="lead muted">{solution.intro}</p>
+        </div>
+        <div class="flow">
+          <div>
+            <p class="label" style="margin-bottom:0.5rem">{solution.listIntro}</p>
+            <ul class="checks">
+              {
+                solution.bullets.map((bullet) => (
+                  <li>
+                    <span class="lamp" aria-hidden="true" />
+                    <span style="font-weight:500">{bullet}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          {solution.closing.map((p) => <p class="lead" style="font-weight:650">{p}</p>)}
+        </div>
+      </div>
+
+      {
+        solution.lgpd && (
+          <div class="founding" style="margin-top:clamp(3rem,6vw,5rem);background:var(--white)">
+            <p class="founding__tab">LGPD</p>
+            <div class="split">
+              <div class="split__head">
+                <h3 class="h2">{solution.lgpd.title}</h3>
+                {solution.lgpd.intro.map((p) => <p class="lead muted">{p}</p>)}
+              </div>
+              <div class="flow">
+                <div>
+                  <p class="label" style="margin-bottom:0.5rem">{solution.lgpd.listIntro}</p>
+                  <ul class="checks">
+                    {solution.lgpd.bullets.map((bullet) => (
+                      <li>
+                        <span class="lamp" aria-hidden="true" />
+                        <span style="font-weight:500">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {solution.lgpd.closing.map((p) => <p class="rich" set:html={rich(p)} />)}
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="band band--white" id="como-funciona" aria-labelledby="como-funciona-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Como funciona</p>
+        <h2 class="h2" id="como-funciona-titulo">{how.title}</h2>
+      </div>
+      <Steps steps={how.steps} />
+
+      <h3 class="h3 timeline-title">{how.timelineTitle}</h3>
+      <ol class="timeline">
+        {
+          how.timeline.map((phase) => (
+            <li class="phase">
+              <span class="phase__when">{phase.when}</span>
+              <h4 class="h3 phase__title">{phase.title}</h4>
+              <p class="phase__text">{phase.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      {how.note && <p class="timeline-note" style="font-weight:650">{how.note}</p>}
+    </div>
+  </section>
+
+  <section class="band band--ink" aria-labelledby="integracoes-titulo">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__head">
+          <h2 class="h2" id="integracoes-titulo">{integrations.title}</h2>
+          <p class="muted">{integrations.disclaimer}</p>
+        </div>
+        <div>
+          <ul class="chips">
+            {integrations.items.map((item) => <li class:list={["chip", { "chip--long": item.length > 40 }]}>{item}</li>)}
+          </ul>
+          <p class="muted" style="margin-top:1.5rem">{integrations.closing}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="oferta-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="oferta-titulo">{offer.title}</h2>
+        <p class="lead muted">{offer.intro}</p>
+      </div>
+      <div class="packages">
+        {
+          offer.packages.map((pack) => (
+            <article class="package">
+              <h3 class="package__name">{pack.name}</h3>
+              <p class="package__price">
+                a partir de <b>{pack.price}</b>/mês
+              </p>
+              <p class="package__text">{pack.text}</p>
+            </article>
+          ))
+        }
+        <div class="packages__foot">
+          <p class="muted">{offer.note}</p>
+          <p style="font-weight:650">{offer.included}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Founding founding={founding} />
+
+  <Faq items={faq} whatsappMessage={whatsappMessage} />
+
+  <Contact form={niche.slug} {...cta} whatsappMessage={whatsappMessage} />
+
+  <Guarantees items={guarantees} ruled />
+</Layout>

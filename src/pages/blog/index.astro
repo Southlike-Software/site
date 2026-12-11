@@ -1,0 +1,66 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/sections/PageHero.astro";
+import Contact from "../../components/sections/Contact.astro";
+import { blog, contatoPadrao } from "../../content/pages";
+import { formatDate } from "../../design/text";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const current = posts.filter((post) => !post.data.archived);
+const archived = posts.filter((post) => post.data.archived);
+---
+
+<Layout title={blog.seo.title} description={blog.seo.description}>
+  <PageHero title={blog.title}>
+    <p>{blog.intro}</p>
+  </PageHero>
+
+  <section class="band band--paper">
+    <div class="wrap">
+      {
+        current.length > 0 ? (
+          <div class="posts">
+            {current.map((post) => (
+              <a class="post-row" href={`/blog/${post.id}`}>
+                <time class="post-row__meta" datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                <h2 class="post-row__title">{post.data.title}</h2>
+                <p>{post.data.description}</p>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="lead">
+            {blog.empty} <a href="/servicos">Ver serviços</a>
+          </p>
+        )
+      }
+
+      {
+        archived.length > 0 && (
+          <div style="margin-top:clamp(3rem,6vw,5rem)">
+            <h2 class="h3">{blog.archiveLabel}</h2>
+            <p class="muted" style="margin-top:0.5rem;margin-bottom:1.5rem;max-width:46rem">{blog.archiveNotice}</p>
+            <div class="posts">
+              {archived.map((post) => (
+                <a class="post-row" href={`/blog/${post.id}`}>
+                  <time class="post-row__meta" datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <h3 class="post-row__title">{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <Contact form="home" {...contatoPadrao} />
+</Layout>

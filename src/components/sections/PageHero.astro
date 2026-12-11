@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  eyebrow?: string;
+}
+const { title, eyebrow } = Astro.props;
+---
+
+<section class="band band--cobalt page-hero">
+  <div class="wrap">
+    {eyebrow && <p class="hero__eyebrow"><span class="lamp" aria-hidden="true"></span>{eyebrow}</p>}
+    <h1 class="h1 h1--page" style={eyebrow ? "margin-top:1.25rem" : undefined}>{title}</h1>
+    {Astro.slots.has("default") && <div class="page-hero__body lead"><slot /></div>}
+  </div>
+</section>

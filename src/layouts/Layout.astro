@@ -1,0 +1,39 @@
+---
+import BaseHead from "../components/seo/BaseHead.astro";
+import Header from "../components/site/Header.astro";
+import Footer from "../components/site/Footer.astro";
+import WhatsAppFloat from "../components/site/WhatsAppFloat.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  noindex?: boolean;
+  type?: "website" | "article";
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Mensagem pré-preenchida dos botões de WhatsApp desta página. */
+  whatsappMessage?: string;
+  /** Páginas sem formulário (só /obrigado): o "Contato" do rodapé aponta para a home. */
+  noForm?: boolean;
+}
+
+const { whatsappMessage, noForm = false, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead {...head} themeColor="#2238ff" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer whatsappMessage={whatsappMessage} noForm={noForm} />
+    <WhatsAppFloat message={whatsappMessage} />
+  </body>
+</html>

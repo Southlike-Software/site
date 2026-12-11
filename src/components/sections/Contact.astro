@@ -1,0 +1,38 @@
+---
+// CTA final: Cal.com, WhatsApp e o formulário de lead (âncora #formulario).
+import CtaButton from "./CtaButton.astro";
+import LeadForm from "../forms/LeadForm.astro";
+import type { FormId } from "../../content/forms";
+
+interface Props {
+  form?: FormId;
+  title: string;
+  text: string;
+  calLabel: string;
+  whatsappLabel: string;
+  formLead: string;
+  formPromise: string;
+  whatsappMessage?: string;
+}
+const { form = "home", title, text, calLabel, whatsappLabel, formLead, formPromise, whatsappMessage } = Astro.props;
+---
+
+<section class="band band--cobalt" aria-labelledby="contato-titulo">
+  <div class="wrap">
+    <div class="contact__top">
+      <h2 class="h2" id="contato-titulo">{title}</h2>
+      <div class="contact__side">
+        <p class="lead">{text}</p>
+        <div class="btn-row btn-row--stack">
+          <CtaButton label={calLabel} target="cal" variant="signal" location="final_cta" />
+          <CtaButton label={whatsappLabel} target="whatsapp" variant="white" whatsappMessage={whatsappMessage} location="final_cta" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-panel" id="formulario">
+      <p class="contact__formlead"><strong>{formLead}</strong> {formPromise}</p>
+      <LeadForm form={form} class="lf--panel" />
+    </div>
+  </div>
+</section>

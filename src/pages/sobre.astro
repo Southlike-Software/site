@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import Contact from "../components/sections/Contact.astro";
+import { contatoPadrao, sobre } from "../content/pages";
+---
+
+<Layout title={sobre.seo.title} description={sobre.seo.description}>
+  <PageHero title={sobre.hero.title}>
+    {sobre.hero.paragraphs.map((p) => <p>{p}</p>)}
+  </PageHero>
+
+  <section class="band band--paper" aria-labelledby="missao-titulo">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__head">
+          <h2 class="h2" id="missao-titulo">{sobre.mission.title}</h2>
+        </div>
+        <div class="flow">
+          <p class="verdict" style="margin-top:0">{sobre.mission.lead}</p>
+          {sobre.mission.paragraphs.map((p) => <p class="lead muted">{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ink" aria-labelledby="abordagem-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="abordagem-titulo">{sobre.approach.title}</h2>
+      </div>
+      <div class="specs">
+        {
+          sobre.approach.items.map((item) => (
+            <div class="spec">
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* "Vamos conversar?" é o CTA próprio desta página; o formulário usa a promessa padrão. */}
+  <Contact
+    form="home"
+    title={sobre.cta.title}
+    text={sobre.cta.text}
+    calLabel={sobre.cta.calLabel}
+    whatsappLabel={sobre.cta.whatsappLabel}
+    formLead={contatoPadrao.formLead}
+    formPromise={contatoPadrao.formPromise}
+  />
+</Layout>

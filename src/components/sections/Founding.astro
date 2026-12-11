@@ -1,0 +1,53 @@
+---
+import { SHOW_PROOF_PLACEHOLDERS } from "../../config/site";
+import type { FoundingPartner } from "../../content/types";
+
+interface Props {
+  founding: FoundingPartner;
+  band?: "white" | "paper";
+}
+const { founding, band = "white" } = Astro.props;
+---
+
+<section class={`band band--${band}`} aria-labelledby="founding-titulo">
+  <div class="wrap">
+    <div class="founding">
+      <p class="founding__tab">Founding Partner</p>
+      <h2 class="h2 founding__title" id="founding-titulo">{founding.title}</h2>
+      <div class="split split--even">
+        <div class="split__head">
+          <p class="lead muted">{founding.intro}</p>
+        </div>
+        <div class="flow">
+          <ul class="checks">
+            {
+              founding.bullets.map((bullet) => (
+                <li>
+                  <span class="lamp" aria-hidden="true" />
+                  <span>{bullet}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p>{founding.closing}</p>
+        </div>
+      </div>
+
+      {
+        SHOW_PROOF_PLACEHOLDERS && (
+          <div class="proof">
+            <h3 class="label">{founding.proofTitle}</h3>
+            <div class="proof__grid">
+              {founding.proof.map((slot) => (
+                <p class="proof__slot">
+                  <b>{slot.tag}</b>
+                  {slot.text}
+                </p>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

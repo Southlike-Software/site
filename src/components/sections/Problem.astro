@@ -1,0 +1,34 @@
+---
+import type { ProblemSection } from "../../content/types";
+
+interface Props {
+  problem: ProblemSection;
+}
+const { problem } = Astro.props;
+---
+
+<section class="band band--ink" aria-labelledby="problema-titulo">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__head split__head--sticky">
+        <h2 class="h2" id="problema-titulo">{problem.title}</h2>
+        {problem.paragraphs.map((p) => <p class="lead muted">{p}</p>)}
+      </div>
+      <div>
+        <p class="label">{problem.listIntro}</p>
+        <ul class="faults" style="margin-top:1.25rem">
+          {
+            problem.items.map((item) => (
+              <li class="fault">
+                <span class="lamp lamp--off" aria-hidden="true" />
+                <p class="fault__lead">{item.lead}</p>
+                <p class="fault__text">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <p class="verdict">{problem.closing}</p>
+  </div>
+</section>

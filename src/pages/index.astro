@@ -1,0 +1,160 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Problem from "../components/sections/Problem.astro";
+import Steps from "../components/sections/Steps.astro";
+import Founding from "../components/sections/Founding.astro";
+import Guarantees from "../components/sections/Guarantees.astro";
+import Faq from "../components/sections/Faq.astro";
+import Contact from "../components/sections/Contact.astro";
+import { home } from "../content/home";
+import { pipelines } from "../design/pipelines";
+import { rich } from "../lib/rich";
+import { faqSchema, websiteSchema } from "../lib/schema";
+
+const { seo, hero, problem, solution, why, how, integrations, offer, founding, guarantees, faq, cta } = home;
+const [whyFounder] = why.items.slice(-1);
+const whyRest = why.items.slice(0, -1);
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[websiteSchema(), faqSchema(faq)]}
+>
+  <Hero hero={hero} pipeline={pipelines.home} />
+
+  <Problem problem={problem} />
+
+  <section class="band band--paper" aria-labelledby="solucao-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="solucao-titulo">{solution.title}</h2>
+        <p class="lead muted">{solution.text}</p>
+      </div>
+      <h3 class="h3" style="margin-bottom:1.25rem">{solution.nichesTitle}</h3>
+      <div class="niche-grid">
+        {
+          solution.cards.map((card) => (
+            <a
+              class="niche-block"
+              href={card.href}
+              onclick={`posthog?.capture?.('cta_click', { location: 'niche_grid', cta: '${card.slug}' })`}
+            >
+              <span class="niche-block__name">
+                {card.niche}
+                <span class="niche-block__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 12 12 4M5 4h7v7" />
+                  </svg>
+                </span>
+              </span>
+              <span class="display niche-block__title">{card.title}</span>
+              <span class="niche-block__text">{card.text}</span>
+              <span class="niche-block__cta">{card.cta}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="diferenciais-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">{why.label}</p>
+        <h2 class="h2" id="diferenciais-titulo">{why.title}</h2>
+      </div>
+      <div class="specs">
+        {
+          whyRest.map((item) => (
+            <div class="spec">
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+        <div class="spec spec--wide">
+          <h3 class="h3">{whyFounder.title}</h3>
+          <p>{whyFounder.text}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" id="como-funciona" aria-labelledby="como-funciona-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">{how.label}</p>
+        <h2 class="h2" id="como-funciona-titulo">{how.title}</h2>
+      </div>
+      <Steps steps={how.steps} />
+    </div>
+  </section>
+
+  <section class="band band--ink" aria-labelledby="integracoes-titulo">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__head">
+          <h2 class="h2" id="integracoes-titulo">{integrations.title}</h2>
+          <p class="muted">{integrations.disclaimer}</p>
+        </div>
+        <div>
+          <dl class="integ">
+            {
+              integrations.groups.map((group) => (
+                <div class="integ__row">
+                  <dt class="integ__label">{group.label}</dt>
+                  <dd>
+                    <ul class="chips">
+                      {group.items.map((item) => <li class="chip">{item}</li>)}
+                    </ul>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="muted" style="margin-top:1.5rem">{integrations.closing}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="oferta-titulo">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__head">
+          <h2 class="h2" id="oferta-titulo">{offer.title}</h2>
+          <p class="muted">{offer.intro}</p>
+        </div>
+        <div class="flow">
+          <p class="price-line rich" set:html={rich(offer.priceLine)} />
+          <div>
+            <h3 class="label" style="margin-bottom:0.5rem">{offer.includesTitle}</h3>
+            <ul class="checks">
+              {
+                offer.includes.map((item) => (
+                  <li>
+                    <span class="lamp" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <p class="muted">{offer.closing}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Founding founding={founding} />
+
+  <Guarantees title={guarantees.title} items={guarantees.items} />
+
+  <Faq items={faq} />
+
+  <Contact form="home" {...cta} />
+</Layout>

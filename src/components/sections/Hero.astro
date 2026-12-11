@@ -1,0 +1,42 @@
+---
+import CtaButton from "./CtaButton.astro";
+import Pipeline from "./Pipeline.astro";
+import type { Hero } from "../../content/types";
+import type { Pipeline as PipelineData } from "../../design/pipelines";
+import { sentences } from "../../design/text";
+
+interface Props {
+  hero: Hero;
+  pipeline: PipelineData;
+  whatsappMessage?: string;
+  /** Títulos de nicho: uma frase por linha. */
+  stack?: boolean;
+}
+const { hero, pipeline, whatsappMessage, stack = false } = Astro.props;
+const [primary, secondary, tertiary] = hero.ctas;
+const lines = stack ? sentences(hero.h1) : [hero.h1];
+---
+
+<section class="band band--cobalt hero" data-hero>
+  <div class="wrap">
+    <p class="hero__eyebrow"><span class="lamp" aria-hidden="true"></span>{hero.eyebrow}</p>
+    <h1 class:list={["h1", "hero__title", { "h1--stack": stack, "h1--single": stack && lines.length === 1 }]}>
+      {stack && lines.length > 1 ? lines.map((line) => <span>{line} </span>) : hero.h1}
+    </h1>
+
+    <div class="hero__body">
+      <p class="lead hero__sub">{hero.subhead}</p>
+      <div class="hero__ctas">
+        <CtaButton {...primary} variant="signal" whatsappMessage={whatsappMessage} location="hero" />
+        <CtaButton {...secondary} variant="white" whatsappMessage={whatsappMessage} location="hero" />
+        <CtaButton {...tertiary} variant={tertiary.target === "how" ? "text" : "line"} whatsappMessage={whatsappMessage} location="hero" />
+      </div>
+    </div>
+
+    <Pipeline pipeline={pipeline} class="hero__pipe" />
+
+    <ul class="trust" style={`--n:${hero.trust.length}`}>
+      {hero.trust.map((item) => <li><span class="lamp" aria-hidden="true"></span>{item}</li>)}
+    </ul>
+  </div>
+</section>

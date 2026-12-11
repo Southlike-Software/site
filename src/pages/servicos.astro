@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import Contact from "../components/sections/Contact.astro";
+import { contatoPadrao, servicos } from "../content/pages";
+---
+
+<Layout title={servicos.seo.title} description={servicos.seo.description}>
+  <PageHero title={servicos.title}>
+    <p>{servicos.intro}</p>
+  </PageHero>
+
+  <section class="band band--paper" aria-labelledby="frentes-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="frentes-titulo">{servicos.nichesTitle}</h2>
+      </div>
+      {
+        servicos.niches.map((niche) => (
+          <article class="service">
+            <div class="service__head">
+              <p class="label">{niche.name}</p>
+              <h3 class="h2" style="font-size:clamp(1.5rem,2.6vw,2.2rem)">{niche.title}</h3>
+              <p class="muted">{niche.text}</p>
+              <a class="textlink" href={niche.href}>{niche.cta}</a>
+            </div>
+            <div class="packages">
+              {niche.packages.map((pack) => (
+                <div class="package">
+                  <h4 class="package__name" style="font-size:clamp(1.2rem,1.9vw,1.5rem)">{pack.name}</h4>
+                  <p class="package__price">
+                    a partir de <b>{pack.price}</b>/mês
+                  </p>
+                  <p class="package__text">{pack.text}</p>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band band--ink" aria-labelledby="entrega-titulo">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__head">
+          <h2 class="h2" id="entrega-titulo">{servicos.includesTitle.replace(/:$/, "")}</h2>
+          <p class="muted">{servicos.model}</p>
+        </div>
+        <ul class="checks">
+          {
+            servicos.includes.map((item) => (
+              <li>
+                <span class="lamp" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Contact form="home" {...contatoPadrao} />
+</Layout>

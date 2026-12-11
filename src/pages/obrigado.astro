@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { obrigado } from "../content/pages";
+import { rich } from "../lib/rich";
+---
+
+<Layout title={obrigado.seo.title} noindex noForm>
+  <section class="band band--cobalt page-hero" style="min-height:70vh">
+    <div class="wrap">
+      <h1 class="h1 h1--page">{obrigado.title}</h1>
+      <h2 class="h3" style="margin-top:clamp(2rem,4vw,3rem);margin-bottom:1rem">{obrigado.stepsTitle}</h2>
+      <ol class="next-steps">
+        {obrigado.steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="lead rich" style="margin-top:2rem" set:html={rich(obrigado.speedUp)} />
+      <p style="margin-top:1.5rem"><a class="btn btn--white" href="/">{obrigado.back}</a></p>
+    </div>
+  </section>
+</Layout>

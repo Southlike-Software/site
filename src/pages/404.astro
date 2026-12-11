@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import Contact from "../components/sections/Contact.astro";
+import { contatoPadrao, naoEncontrada } from "../content/pages";
+---
+
+<Layout title={naoEncontrada.seo.title} noindex>
+  <PageHero title={naoEncontrada.title} eyebrow="Erro 404">
+    <p>{naoEncontrada.text}</p>
+    <p><a class="btn btn--signal" href="/">{naoEncontrada.back}</a></p>
+  </PageHero>
+  <Contact form="home" {...contatoPadrao} />
+</Layout>
