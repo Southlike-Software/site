@@ -39,5 +39,31 @@
       }),
       (e.__SV = 1));
   })(document, window.posthog || []);
-  posthog.init('phc_J6dciFROTf1k7AVfNah4d8BgWWrYGipJOxOBZwZg1Sf', { api_host: 'https://us.i.posthog.com', defaults: '2025-05-24' });
+  // O stub acima já enfileira capture() etc. O SDK de verdade (~200 KB de JS,
+  // uma tarefa longa de 200 ms ou mais num celular) carrega na primeira
+  // interação ou alguns segundos depois do load, o que vier antes: não disputa
+  // a thread principal com a primeira pintura.
+  // Quem sai antes disso sem tocar em nada não vira pageview no PostHog (o
+  // Vercel Analytics continua contando).
+  (function() {
+    var started = false;
+    var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    function start() {
+      if (started) return;
+      started = true;
+      events.forEach(function(type) {
+        removeEventListener(type, start, true);
+      });
+      posthog.init('phc_J6dciFROTf1k7AVfNah4d8BgWWrYGipJOxOBZwZg1Sf', { api_host: 'https://us.i.posthog.com', defaults: '2025-05-24' });
+    }
+    events.forEach(function(type) {
+      addEventListener(type, start, { capture: true, once: true, passive: true });
+    });
+    function idle() {
+      setTimeout(function() {
+        'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : start();
+      }, 4000);
+    }
+    document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
+  })();
 </script>

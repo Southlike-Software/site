@@ -1,6 +1,41 @@
 @import "@fontsource-variable/mona-sans/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
 
+/* Fontes de reserva com as medidas da Mona Sans e da Geist Mono (Arial e
+   Courier New ajustadas). O texto aparece antes de a fonte chegar
+   (font-display: swap); com a reserva do mesmo tamanho, a troca não empurra
+   nada. Larguras medidas no Chrome: Mona Sans fica ~5% mais larga que Arial
+   regular nos pesos de texto e ~1% mais larga que Arial Bold, que o navegador
+   usa a partir de 560. */
+@font-face {
+  font-family: "Mona Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 540;
+  size-adjust: 104.8%;
+  ascent-override: 104%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Mona Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 541 900;
+  size-adjust: 101%;
+  ascent-override: 107.9%;
+  descent-override: 31.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("LiberationMono");
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
 /* ------------------------------------------------------------------ tokens */
 :root {
   /* Tema claro: Azul elétrico. O escuro (Meia-noite) vem logo abaixo e troca
@@ -46,8 +81,12 @@
   --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23121a2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
   --lua: 0; /* 0 no tema claro, 1 no escuro: move o ícone do botão de tema entre sol e lua */
 
-  --sans: "Mona Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Mona Sans Variable", "Mona Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Geist Mono Variable", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Largura do "0" da Mona Sans (o `ch` dela). As medidas de linha usam este
+     valor fixo em vez de `ch`, que mudaria com a fonte de reserva e quebraria
+     as linhas em outro lugar enquanto a fonte carrega. */
+  --ch: 0.615em;
 
   --fs-1: 0.8125rem;
   --fs-2: 0.9375rem;
@@ -305,7 +344,7 @@ textarea {
   font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
   line-height: 1.4;
   color: var(--chumbo);
-  max-width: 34ch;
+  max-width: calc(34 * var(--ch));
   text-wrap: pretty;
 }
 
@@ -717,7 +756,7 @@ textarea {
 }
 
 .hero-text .lede {
-  max-width: 36ch;
+  max-width: calc(36 * var(--ch));
 }
 
 @media (min-width: 66rem) {
@@ -787,7 +826,10 @@ textarea {
   display: none;
 }
 
-.demo-tabs[hidden] {
+/* As abas aparecem desde a primeira pintura quando há JS (classe .js, posta no
+   <head>): se só surgissem quando o script roda, empurrariam a página. */
+html:not(.js) .demo-tabs,
+.js .demo-name[data-demo-name] {
   display: none;
 }
 
@@ -839,11 +881,14 @@ textarea {
   min-width: 0;
 }
 
-.demo-panel[hidden] {
+html:not(.js) .demo-panel[hidden] {
   display: none;
 }
 
-.demo-panel[data-off] {
+/* Com JS, os painéis escondidos já ocupam a célula desde o início, para a
+   janela nascer com a altura final. */
+.demo-panel[data-off],
+.js .demo-panel[hidden] {
   visibility: hidden;
 }
 
@@ -1130,7 +1175,7 @@ textarea {
 }
 
 .split-head .muted {
-  max-width: 30ch;
+  max-width: calc(30 * var(--ch));
 }
 
 /* Cabeçalho vazio: some no celular, guarda a coluna no desktop. */
@@ -1335,7 +1380,7 @@ textarea {
   }
   .steps p {
     grid-column: auto;
-    max-width: 30ch;
+    max-width: calc(30 * var(--ch));
   }
 }
 
@@ -1361,7 +1406,7 @@ textarea {
 
 .steps--list > li p {
   grid-column: auto;
-  max-width: 34ch;
+  max-width: calc(34 * var(--ch));
   color: var(--tinta);
 }
 
@@ -1455,7 +1500,7 @@ textarea {
 
 .pairs p {
   color: var(--chumbo);
-  max-width: 36ch;
+  max-width: calc(36 * var(--ch));
 }
 
 @media (min-width: 40rem) {
@@ -1499,7 +1544,7 @@ textarea {
 .note {
   font-size: var(--fs-2);
   color: var(--chumbo);
-  max-width: 62ch;
+  max-width: calc(62 * var(--ch));
 }
 
 .note a {
@@ -1623,7 +1668,7 @@ textarea {
 .faq-a {
   padding: 0 2rem var(--s-5) 0;
   color: var(--chumbo);
-  max-width: 62ch;
+  max-width: calc(62 * var(--ch));
 }
 
 .faq-a a {
@@ -1653,7 +1698,7 @@ textarea {
   color: var(--sobre-escuro-suave);
   font-size: var(--fs-4);
   line-height: 1.45;
-  max-width: 32ch;
+  max-width: calc(32 * var(--ch));
 }
 
 .contact-panel {
@@ -2122,7 +2167,7 @@ textarea {
 
 .posts p {
   color: var(--chumbo);
-  max-width: 60ch;
+  max-width: calc(60 * var(--ch));
 }
 
 @media (min-width: 52rem) {

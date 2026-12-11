@@ -33,6 +33,11 @@ export default defineConfig({
   // URLs sem barra no fim, iguais aos links internos: canonical, sitemap e
   // og:url apontam para o mesmo endereço, e /pagina/ redireciona para /pagina.
   trailingSlash: 'never',
+  // O CSS (~8 KB comprimido) vai dentro do HTML: sem pedido bloqueando a
+  // primeira pintura.
+  build: {
+    inlineStylesheets: 'always',
+  },
   vite: {
     plugins: [tailwindcss()]
   },
