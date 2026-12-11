@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check && tsc --noEmit -p convex"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",
@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^22",
     "typescript": "^6"
   }
 }
