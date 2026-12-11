@@ -3,47 +3,47 @@
 
 /* ------------------------------------------------------------------ tokens */
 :root {
-  /* Paleta: Sinal (laranja), a original do Ao vivo.
+  /* Paleta: Meia-noite.
      Cada paleta troca só este bloco. Os nomes dizem o papel, não a cor. */
-  color-scheme: light;
+  color-scheme: dark;
 
   /* superfícies */
-  --pagina: #edeff2;
-  --superficie: #ffffff;
-  --painel: #f6f7f9;
-  --campo: #ffffff;
+  --pagina: #0a1020;
+  --superficie: #121a2e;
+  --painel: #0e1526;
+  --campo: #0a1020;
 
   /* texto e linhas sobre página e superfícies */
-  --tinta: #1c2027;
-  --chumbo: #59606c;
-  --linha: #d5d9e0;
-  --borda-campo: #8b93a0;
-  --placeholder: #6b7280;
-  --erro: #b42318;
+  --tinta: #e9eef8;
+  --chumbo: #9ba8c0;
+  --linha: #26324c;
+  --borda-campo: #66769a;
+  --placeholder: #8793ae;
+  --erro: #ff8f80;
 
   /* blocos escuros: balão da IA, contato, rodapé, botão flutuante */
-  --escuro: #1c2027;
+  --escuro: #1b3276;
   --sobre-escuro: #ffffff;
-  --sobre-escuro-suave: #c9ced6;
+  --sobre-escuro-suave: #c9d4ee;
 
   /* cor de sinal: ação principal e "feito pelo sistema" */
-  --sinal: #ff5b1f;
-  --sinal-hover: #ff733f;
+  --sinal: #6aa6ff;
+  --sinal-hover: #8fbcff;
   --sinal-borda: transparent; /* contorno do botão principal, quando o sinal é claro demais */
-  --sobre-sinal: #1c2027;
-  --sinal-texto: #a93600; /* sinal como texto sobre página e superfícies */
-  --sinal-no-escuro: #ff5b1f; /* sinal como texto ou ícone sobre blocos escuros */
-  --marca-pagina: #ff5b1f; /* pontos e fios finos sobre página e superfícies */
-  --marca-bloco: #ff5b1f; /* os mesmos, sobre blocos escuros */
+  --sobre-sinal: #07122b;
+  --sinal-texto: #84b4ff; /* sinal como texto sobre página e superfícies */
+  --sinal-no-escuro: #b3d0ff; /* sinal como texto ou ícone sobre blocos escuros */
+  --marca-pagina: #6aa6ff; /* pontos e fios finos sobre página e superfícies */
+  --marca-bloco: #9cc2ff; /* os mesmos, sobre blocos escuros */
   --marca: var(--marca-pagina);
 
   /* selo da marca no cabeçalho */
-  --logo-fundo: var(--escuro);
-  --logo-agulha: var(--sinal-no-escuro);
+  --logo-fundo: var(--sinal);
+  --logo-agulha: var(--sobre-sinal);
 
-  --sombra: 28 32 39;
-  --sombra-demo: 0.38;
-  --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231c2027' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  --sombra: 0 0 0;
+  --sombra-demo: 0.6;
+  --seta-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e9eef8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 
   --sans: "Mona Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
