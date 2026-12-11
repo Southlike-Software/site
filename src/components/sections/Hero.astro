@@ -1,0 +1,78 @@
+---
+import ChatThread from "../chat/ChatThread.astro";
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import Tick from "./Tick.astro";
+import { ctaHref, isExternal } from "../../config/site";
+import type { ChatExample } from "../../content/chat-examples";
+import type { Cta, Hero } from "../../content/types";
+
+interface Props {
+  hero: Hero;
+  example: ChatExample;
+  whatsappMessage?: string;
+}
+const { hero, example, whatsappMessage } = Astro.props;
+
+// Títulos com várias frases curtas ganham uma linha por frase.
+const lines = hero.h1.match(/[^.?!]+[.?!]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [hero.h1];
+const long = hero.h1.length > 56;
+
+const [primary, secondary, tertiary] = hero.ctas;
+const attrs = (cta: Cta) => ({
+  href: ctaHref(cta.target, whatsappMessage),
+  ...(isExternal(cta.target) ? { target: "_blank", rel: "noopener" } : {}),
+  "data-cta": cta.target,
+  "data-cta-location": "hero",
+});
+---
+
+<section class="hero" data-hero>
+  <div class="wrap hero__grid">
+    <div>
+      <p class="hero__eyebrow">{hero.eyebrow}</p>
+      <h1 class:list={["h1", long && "h1--long"]}>
+        {
+          lines.length > 1
+            ? lines.map((line, i) => (
+                <span class="h1__line">
+                  {line}
+                  {i < lines.length - 1 ? " " : ""}
+                </span>
+              ))
+            : hero.h1
+        }
+      </h1>
+      <p class="hero__sub">{hero.subhead}</p>
+
+      <div class="cta-row">
+        <a class="btn btn--primary" {...attrs(primary)}>
+          <span>
+            {primary.label}
+            {primary.note && <span class="btn__note"> ({primary.note})</span>}
+          </span>
+        </a>
+        <a class:list={["btn", secondary.target === "whatsapp" ? "btn--wa" : "btn--outline"]} {...attrs(secondary)}>
+          {secondary.target === "whatsapp" && <WhatsAppIcon class="btn__icon" />}
+          {secondary.label}
+        </a>
+      </div>
+      <a class:list={["link hero__third", tertiary.target === "whatsapp" && "wa-link"]} {...attrs(tertiary)}>
+        {tertiary.target === "whatsapp" && <WhatsAppIcon />}
+        {tertiary.label}
+      </a>
+
+      <ul class="trust" aria-label="Como trabalhamos">
+        {
+          hero.trust.map((item) => (
+            <li>
+              <Tick />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <ChatThread example={example} />
+  </div>
+</section>

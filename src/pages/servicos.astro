@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/sections/Contact.astro";
+import Tick from "../components/sections/Tick.astro";
+import { contatoPadrao, servicos } from "../content/pages";
+---
+
+<Layout title={servicos.seo.title} description={servicos.seo.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="section__head" style="margin-bottom:0">
+        <h1 class="h1">{servicos.title}</h1>
+        <p class="lede">{servicos.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="frentes-titulo">
+    <div class="wrap">
+      <h2 class="h2" id="frentes-titulo" style="margin-bottom:2rem">{servicos.nichesTitle}</h2>
+      <div class="stack-lg">
+        {
+          servicos.niches.map((niche) => (
+            <article class="svc">
+              <div class="stack">
+                <span class="niche__tag">{niche.name}</span>
+                <h3 class="h3">{niche.title}</h3>
+                <p class="muted">{niche.text}</p>
+                <p>
+                  <a class="link" href={niche.href}>
+                    {niche.cta}
+                  </a>
+                </p>
+              </div>
+              <ul class="svc__packs">
+                {niche.packages.map((pack, i) => (
+                  <li class:list={["bubble", i === 1 && "bubble--out"]}>
+                    <h4 class="h4">{pack.name}</h4>
+                    <p class="pack__price" style="margin:0.3rem 0 0.5rem">
+                      a partir de <b style="font-size:1.25rem">{pack.price}</b>/mês
+                    </p>
+                    <p class="small">{pack.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight surface" aria-labelledby="entrega-titulo">
+    <div class="wrap split">
+      <div class="stack">
+        <h2 class="h2" id="entrega-titulo">{servicos.includesTitle.replace(/:$/, "")}</h2>
+        <p class="muted">{servicos.model}</p>
+      </div>
+      <ul class="checks">
+        {
+          servicos.includes.map((item) => (
+            <li>
+              <Tick />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Contact cta={contatoPadrao} />
+</Layout>

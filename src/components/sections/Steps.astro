@@ -1,0 +1,22 @@
+---
+import type { Step } from "../../content/types";
+
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="thread">
+  {
+    steps.map((step) => (
+      <li>
+        <h3 class="h3 thread__title">
+          {step.title}
+          {step.note && <span class="thread__note">{step.note}</span>}
+        </h3>
+        <p>{step.text}</p>
+      </li>
+    ))
+  }
+</ol>

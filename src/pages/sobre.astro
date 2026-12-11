@@ -1,0 +1,52 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/sections/Contact.astro";
+import { contatoPadrao, sobre } from "../content/pages";
+
+const cta = { ...contatoPadrao, ...sobre.cta };
+---
+
+<Layout title={sobre.seo.title} description={sobre.seo.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="section__head" style="margin-bottom:0">
+        <h1 class="h1">{sobre.hero.title}</h1>
+        {sobre.hero.paragraphs.map((p, i) => <p class={i === 0 ? "lede" : undefined}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="missao-titulo">
+    <div class="wrap split">
+      <div>
+        <h2 class="h2" id="missao-titulo">{sobre.mission.title}</h2>
+      </div>
+      <div class="stack">
+        <p class="bubble bubble--deep" style="font-family:var(--font-head);font-weight:600;font-size:1.3rem;line-height:1.3;letter-spacing:-0.015em">
+          {sobre.mission.lead}
+        </p>
+        {sobre.mission.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="abordagem-titulo">
+    <div class="wrap split">
+      <div class="split__sticky">
+        <h2 class="h2" id="abordagem-titulo">{sobre.approach.title}</h2>
+      </div>
+      <ul class="why">
+        {
+          sobre.approach.items.map((item) => (
+            <li>
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Contact cta={cta} />
+</Layout>

@@ -1,0 +1,142 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Problem from "../components/sections/Problem.astro";
+import Steps from "../components/sections/Steps.astro";
+import Founding from "../components/sections/Founding.astro";
+import Guarantees from "../components/sections/Guarantees.astro";
+import Faq from "../components/sections/Faq.astro";
+import Contact from "../components/sections/Contact.astro";
+import Tick from "../components/sections/Tick.astro";
+import { home } from "../content/home";
+import { chatExamples } from "../content/chat-examples";
+import { rich } from "../lib/rich";
+import { faqSchema, websiteSchema } from "../lib/schema";
+
+const { seo, hero, problem, solution, why, how, integrations, offer, founding, guarantees, faq, cta } = home;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[websiteSchema(), faqSchema(faq)]}
+>
+  <Hero hero={hero} example={chatExamples.home} />
+
+  <Problem problem={problem} />
+
+  <section class="section surface" aria-labelledby="solucao-titulo">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="h2" id="solucao-titulo">{solution.title}</h2>
+        <p class="lede">{solution.text}</p>
+      </div>
+      <h3 class="h3" style="margin-bottom:1.25rem">{solution.nichesTitle}</h3>
+      <ul class="niches">
+        {
+          solution.cards.map((card) => (
+            <li class="niche">
+              <span class="niche__tag">{card.niche}</span>
+              <h4 class="h3">{card.title}</h4>
+              <p class="muted">{card.text}</p>
+              <a class="link niche__cta" href={card.href}>
+                {card.cta}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="porque-titulo">
+    <div class="wrap split">
+      <div class="split__sticky">
+        <p class="kicker">{why.label}</p>
+        <h2 class="h2" id="porque-titulo">{why.title}</h2>
+      </div>
+      <ul class="why">
+        {
+          why.items.map((item) => (
+            <li>
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona" aria-labelledby="como-titulo">
+    <div class="wrap split">
+      <div class="split__sticky">
+        <p class="kicker">{how.label}</p>
+        <h2 class="h2" id="como-titulo">{how.title}</h2>
+      </div>
+      <Steps steps={how.steps} />
+    </div>
+  </section>
+
+  <section class="section section--flush-top" aria-labelledby="integracoes-titulo">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="h2" id="integracoes-titulo">{integrations.title}</h2>
+        <p class="muted">{integrations.disclaimer}</p>
+      </div>
+      <dl class="integr">
+        {
+          integrations.groups.map((group) => (
+            <div class="integr__row">
+              <dt class="integr__label">{group.label}</dt>
+              <dd>
+                <ul class="chips">
+                  {group.items.map((item) => (
+                    <li class="chip">{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="measure" style="margin-top:1.75rem">{integrations.closing}</p>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="oferta-titulo">
+    <div class="wrap split">
+      <div class="stack">
+        <h2 class="h2" id="oferta-titulo">{offer.title}</h2>
+        <p class="muted">{offer.intro}</p>
+      </div>
+      <div class="stack-lg">
+        <p class="pricebox" style="background:var(--bg)" set:html={rich(offer.priceLine)} />
+        <div>
+          <h3 class="h4" style="margin-bottom:0.9rem">{offer.includesTitle}</h3>
+          <ul class="checks">
+            {
+              offer.includes.map((item) => (
+                <li>
+                  <Tick />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <p class="muted">{offer.closing}</p>
+      </div>
+    </div>
+  </section>
+
+  <Founding founding={founding} />
+
+  <Guarantees kicker="Garantias" title={guarantees.title} items={guarantees.items} />
+
+  <Faq faq={faq} />
+
+  <Contact cta={cta} form="home" />
+</Layout>

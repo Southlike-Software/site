@@ -1,0 +1,56 @@
+---
+// CTA final + formulário de lead. Está em todas as páginas, menos /obrigado.
+import LeadForm from "../forms/LeadForm.astro";
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import { CAL_URL, whatsappUrl } from "../../config/site";
+import type { FormId } from "../../content/forms";
+
+interface Props {
+  cta: {
+    title: string;
+    text: string;
+    calLabel: string;
+    whatsappLabel: string;
+    formLead: string;
+    formPromise: string;
+  };
+  form?: FormId;
+  whatsappMessage?: string;
+}
+const { cta, form = "home", whatsappMessage } = Astro.props;
+---
+
+<section class="section" id="formulario" aria-labelledby="contato-titulo">
+  <div class="wrap contact__grid">
+    <div>
+      <h2 class="h2" id="contato-titulo">{cta.title}</h2>
+      <p class="lede" style="margin-top:1.1rem">{cta.text}</p>
+
+      <div class="contact__options">
+        <a class="btn btn--primary" href={CAL_URL} target="_blank" rel="noopener" data-cta="cal" data-cta-location="cta-final">
+          {cta.calLabel}
+        </a>
+        <a
+          class="btn btn--wa"
+          href={whatsappUrl(whatsappMessage)}
+          target="_blank"
+          rel="noopener"
+          data-cta="whatsapp"
+          data-cta-location="cta-final"
+        >
+          <WhatsAppIcon class="btn__icon" />
+          {cta.whatsappLabel}
+        </a>
+      </div>
+
+      <p class="contact__form-note">
+        <strong>{cta.formLead}</strong>
+        {cta.formPromise}
+      </p>
+    </div>
+
+    <div class="contact__card">
+      <LeadForm form={form} />
+    </div>
+  </div>
+</section>

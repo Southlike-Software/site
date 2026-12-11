@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/sections/Contact.astro";
+import { NAV_NICHES } from "../config/site";
+import { contatoPadrao, naoEncontrada } from "../content/pages";
+---
+
+<Layout title={naoEncontrada.seo.title} noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="stack" style="max-width:40rem">
+        <h1 class="h1">{naoEncontrada.title}</h1>
+        <p class="lede">{naoEncontrada.text}</p>
+        <ul class="chips" style="margin-top:1.5rem">
+          {
+            NAV_NICHES.map((link) => (
+              <li>
+                <a class="chip" href={link.href} style="display:block">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p style="margin-top:1.5rem">
+          <a class="btn btn--primary" href="/">{naoEncontrada.back}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Contact cta={contatoPadrao} />
+</Layout>

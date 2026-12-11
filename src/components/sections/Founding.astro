@@ -1,0 +1,51 @@
+---
+import Tick from "./Tick.astro";
+import { SHOW_PROOF_PLACEHOLDERS } from "../../config/site";
+import type { FoundingPartner } from "../../content/types";
+
+interface Props {
+  founding: FoundingPartner;
+}
+const { founding } = Astro.props;
+---
+
+<section class="section" aria-labelledby="founding-titulo">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <p class="kicker">Founding Partner</p>
+        <h2 class="h2" id="founding-titulo">{founding.title}</h2>
+        <p class="muted">{founding.intro}</p>
+        <ul class="checks" style="margin-top:1.5rem">
+          {
+            founding.bullets.map((bullet) => (
+              <li>
+                <Tick />
+                <span>{bullet}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p style="margin-top:1.5rem">{founding.closing}</p>
+      </div>
+
+      {
+        SHOW_PROOF_PLACEHOLDERS && (
+          <div>
+            <h3 class="h4" style="margin-bottom:1rem">
+              {founding.proofTitle}
+            </h3>
+            <ul class="proof">
+              {founding.proof.map((slot) => (
+                <li class="proof__slot">
+                  <span class="proof__tag">{slot.tag}</span>
+                  {slot.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

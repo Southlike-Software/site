@@ -1,0 +1,36 @@
+---
+import type { ProblemSection } from "../../content/types";
+
+interface Props {
+  problem: ProblemSection;
+}
+const { problem } = Astro.props;
+---
+
+<section class="section" aria-labelledby="problema-titulo">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__sticky stack">
+        <h2 class="h2" id="problema-titulo">{problem.title}</h2>
+        {problem.paragraphs.map((p) => <p class="muted">{p}</p>)}
+      </div>
+      <div>
+        <p class="kicker">{problem.listIntro}</p>
+        {/* Cada situação é uma mensagem que chegou e ficou esperando. */}
+        <ul class="inbox">
+          {
+            problem.items.map((item) => (
+              <li class="bubble">
+                <strong class="bubble__lead">{item.lead}</strong>
+                {item.text}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="reply">
+          <p class="bubble bubble--deep">{problem.closing}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

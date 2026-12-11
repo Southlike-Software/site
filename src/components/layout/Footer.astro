@@ -1,0 +1,71 @@
+---
+import Mark from "../brand/Mark.astro";
+import {
+  CNPJ,
+  EMAIL,
+  FOOTER_LEGAL,
+  FOOTER_TAGLINE,
+  LOCATION_LABEL,
+  NAV_FOOTER,
+  copyrightLine,
+  whatsappUrl,
+} from "../../config/site";
+
+interface Props {
+  whatsappMessage?: string;
+}
+const { whatsappMessage } = Astro.props;
+// /obrigado não tem formulário: lá "Contato" leva ao formulário da home.
+const hasForm = !Astro.url.pathname.startsWith("/obrigado");
+const href = (link: string) => (link.startsWith("#") && !hasForm ? `/${link}` : link);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Southlike Software, página inicial">
+          <Mark class="brand__mark" />
+          <span>Southlike Software</span>
+        </a>
+        <p class="measure" style="margin-top:0.9rem;max-width:22rem">{FOOTER_TAGLINE}</p>
+      </div>
+
+      <nav aria-labelledby="rodape-nav">
+        <h2 id="rodape-nav">Navegação</h2>
+        <ul class="site-footer__nav">
+          {
+            NAV_FOOTER.map((link) => (
+              <li>
+                <a href={href(link.href)}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2>Contato</h2>
+        <ul class="site-footer__contact">
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li>
+            <a
+              href={whatsappUrl(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              data-cta="whatsapp"
+              data-cta-location="footer">Falar no WhatsApp</a
+            >
+          </li>
+          <li>{LOCATION_LABEL}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <span>{copyrightLine()}</span>
+      <span>CNPJ {CNPJ}</span>
+      {FOOTER_LEGAL.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+  </div>
+</footer>

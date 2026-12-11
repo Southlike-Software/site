@@ -1,0 +1,22 @@
+---
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import { whatsappUrl } from "../../config/site";
+
+interface Props {
+  message?: string;
+}
+const { message } = Astro.props;
+---
+
+<a
+  class="wa-float"
+  href={whatsappUrl(message)}
+  target="_blank"
+  rel="noopener"
+  aria-label="Falar no WhatsApp"
+  data-cta="whatsapp"
+  data-cta-location="flutuante"
+>
+  <WhatsAppIcon />
+  <span class="wa-float__label" aria-hidden="true">WhatsApp</span>
+</a>

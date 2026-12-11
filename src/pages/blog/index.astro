@@ -1,0 +1,74 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Contact from "../../components/sections/Contact.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { blog, contatoPadrao } from "../../content/pages";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const current = posts.filter((post) => !post.data.archived);
+const archived = posts.filter((post) => post.data.archived);
+
+const date = (d: Date) => d.toLocaleDateString("pt-BR", { year: "numeric", month: "long", day: "numeric" });
+const card = (post: CollectionEntry<"blog">) => post;
+---
+
+<Layout title={blog.seo.title} description={blog.seo.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="section__head" style="margin-bottom:0">
+        <h1 class="h1">{blog.title}</h1>
+        <p class="lede">{blog.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      {
+        current.length > 0 ? (
+          <ul class="posts">
+            {current.map(card).map((post) => (
+              <li class="post-card">
+                <time datetime={post.data.pubDate.toISOString()}>{date(post.data.pubDate)}</time>
+                <h2 class="h3" style="margin-top:0.3rem">
+                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                </h2>
+                <p>{post.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            {blog.empty} <a class="link" href="/servicos">Ver serviços</a>
+          </p>
+        )
+      }
+
+      {
+        archived.length > 0 && (
+          <div style="margin-top:3.5rem">
+            <h2 class="h3">{blog.archiveLabel}</h2>
+            <p class="muted measure" style="margin:0.5rem 0 1.25rem">
+              {blog.archiveNotice}
+            </p>
+            <ul class="posts">
+              {archived.map(card).map((post) => (
+                <li class="post-card post-card--archived">
+                  <time datetime={post.data.pubDate.toISOString()}>{date(post.data.pubDate)}</time>
+                  <h3 class="h4" style="margin-top:0.3rem">
+                    <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                  </h3>
+                  <p>{post.data.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <Contact cta={contatoPadrao} />
+</Layout>

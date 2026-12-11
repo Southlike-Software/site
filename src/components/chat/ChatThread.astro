@@ -1,0 +1,48 @@
+---
+// Janela de conversa do hero. É uma ilustração: aparece sempre com a legenda
+// "Exemplo de conversa". Roteiros em src/content/chat-examples.ts.
+import Mark from "../brand/Mark.astro";
+import type { ChatExample } from "../../content/chat-examples";
+
+interface Props {
+  example: ChatExample;
+}
+const { example } = Astro.props;
+const who = { cliente: example.clientLabel, ia: "IA", sistema: "Sistema" } as const;
+---
+
+<figure class="chat" aria-label={`Exemplo de conversa no WhatsApp: ${example.title}`}>
+  <div class="chat__window">
+    <div class="chat__bar">
+      <span class="chat__avatar"><Mark /></span>
+      <div>
+        <p class="chat__name">{example.title}</p>
+        <p class="chat__status">{example.status}</p>
+      </div>
+    </div>
+    <ol class="chat__list">
+      {
+        example.messages.map((message, i) => (
+          <li
+            class:list={[
+              "msg",
+              message.from === "cliente" && "msg--in",
+              message.from === "ia" && "msg--out",
+              message.from === "sistema" && "msg--sys",
+            ]}
+            style={`--i:${i}`}
+          >
+            <span class="sr-only">{who[message.from]}: </span>
+            {message.text}
+            {message.time && (
+              <time class="msg__time" datetime={message.time}>
+                {message.time}
+              </time>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <figcaption class="chat__caption">Exemplo de conversa</figcaption>
+</figure>

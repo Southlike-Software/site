@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/sections/Contact.astro";
+import { Content } from "../content/legal/politica-de-privacidade.md";
+import { contatoPadrao, privacidade } from "../content/pages";
+---
+
+<Layout title={privacidade.seo.title} description={privacidade.seo.description}>
+  <article class="page-hero">
+    <div class="wrap">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <Contact cta={contatoPadrao} />
+</Layout>

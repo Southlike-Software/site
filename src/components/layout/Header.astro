@@ -1,0 +1,108 @@
+---
+import Mark from "../brand/Mark.astro";
+import { CAL_URL, NAV_CTA_LABEL, NAV_MAIN } from "../../config/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) => (href === path ? "page" : undefined);
+---
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__in">
+    <a class="brand" href="/" aria-label="Southlike Software, página inicial">
+      <Mark class="brand__mark" />
+      <span>Southlike</span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        {
+          NAV_MAIN.map((link) => (
+            <li>
+              <a href={link.href} aria-current={current(link.href)}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      class="btn btn--primary btn--sm site-header__cta"
+      href={CAL_URL}
+      target="_blank"
+      rel="noopener"
+      data-cta="agendar"
+      data-cta-location="header"
+    >
+      {NAV_CTA_LABEL}
+    </a>
+
+    <button
+      class="menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-movel"
+      aria-label="Abrir menu"
+      data-menu-btn
+    >
+      <svg class="menu-btn__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      <svg class="menu-btn__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="menu-movel" data-menu hidden>
+    <nav aria-label="Principal (menu)">
+      <ul>
+        {
+          NAV_MAIN.map((link) => (
+            <li>
+              <a href={link.href} aria-current={current(link.href)}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href={CAL_URL} target="_blank" rel="noopener" data-cta="agendar" data-cta-location="menu">
+      {NAV_CTA_LABEL}
+    </a>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    };
+
+    button.addEventListener("click", () => setOpen(Boolean(menu.hidden)));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // Fecha ao escolher um link (inclusive âncoras da própria página).
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+
+    // Fecha se a tela crescer até o menu de desktop.
+    window.matchMedia("(min-width: 1140px)").addEventListener("change", (mq) => {
+      if (mq.matches) setOpen(false);
+    });
+  }
+</script>

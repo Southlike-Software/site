@@ -1,0 +1,29 @@
+---
+import type { Guarantee } from "../../content/types";
+
+interface Props {
+  title: string;
+  kicker?: string;
+  items: Guarantee[];
+}
+const { title, kicker, items } = Astro.props;
+---
+
+<section class="section" aria-labelledby="garantias-titulo">
+  <div class="wrap">
+    <div class="section__head">
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h2 class="h2" id="garantias-titulo">{title}</h2>
+    </div>
+    <ul class="guarantees">
+      {
+        items.map((item) => (
+          <li class="guarantee">
+            <h3 class="h3">{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
