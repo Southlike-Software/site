@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Portuguese-language (pt-BR) B2B marketing site for **Southlike Software**, targeting Brazilian real estate companies (imobiliárias) with AI automation services. Built with Astro 5 + Tailwind CSS 4, deployed on Vercel.
+Portuguese-language (pt-BR) B2B marketing site for **Southlike Software**: AI automation for businesses that already sell online, in four niches (clínicas, e-commerce, agências, produtos digitais). Built with Astro 5 + Tailwind CSS 4, deployed on Vercel.
 
 ## Commands
 
@@ -20,16 +20,21 @@ Portuguese-language (pt-BR) B2B marketing site for **Southlike Software**, targe
 | `bun run dev`   | Dev server at `http://localhost:4321`      |
 | `bun run build` | Production build to `./dist/`             |
 | `bun run preview`| Preview production build locally         |
+| `bun run check` | Typecheck (`astro check`)                 |
 
-No lint or test scripts are configured.
+No lint or test scripts are configured. `astro check` needs TypeScript 6.x (7 is not supported yet).
 
 ## Architecture
 
 **Astro SSG/SSR hybrid** — most pages are statically generated; API routes use server-side rendering via the Vercel adapter.
 
-`ContactForm.astro` → POST to `/api/lead` → Zod validation → Convex `leads:create` mutation (shared-secret guarded) → redirect to `/obrigado`
+Copy lives in `src/content/` as typed data (home, one file per niche, forms, legal); site-wide constants (WhatsApp number, Cal.com URL, CNPJ, nav, price placeholder) in `src/config/site.ts`. Components decide how copy looks, never what it says.
 
-The lead API captures metadata (user-agent, referer, IP, source, timestamp) alongside form fields (name, company, phone, leadVolume, avgResponseTime).
+`components/forms/LeadForm.astro` (fields per page from `src/content/forms.ts`, behaviour in `src/scripts/lead-form.ts`) → POST to `/api/lead` → Zod validation → Convex `leads:create` mutation (shared-secret guarded) → `/obrigado`. Works without JS (native POST + 303).
+
+The lead API captures metadata (user-agent, referer, IP, page) alongside form fields (name, company, phone, leadVolume, plus optional segment, tool, pain, projectFor, salesModel, message). On Vercel **preview** deployments it validates but does not write to Convex.
+
+Redirects (www → apex, retired `/automacao-para-imobiliarias` → `/`) live in `vercel.json`.
 
 ## Environment Variables
 
