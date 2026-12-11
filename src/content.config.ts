@@ -13,6 +13,10 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     category: z.string().default("geral"),
     draft: z.boolean().default(false),
+    // serviço do site de que o post trata: vira "about" no BlogPosting (JSON-LD)
+    service: z.enum(["clinicas", "ecommerce", "agencias", "produtos-digitais"]).optional(),
+    // FAQ visível no fim do post e, igual, no FAQPage do JSON-LD. Resposta aceita **negrito** e [link](alvo).
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 
