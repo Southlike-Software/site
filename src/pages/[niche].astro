@@ -1,0 +1,146 @@
+---
+import Band from "../components/madrugada/Band.astro";
+import Faq from "../components/madrugada/Faq.astro";
+import Hero from "../components/madrugada/Hero.astro";
+import Pairs from "../components/madrugada/Pairs.astro";
+import Steps from "../components/madrugada/Steps.astro";
+import { niches } from "../content/niches";
+import type { NicheContent } from "../content/types";
+import { packagesNote, sections, terms } from "../content/ui";
+import { scenes } from "../design/copy";
+import { skyPath } from "../design/sky";
+import Layout from "../layouts/Layout.astro";
+import { rich } from "../lib/rich";
+import { faqSchema, serviceSchema } from "../lib/schema";
+
+export function getStaticPaths() {
+  return niches.map((niche) => ({ params: { niche: niche.slug }, props: { niche } }));
+}
+
+interface Props {
+  niche: NicheContent;
+}
+
+const { niche } = Astro.props;
+const { seo, hero, pains, does, lgpd, integrations, packages, timeline, faq, cta, whatsappMessage } = niche;
+const scene = scenes[niche.slug];
+const sky = skyPath(scene.start, lgpd ? 6 : 5);
+const [skyPains, skyDoes] = sky;
+const [skyPackages, skyHow, skyTerms] = sky.slice(-3);
+const skyLgpd = lgpd ? sky[2] : undefined;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[serviceSchema(niche), faqSchema(faq)]}
+  dawn="clock"
+  cta={cta}
+  form={niche.slug}
+  whatsappMessage={whatsappMessage}
+>
+  <Hero scene={scene} h1={hero.h1} sub={hero.sub} whatsappMessage={whatsappMessage} />
+
+  <Band {...skyPains} labelledby="dores-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="dores-titulo">{pains.title}</h2>
+      </div>
+      <ul class="statements">
+        {pains.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </Band>
+
+  <Band {...skyDoes} labelledby="faz-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="faz-titulo">{does.title}</h2>
+      </div>
+      <Pairs items={does.items} />
+    </div>
+  </Band>
+
+  {
+    lgpd && skyLgpd && (
+      <Band {...skyLgpd} id="lgpd" labelledby="lgpd-titulo">
+        <div class="split">
+          <div class="split-head">
+            <h2 class="display h2" id="lgpd-titulo">
+              {lgpd.title}
+            </h2>
+          </div>
+          <div>
+            <ul class="ticks">
+              {lgpd.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <p class="note" set:html={rich(lgpd.note)} />
+          </div>
+        </div>
+      </Band>
+    )
+  }
+
+  <Band {...skyPackages} labelledby="pacotes-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="pacotes-titulo">{sections.packages}</h2>
+      </div>
+      <div>
+        <div class="packages">
+          {
+            packages.map((item) => (
+              <div class="package">
+                <h3 class="package-name">{item.name}</h3>
+                <p>{item.text}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="note">{packagesNote}</p>
+
+        <h3 class="sub-title">{sections.integrations}</h3>
+        <ul class="tools">
+          {integrations.tools.map((tool) => <li>{tool}</li>)}
+        </ul>
+        <p class="note">{integrations.note}</p>
+      </div>
+    </div>
+  </Band>
+
+  <Band {...skyHow} id="como-funciona" labelledby="como-titulo">
+    <h2 class="display h2" id="como-titulo">{sections.how}</h2>
+    <div style="margin-top:clamp(2.5rem,6vw,4rem)">
+      <Steps />
+    </div>
+    <h3 class="sub-title">
+      {sections.timeline}
+      <small>{sections.timelineNote}</small>
+    </h3>
+    <ol class="timeline">
+      {
+        timeline.map((phase) => (
+          <li>
+            <span class="timeline-when">{phase.when}</span>
+            <span class="timeline-text">{phase.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </Band>
+
+  <Band {...skyTerms} labelledby="condicoes-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="condicoes-titulo">{sections.terms}</h2>
+      </div>
+      <Pairs items={terms} />
+    </div>
+  </Band>
+
+  <Faq slot="day" items={faq} whatsappMessage={whatsappMessage} />
+</Layout>

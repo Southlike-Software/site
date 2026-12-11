@@ -1,0 +1,80 @@
+---
+import Mark from "../brand/Mark.astro";
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import {
+  CNPJ,
+  EMAIL,
+  FOOTER_LEGAL,
+  FOOTER_TAGLINE,
+  FORM_ANCHOR,
+  LOCATION_LABEL,
+  NAV_FOOTER,
+  SITE_NAME,
+  copyrightLine,
+  whatsappUrl,
+} from "../../config/site";
+import { labels } from "../../design/copy";
+import { cta } from "../../content/ui";
+
+interface Props {
+  /** /obrigado não tem formulário: o link "Contato" some. */
+  hasForm?: boolean;
+  whatsappMessage?: string;
+}
+
+const { hasForm = true, whatsappMessage } = Astro.props;
+const nav = hasForm ? NAV_FOOTER : NAV_FOOTER.filter((link) => link.href !== FORM_ANCHOR);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label={`${SITE_NAME}, início`}>
+          <Mark />
+          <span>Southlike</span>
+        </a>
+        <p>{FOOTER_TAGLINE}</p>
+      </div>
+
+      <nav aria-label="Rodapé">
+        <h2 class="footer-title">{labels.footerNav}</h2>
+        <ul class="footer-nav">
+          {
+            nav.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-title">{labels.footerContact}</h2>
+        <ul class="footer-list">
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li>
+            <a
+              href={whatsappUrl(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              data-cta="whatsapp"
+              data-cta-location="footer"
+            >
+              <WhatsAppIcon />
+              {cta.whatsapp}
+            </a>
+          </li>
+          <li>{LOCATION_LABEL}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>{copyrightLine()}</span>
+      <span>CNPJ {CNPJ}</span>
+      {FOOTER_LEGAL.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+  </div>
+</footer>

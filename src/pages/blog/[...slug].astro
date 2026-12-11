@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from "astro:content";
+import Band from "../../components/madrugada/Band.astro";
+import { SITE_NAME, SITE_URL } from "../../config/site";
+import { blog } from "../../content/pages";
+import { labels } from "../../design/copy";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.filter((post) => !post.data.draft).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, author, archived } = post.data;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  inLanguage: "pt-BR",
+  mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
+  author: { "@type": "Person", name: author },
+  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+};
+
+const formattedDate = pubDate.toLocaleDateString("pt-BR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Layout title={`${title} | Blog Southlike`} description={description} type="article" schema={schema} dawn="none">
+  <article>
+    <header class="page-hero" style="--end:var(--k05)">
+      <div class="wrap">
+        <a class="back-link" href="/blog">{blog.back}</a>
+        <h1 class="display h1 h1--page" style="max-width:22ch">{title}</h1>
+        <p class="lede dim" style="--dim:var(--moon-dim)">
+          {labels.blogBy}
+          {author}, <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        </p>
+      </div>
+    </header>
+    <div class="dawn dawn--short" aria-hidden="true"></div>
+    <Band to="l06" tone="day" tight>
+      {
+        archived && (
+          <p class="archive-note">
+            <strong>{blog.archiveLabel}.</strong> {blog.archiveNotice}
+          </p>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+    </Band>
+  </article>
+</Layout>

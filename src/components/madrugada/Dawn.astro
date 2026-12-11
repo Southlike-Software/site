@@ -1,0 +1,25 @@
+---
+// O amanhecer: a única faixa em que o céu muda de verdade. Com `clock`,
+// mostra a hora e a frase da cena; sem, é só a passagem para a manhã.
+import { dawn } from "../../design/copy";
+import Clock from "./Clock.astro";
+
+interface Props {
+  clock?: boolean;
+}
+
+const { clock = false } = Astro.props;
+---
+
+{
+  clock ? (
+    <div class="dawn" data-dawn>
+      <Clock time={dawn.time} class="dawn-clock" />
+      <div class="wrap">
+        <p class="dawn-line">{dawn.line}</p>
+      </div>
+    </div>
+  ) : (
+    <div class="dawn dawn--short" data-dawn aria-hidden="true" />
+  )
+}

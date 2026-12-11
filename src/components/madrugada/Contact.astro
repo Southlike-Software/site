@@ -1,0 +1,39 @@
+---
+// Manhã: o bloco final de contato, com o formulário.
+import LeadForm from "../forms/LeadForm.astro";
+import type { FormId } from "../../content/forms";
+import type { ClosingCta } from "../../content/types";
+import { assurances, closingText, cta as ctaLabels } from "../../content/ui";
+import Actions from "./Actions.astro";
+import Band from "./Band.astro";
+
+interface Props {
+  cta: ClosingCta;
+  form?: FormId;
+  whatsappMessage?: string;
+  /** Cor da faixa anterior. */
+  from?: "l06" | "l07";
+}
+
+const { cta, form = "home", whatsappMessage, from = "l06" } = Astro.props;
+// O texto padrão já diz o prazo de resposta; só repete quando a página usa outro.
+const showPromise = cta.text !== closingText;
+---
+
+<Band from={from} to="l07" tone="day" labelledby="contato-titulo">
+  <div class="contact-grid">
+    <div class="contact-text">
+      <h2 class="display h2" id="contato-titulo">{cta.title}</h2>
+      <p class="lede">{cta.text}</p>
+      <Actions location="final_cta" whatsappMessage={whatsappMessage} primary="cal" form={false} />
+      <ul class="assurances">
+        {assurances.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="contact-form" id="formulario">
+      {showPromise && <p class="contact-form-lead">{ctaLabels.formPromise}</p>}
+      <LeadForm form={form} />
+    </div>
+  </div>
+</Band>

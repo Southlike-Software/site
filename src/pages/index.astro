@@ -1,0 +1,103 @@
+---
+import Band from "../components/madrugada/Band.astro";
+import Faq from "../components/madrugada/Faq.astro";
+import Hero from "../components/madrugada/Hero.astro";
+import Pairs from "../components/madrugada/Pairs.astro";
+import Steps from "../components/madrugada/Steps.astro";
+import { home } from "../content/home";
+import { scenes } from "../design/copy";
+import { skyPath } from "../design/sky";
+import Layout from "../layouts/Layout.astro";
+import { faqSchema, websiteSchema } from "../lib/schema";
+
+const { seo, hero, problem, niches, how, why, integrations, terms, faq, cta } = home;
+const scene = scenes.home;
+const [skyProblem, skyNiches, skyHow, skyWhy, skyTools, skyTerms] = skyPath(scene.start, 6);
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[websiteSchema(), faqSchema(faq)]}
+  dawn="clock"
+  cta={cta}
+  form="home"
+>
+  <Hero scene={scene} h1={hero.h1} sub={hero.sub} />
+
+  <Band {...skyProblem} labelledby="problema-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="problema-titulo">{problem.title}</h2>
+      </div>
+      <ul class="statements">
+        {problem.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </Band>
+
+  <Band {...skyNiches} labelledby="nichos-titulo">
+    <h2 class="display h2" id="nichos-titulo" style="max-width:14ch">{niches.title}</h2>
+    <ul class="board">
+      {
+        niches.cards.map((card) => (
+          <li>
+            <a class="board-row" href={card.href}>
+              <span class="board-time" aria-hidden="true">
+                {scenes[card.slug].time}
+              </span>
+              <span class="board-name">{card.name}</span>
+              <span class="board-what">
+                <strong>{card.title}</strong>
+                {card.text}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Band>
+
+  <Band {...skyHow} id="como-funciona" labelledby="como-titulo">
+    <h2 class="display h2" id="como-titulo" style="max-width:16ch">{how.title}</h2>
+    <div style="margin-top:clamp(2.5rem,6vw,4rem)">
+      <Steps />
+    </div>
+  </Band>
+
+  <Band {...skyWhy} labelledby="porque-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="porque-titulo">{why.title}</h2>
+      </div>
+      <Pairs items={why.items} />
+    </div>
+  </Band>
+
+  <Band {...skyTools} labelledby="integracoes-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="integracoes-titulo">{integrations.title}</h2>
+      </div>
+      <div>
+        <ul class="tools">
+          {integrations.tools.map((tool) => <li>{tool}</li>)}
+        </ul>
+        <p class="note">{integrations.note}</p>
+      </div>
+    </div>
+  </Band>
+
+  <Band {...skyTerms} labelledby="condicoes-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="condicoes-titulo">{terms.title}</h2>
+      </div>
+      <Pairs items={terms.items} />
+    </div>
+  </Band>
+
+  <Faq slot="day" items={faq} />
+</Layout>

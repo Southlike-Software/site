@@ -1,0 +1,18 @@
+---
+// Relógio decorativo (aria-hidden). Com `live`, a rolagem faz a hora andar
+// até o amanhecer (ver o script em Layout.astro).
+import { toMinutes } from "../../design/sky";
+
+interface Props {
+  time: string;
+  live?: boolean;
+  class?: string;
+}
+
+const { time, live = false, class: className = "clock" } = Astro.props;
+const [hours, minutes] = time.split(":");
+---
+
+<p class={className} aria-hidden="true" data-clock={live ? toMinutes(time) : undefined}>
+  <span>{hours[0]}</span><span>{hours[1]}</span><i>:</i><span>{minutes[0]}</span><span>{minutes[1]}</span>
+</p>

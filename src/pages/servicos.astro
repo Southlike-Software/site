@@ -1,0 +1,49 @@
+---
+import Band from "../components/madrugada/Band.astro";
+import { servicos } from "../content/pages";
+import { scenes } from "../design/copy";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={servicos.seo.title} description={servicos.seo.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display h1 h1--page">{servicos.title}</h1>
+      <p class="lede">{servicos.intro}</p>
+    </div>
+  </section>
+
+  <Band from="k23" to="k02">
+    <ul class="services">
+      {
+        servicos.niches.map((niche) => (
+          <li>
+            <div class="services-head">
+              <h2 class="services-name">
+                <span class="board-time" aria-hidden="true">
+                  {scenes[niche.slug].time}
+                </span>{" "}
+                {niche.name}
+              </h2>
+              <p>
+                {niche.title}. <a href={niche.href}>{servicos.linkLabel}<span class="sr-only"> de {niche.name}</span></a>
+              </p>
+            </div>
+            <div class="packages">
+              {niche.packages.map((item) => (
+                <div class="package">
+                  <h3 class="package-name">{item.name}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Band>
+
+  <Band from="k02" to="k05" tight>
+    <p class="lede">{servicos.includes}</p>
+  </Band>
+</Layout>

@@ -1,0 +1,147 @@
+---
+import BaseHead from "../components/seo/BaseHead.astro";
+import WhatsAppIcon from "../components/brand/WhatsAppIcon.astro";
+import Contact from "../components/madrugada/Contact.astro";
+import Dawn from "../components/madrugada/Dawn.astro";
+import Footer from "../components/madrugada/Footer.astro";
+import Header from "../components/madrugada/Header.astro";
+import { whatsappUrl } from "../config/site";
+import type { FormId } from "../content/forms";
+import { contatoPadrao } from "../content/pages";
+import type { ClosingCta } from "../content/types";
+import { labels } from "../design/copy";
+import displayFontUrl from "@fontsource/league-gothic/files/league-gothic-latin-400-normal.woff2?url";
+import textFontUrl from "@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  noindex?: boolean;
+  type?: "website" | "article";
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Céu atrás do cabeçalho. */
+  headerTone?: "night" | "day";
+  /** Faixa do amanhecer antes da parte clara: com relógio, curta ou nenhuma. */
+  dawn?: "clock" | "short" | "none";
+  /** Bloco final de contato com formulário. Só é falso em /obrigado. */
+  contact?: boolean;
+  cta?: ClosingCta;
+  form?: FormId;
+  whatsappMessage?: string;
+}
+
+const {
+  headerTone = "night",
+  dawn = "short",
+  contact = true,
+  cta = contatoPadrao,
+  form = "home",
+  whatsappMessage,
+  ...head
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead {...head} themeColor={headerTone === "day" ? "#f8dcc3" : "#171748"} />
+    <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{labels.skip}</a>
+    <Header tone={headerTone} />
+    <main id="conteudo">
+      <slot />
+      {dawn !== "none" && <Dawn clock={dawn === "clock"} />}
+      <slot name="day" />
+      {contact && <Contact cta={cta} form={form} whatsappMessage={whatsappMessage} />}
+    </main>
+    <Footer hasForm={contact} whatsappMessage={whatsappMessage} />
+
+    <p class="now" aria-hidden="true" data-now></p>
+
+    <a
+      class="wa-float"
+      href={whatsappUrl(whatsappMessage)}
+      target="_blank"
+      rel="noopener"
+      aria-label={labels.whatsappFloat}
+      data-cta="whatsapp"
+      data-cta-location="float"
+      data-wa-float
+    >
+      <WhatsAppIcon />
+      <span class="wa-float-label" aria-hidden="true">{labels.whatsappFloat}</span>
+    </a>
+
+    <script>
+      // A noite passa com a rolagem: o relógio do hero anda da hora da página
+      // até as 06:00 (na faixa do amanhecer) e segue num relógio pequeno, fixo.
+      const clock = document.querySelector<HTMLElement>("[data-clock]");
+      const now = document.querySelector<HTMLElement>("[data-now]");
+      const dawn = document.querySelector<HTMLElement>("[data-dawn]");
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (clock && now && !still) {
+        const digits = clock.querySelectorAll("span");
+        const start = Number(clock.dataset.clock);
+        const sunrise = start > 360 ? 1800 : 360; // 06:00, no dia seguinte se a página abre à noite
+        let queued = false;
+
+        const paint = () => {
+          queued = false;
+          const y = window.scrollY;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const dawnAt = dawn ? Math.min(max, dawn.offsetTop + dawn.offsetHeight * 0.44 - window.innerHeight / 2) : max;
+          const minutes = start + (sunrise - start) * Math.min(1, y / Math.max(1, dawnAt));
+          const total = Math.round(minutes) % 1440;
+          const text = String(Math.floor(total / 60)).padStart(2, "0") + String(total % 60).padStart(2, "0");
+          digits.forEach((digit, index) => {
+            if (digit.textContent !== text[index]) digit.textContent = text[index];
+          });
+          now.textContent = `${text.slice(0, 2)}:${text.slice(2)}`;
+          // o relógio pequeno assume quando o do hero sai da tela e apaga ao amanhecer
+          const heroGone = clock.getBoundingClientRect().bottom < 0;
+          const night = !dawn || dawn.getBoundingClientRect().top > window.innerHeight * 0.6;
+          now.toggleAttribute("data-on", heroGone && night);
+        };
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!queued) {
+              queued = true;
+              requestAnimationFrame(paint);
+            }
+          },
+          { passive: true },
+        );
+        paint();
+      }
+
+      // O botão flutuante sai da frente enquanto o formulário está na tela.
+      const float = document.querySelector<HTMLElement>("[data-wa-float]");
+      const formPanel = document.getElementById("formulario");
+      if (float && formPanel && "IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => float.toggleAttribute("data-hidden", entry.isIntersecting), {
+          rootMargin: "0px 0px -15% 0px",
+        }).observe(formPanel);
+      }
+
+      // Um único listener para os cliques em CTAs (PostHog).
+      document.addEventListener("click", (event) => {
+        const link = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-cta]");
+        if (!link) return;
+        try {
+          window.posthog?.capture?.("cta_click", { cta: link.dataset.cta, location: link.dataset.ctaLocation });
+        } catch {
+          /* analytics nunca pode atrapalhar a navegação */
+        }
+      });
+    </script>
+  </body>
+</html>

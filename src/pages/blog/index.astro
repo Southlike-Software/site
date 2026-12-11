@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import Band from "../../components/madrugada/Band.astro";
+import { blog } from "../../content/pages";
+import { labels } from "../../design/copy";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const current = posts.filter((post) => !post.data.archived);
+const archived = posts.filter((post) => post.data.archived);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+---
+
+<Layout title={blog.seo.title} description={blog.seo.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display h1 h1--page">{blog.title}</h1>
+      <p class="lede">{blog.intro}</p>
+    </div>
+  </section>
+
+  <Band from="k23" to="k02" tight>
+    {
+      current.length > 0 ? (
+        <ul class="posts">
+          {current.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`}>
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                <span class="post-title">{post.data.title}</span>
+                <span class="post-text">{post.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="lede">{blog.empty}</p>
+      )
+    }
+  </Band>
+
+  {
+    archived.length > 0 && (
+      <Band from="k02" to="k05" tight labelledby="arquivo-titulo">
+        <h2 class="display h2" id="arquivo-titulo">
+          {blog.archiveLabel}
+        </h2>
+        <p class="note" style="margin-bottom:1.5rem">
+          {labels.blogArchive}
+        </p>
+        <ul class="posts">
+          {archived.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`}>
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                <span class="post-title">{post.data.title}</span>
+                <span class="post-text">{post.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Band>
+    )
+  }
+</Layout>

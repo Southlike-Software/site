@@ -1,0 +1,28 @@
+---
+// Uma faixa de céu. `from` é a cor da faixa anterior (a transição acontece no
+// topo desta); `to` é a cor desta hora.
+import type { Stop } from "../../design/sky";
+
+interface Props {
+  to: Stop;
+  from?: Stop;
+  tone?: "night" | "day";
+  id?: string;
+  labelledby?: string;
+  tight?: boolean;
+  class?: string;
+}
+
+const { to, from = to, tone = "night", id, labelledby, tight = false, class: className } = Astro.props;
+---
+
+<section
+  class:list={["band", { "band--day": tone === "day", "band--tight": tight }, className]}
+  id={id}
+  aria-labelledby={labelledby}
+  style={`--a:var(--${from});--b:var(--${to})`}
+>
+  <div class="wrap">
+    <slot />
+  </div>
+</section>

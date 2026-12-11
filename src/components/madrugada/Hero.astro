@@ -1,0 +1,31 @@
+---
+// O hero é uma hora da noite: o relógio, a cena daquela hora e a promessa.
+import type { Scene } from "../../design/copy";
+import Actions from "./Actions.astro";
+import Clock from "./Clock.astro";
+
+interface Props {
+  scene: Scene;
+  h1: string;
+  sub: string;
+  whatsappMessage?: string;
+}
+
+const { scene, h1, sub, whatsappMessage } = Astro.props;
+---
+
+<section class:list={["hero", `hero--${scene.sky}`]}>
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <Clock time={scene.time} live />
+      <p class="scene">{scene.line}</p>
+    </div>
+    <div class="hero-body">
+      <h1 class:list={["display h1 hero-title", { "hero-title--long": h1.length > 40 }]}>{h1}</h1>
+      <div class="hero-side">
+        <p class="lede">{sub}</p>
+        <Actions location="hero" whatsappMessage={whatsappMessage} />
+      </div>
+    </div>
+  </div>
+</section>

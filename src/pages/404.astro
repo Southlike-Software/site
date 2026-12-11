@@ -1,0 +1,17 @@
+---
+import Clock from "../components/madrugada/Clock.astro";
+import { naoEncontrada } from "../content/pages";
+import { notFoundTime } from "../design/copy";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={naoEncontrada.seo.title} noindex>
+  <section class="hero hero--small" style="min-height:0">
+    <div class="wrap hero-in">
+      <Clock time={notFoundTime} />
+      <h1 class="display h1 hero-title" style="margin-top:clamp(1.75rem,4.5vw,3rem)">{naoEncontrada.title}</h1>
+      <p class="lede" style="margin-top:1.25rem">{naoEncontrada.text}</p>
+      <p style="margin-top:1.5rem"><a class="btn btn--lamp" href="/">{naoEncontrada.back}</a></p>
+    </div>
+  </section>
+</Layout>

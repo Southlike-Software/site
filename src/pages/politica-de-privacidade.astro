@@ -1,0 +1,14 @@
+---
+import Band from "../components/madrugada/Band.astro";
+import { Content } from "../content/legal/politica-de-privacidade.md";
+import { privacidade } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={privacidade.seo.title} description={privacidade.seo.description} headerTone="day" dawn="none">
+  <Band from="l06" to="l07" tone="day">
+    <div class="prose" style="padding-top:3rem">
+      <Content />
+    </div>
+  </Band>
+</Layout>

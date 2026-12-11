@@ -1,0 +1,29 @@
+---
+import Band from "../components/madrugada/Band.astro";
+import Pairs from "../components/madrugada/Pairs.astro";
+import { sobre } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={sobre.seo.title} description={sobre.seo.description} cta={sobre.cta}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="display h1 h1--page" style="max-width:20ch">{sobre.title}</h1>
+    </div>
+  </section>
+
+  <Band from="k23" to="k02" tight>
+    <div style="max-width:44rem">
+      {sobre.paragraphs.map((paragraph, index) => <p class="lede" style={index ? "max-width:none;margin-top:1.25rem" : "max-width:none"}>{paragraph}</p>)}
+    </div>
+  </Band>
+
+  <Band from="k02" to="k05" labelledby="principios-titulo">
+    <div class="split">
+      <div class="split-head">
+        <h2 class="display h2" id="principios-titulo">{sobre.principlesTitle}</h2>
+      </div>
+      <Pairs items={sobre.principles} />
+    </div>
+  </Band>
+</Layout>

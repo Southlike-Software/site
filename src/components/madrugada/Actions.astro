@@ -1,0 +1,41 @@
+---
+// Os três caminhos de contato, sempre com os mesmos nomes.
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import { CAL_URL, FORM_ANCHOR, whatsappUrl } from "../../config/site";
+import { cta } from "../../content/ui";
+
+interface Props {
+  location: string;
+  whatsappMessage?: string;
+  /** Qual ação é o botão principal. */
+  primary?: "form" | "cal";
+  /** Mostrar o link para o formulário (falso dentro do próprio bloco do formulário). */
+  form?: boolean;
+}
+
+const { location, whatsappMessage, primary = "form", form = true } = Astro.props;
+---
+
+<div class="actions">
+  {
+    form && (
+      <a class:list={["btn", primary === "form" ? "btn--lamp" : "btn--line"]} href={FORM_ANCHOR} data-cta="form" data-cta-location={location}>
+        {cta.form}
+      </a>
+    )
+  }
+  <a
+    class:list={["btn", primary === "cal" ? "btn--lamp" : "btn--line"]}
+    href={CAL_URL}
+    target="_blank"
+    rel="noopener"
+    data-cta="cal"
+    data-cta-location={location}
+  >
+    {cta.cal}
+  </a>
+  <a class="text-link" href={whatsappUrl(whatsappMessage)} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location={location}>
+    <WhatsAppIcon />
+    {cta.whatsapp}
+  </a>
+</div>
