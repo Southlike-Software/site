@@ -1,0 +1,35 @@
+---
+import CtaLink from "../components/carta/CtaLink.astro";
+import { obrigado } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+import { rich } from "../lib/rich";
+---
+
+<Layout title={obrigado.seo.title} noindex contact="none" hasForm={false}>
+  <section class="hero">
+    <div class="page">
+      <h1 class="h1 h1--page">{obrigado.title}</h1>
+      <div class="row hero-row">
+        <div class="row-margin"></div>
+        <div class="row-body flow">
+          <h2 class="h3">{obrigado.stepsTitle}</h2>
+          <ol class="steps-plain">
+            {
+              obrigado.steps.map((step, index) => (
+                <li>
+                  <span class="n" aria-hidden="true">{index + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <p set:html={rich(obrigado.speedUp)} />
+          <div class="actions" style="margin-top:1.75rem">
+            <CtaLink label="Falar no WhatsApp" target="whatsapp" weight="secondary" location="thanks" />
+            <a class="action-link" href="/">{obrigado.back}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

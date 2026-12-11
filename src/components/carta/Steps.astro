@@ -1,0 +1,88 @@
+---
+// "Como funciona": a sequência é real, então os números vão na margem.
+import { CAL_URL } from "../../config/site";
+import type { Step, TimelinePhase } from "../../content/types";
+
+interface Props {
+  title: string;
+  steps: Step[];
+  /** Rótulo do link de agenda na nota de margem. */
+  calLabel: string;
+  timelineTitle?: string;
+  timeline?: TimelinePhase[];
+  note?: string;
+}
+
+const { title, steps, calLabel, timelineTitle, timeline, note } = Astro.props;
+---
+
+<section class="sec" id="como-funciona" aria-labelledby="como-funciona-titulo">
+  <div class="page">
+    <div class="row">
+      <div class="row-margin">
+        <p class="sec-name">Como funciona</p>
+        <p class="note note--after">
+          <a href={CAL_URL} target="_blank" rel="noopener" data-cta="cal" data-cta-location="margin_note">{calLabel}</a>
+        </p>
+      </div>
+      <div class="row-body">
+        <h2 class="h2" id="como-funciona-titulo">{title}</h2>
+      </div>
+    </div>
+
+    <ol style="margin-top:2.75rem">
+      {
+        steps.map((step, index) => (
+          <li class="row">
+            <div class="row-margin">
+              <span class="numeral" aria-hidden="true">{index + 1}</span>
+            </div>
+            <div class="row-body">
+              <h3 class="h3">
+                <span class="sr-only">{index + 1}. </span>
+                {step.title}
+                {step.note && <span class="step-note">{step.note}</span>}
+              </h3>
+              <p style="margin-top:0.6em">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      timeline && (
+        <div class="timeline" style="margin-top:3.5rem">
+          <div class="row">
+            <div class="row-margin" />
+            <div class="row-body">
+              <h3 class="h3">{timelineTitle}</h3>
+            </div>
+          </div>
+          <ol style="margin-top:1.5rem">
+            {timeline.map((phase) => (
+              <li class="row">
+                <div class="row-margin">
+                  <span class="when">{phase.when}</span>
+                </div>
+                <div class="row-body">
+                  <p>
+                    <strong>{phase.title}:</strong> {phase.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {note && (
+            <div class="row">
+              <div class="row-margin" />
+              <div class="row-body">
+                <p>{note}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>

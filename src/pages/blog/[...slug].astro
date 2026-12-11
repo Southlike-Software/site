@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from "astro:content";
+import { SITE_NAME, SITE_URL } from "../../config/site";
+import { blog } from "../../content/pages";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.filter((post) => !post.data.draft).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, author, archived } = post.data;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  inLanguage: "pt-BR",
+  mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
+  author: { "@type": "Person", name: author },
+  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+};
+
+const formattedDate = pubDate.toLocaleDateString("pt-BR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Layout title={`${title} — Southlike Blog`} description={description} type="article" schema={schema}>
+  <article class="hero">
+    <div class="page">
+      <p class="eyebrow"><a href="/blog">{blog.back}</a></p>
+      <h1 class="h1 h1--page" style="max-width:24ch">{title}</h1>
+
+      <div class="row hero-row">
+        <div class="row-margin">
+          <p class="note">
+            {author}<br />
+            <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+          </p>
+        </div>
+        <div class="row-body">
+          {
+            archived && (
+              <p class="archive-note" style="margin-bottom:2rem">
+                <strong>{blog.archiveLabel}.</strong> {blog.archiveNotice}
+              </p>
+            )
+          }
+          <div class="prose">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

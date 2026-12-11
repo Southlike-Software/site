@@ -1,0 +1,20 @@
+---
+import { naoEncontrada } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={naoEncontrada.seo.title} noindex>
+  <section class="hero">
+    <div class="page">
+      <p class="eyebrow">Erro 404</p>
+      <h1 class="h1 h1--page">{naoEncontrada.title}</h1>
+      <div class="row hero-row">
+        <div class="row-margin"></div>
+        <div class="row-body flow">
+          <p class="lede">{naoEncontrada.text}</p>
+          <p><a class="btn btn--primary" href="/">{naoEncontrada.back}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

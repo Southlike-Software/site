@@ -1,0 +1,42 @@
+---
+// CTA final: agenda, WhatsApp e formulário de lead.
+import LeadForm from "../forms/LeadForm.astro";
+import CtaLink from "./CtaLink.astro";
+import type { FormId } from "../../content/forms";
+import type { FinalCta } from "../../content/types";
+
+interface Props {
+  cta: FinalCta;
+  form?: FormId;
+  whatsappMessage?: string;
+}
+
+const { cta, form = "home", whatsappMessage } = Astro.props;
+---
+
+<section class="contact" aria-labelledby="contato-titulo">
+  <div class="page contact-grid">
+    <div class="flow">
+      <h2 class="h2" id="contato-titulo">{cta.title}</h2>
+      <p>{cta.text}</p>
+      <div class="actions">
+        <CtaLink label={cta.calLabel} target="cal" weight="secondary" location="final_cta" />
+        <CtaLink
+          label={cta.whatsappLabel}
+          target="whatsapp"
+          weight="secondary"
+          whatsappMessage={whatsappMessage}
+          location="final_cta"
+        />
+      </div>
+    </div>
+
+    <div class="contact-form" id="formulario">
+      <p class="contact-form-lead">
+        <strong>{cta.formLead}</strong>
+        <span>{cta.formPromise}</span>
+      </p>
+      <LeadForm form={form} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import type { ProblemSection } from "../../content/types";
+
+interface Props {
+  problem: ProblemSection;
+}
+
+const { problem } = Astro.props;
+---
+
+<section class="sec" aria-labelledby="problema-titulo">
+  <div class="page row">
+    <div class="row-margin"><p class="sec-name">O problema</p></div>
+    <div class="row-body flow">
+      <h2 class="h2" id="problema-titulo">{problem.title}</h2>
+      {problem.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p>{problem.listIntro}</p>
+      <ul class="hang lead-items">
+        {
+          problem.items.map((item) => (
+            <li>
+              <em>{item.lead}</em> {item.text}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="statement">{problem.closing}</p>
+    </div>
+  </div>
+</section>

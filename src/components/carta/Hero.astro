@@ -1,0 +1,40 @@
+---
+// O hero é só tipografia: o H1 em serifa grande, uma frase por linha.
+import CtaLink from "./CtaLink.astro";
+import type { Hero } from "../../content/types";
+
+interface Props {
+  hero: Hero;
+  whatsappMessage?: string;
+}
+
+const { hero, whatsappMessage } = Astro.props;
+const sentences = hero.h1.match(/[^.?!]+[.?!]+/g)?.map((s) => s.trim()) ?? [];
+const stepped = sentences.length > 1 && sentences.length <= 3;
+const [primary, secondary, tertiary] = hero.ctas;
+---
+
+<section class="hero" data-hero>
+  <div class="page">
+    <p class="eyebrow">{hero.eyebrow}</p>
+    <h1 class:list={["h1", { "h1--steps": stepped }]}>
+      {stepped ? sentences.map((sentence) => <span>{sentence} </span>) : hero.h1}
+    </h1>
+
+    <div class="row hero-row">
+      <div class="row-margin">
+        <ul class="trust">
+          {hero.trust.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="row-body">
+        <p class="lede">{hero.subhead}</p>
+        <div class="actions">
+          <CtaLink {...primary} weight="primary" whatsappMessage={whatsappMessage} location="hero" />
+          <CtaLink {...secondary} weight="secondary" whatsappMessage={whatsappMessage} location="hero" />
+          <CtaLink {...tertiary} weight="link" whatsappMessage={whatsappMessage} location="hero" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

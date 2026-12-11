@@ -1,0 +1,74 @@
+---
+import { servicos } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+
+const { seo, title, intro, nichesTitle, niches, includesTitle, includes, model } = servicos;
+---
+
+<Layout title={seo.title} description={seo.description}>
+  <section class="hero">
+    <div class="page">
+      <h1 class="h1 h1--page">{title}</h1>
+      <div class="row hero-row">
+        <div class="row-margin"></div>
+        <div class="row-body">
+          <p class="lede">{intro}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="frentes-titulo">
+    <div class="page">
+      <div class="row">
+        <div class="row-margin"><p class="sec-name">Pacotes por nicho</p></div>
+        <div class="row-body">
+          <h2 class="h2" id="frentes-titulo">{nichesTitle}</h2>
+        </div>
+      </div>
+
+      {
+        niches.map((niche) => (
+          <div class="row" style="margin-top:3.5rem">
+            <div class="row-margin">
+              <p class="when">{niche.name}</p>
+            </div>
+            <div class="row-body row-body--wide">
+              <div style="max-width:var(--measure)">
+                <h3 class="h3">{niche.title}</h3>
+                <p style="margin-top:0.6em">{niche.text}</p>
+              </div>
+              <div class="packages" style="margin-top:1.5rem">
+                {niche.packages.map((pack) => (
+                  <div class="package">
+                    <h4 class="package-name">{pack.name}</h4>
+                    <p class="package-price">a partir de {pack.price}/mês</p>
+                    <p class="package-text">{pack.text}</p>
+                  </div>
+                ))}
+              </div>
+              <p style="margin-top:1.1rem">
+                <a class="action-link" href={niche.href} data-cta="niche" data-cta-location={`servicos_${niche.slug}`}>
+                  {niche.cta}
+                </a>
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="entrega-titulo">
+    <div class="page row">
+      <div class="row-margin"><p class="sec-name">Modelo comercial</p></div>
+      <div class="row-body flow">
+        <p>{model}</p>
+        <h2 class="h3" id="entrega-titulo">{includesTitle}</h2>
+        <ul class="hang">
+          {includes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

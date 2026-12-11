@@ -1,0 +1,134 @@
+---
+import CtaLink from "../components/carta/CtaLink.astro";
+import Faq from "../components/carta/Faq.astro";
+import Founding from "../components/carta/Founding.astro";
+import Guarantees from "../components/carta/Guarantees.astro";
+import Hero from "../components/carta/Hero.astro";
+import Problem from "../components/carta/Problem.astro";
+import Steps from "../components/carta/Steps.astro";
+import { home } from "../content/home";
+import Layout from "../layouts/Layout.astro";
+import { rich } from "../lib/rich";
+import { faqSchema, websiteSchema } from "../lib/schema";
+
+const { seo, hero, problem, solution, why, how, integrations, offer, founding, guarantees, faq, cta } = home;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[websiteSchema(), faqSchema(faq)]}
+>
+  <Hero hero={hero} />
+
+  <Problem problem={problem} />
+
+  <section class="sec" aria-labelledby="solucao-titulo">
+    <div class="page">
+      <div class="row">
+        <div class="row-margin"><p class="sec-name">A solução</p></div>
+        <div class="row-body flow">
+          <h2 class="h2" id="solucao-titulo">{solution.title}</h2>
+          <p>{solution.text}</p>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:3.5rem">
+        <div class="row-margin"></div>
+        <div class="row-body">
+          <h3 class="h3">{solution.nichesTitle}</h3>
+        </div>
+      </div>
+
+      <ul class="index" style="margin-top:1.25rem">
+        {
+          solution.cards.map((card) => (
+            <li>
+              <a href={card.href} data-cta="niche" data-cta-location={`home_index_${card.slug}`}>
+                <span class="index-niche">{card.niche}</span>
+                <span class="index-main">
+                  <span class="index-title">{card.title}</span>
+                  <span class="index-text" style="display:block">{card.text}</span>
+                  <span class="index-cta" style="display:inline-block">{card.cta}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="diferenciais-titulo">
+    <div class="page row">
+      <div class="row-margin"><p class="sec-name">{why.label}</p></div>
+      <div class="row-body">
+        <h2 class="h2" id="diferenciais-titulo">{why.title}</h2>
+        <dl class="defs" style="margin-top:2rem">
+          {
+            why.items.map((item) => (
+              <div>
+                <dt>{item.title}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="signature">Marcus Quirino, fundador</p>
+      </div>
+    </div>
+  </section>
+
+  <Steps title={how.title} steps={how.steps} calLabel={cta.calLabel} />
+
+  <section class="sec" aria-labelledby="integracoes-titulo">
+    <div class="page row">
+      <div class="row-margin">
+        <p class="sec-name">Integrações</p>
+        <p class="note">{integrations.disclaimer}</p>
+      </div>
+      <div class="row-body flow">
+        <h2 class="h2" id="integracoes-titulo">{integrations.title}</h2>
+        <dl class="ledger" style="margin-top:2rem">
+          {
+            integrations.groups.map((group) => (
+              <div>
+                <dt>{group.label}</dt>
+                <dd>{group.items.join(", ")}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p>{integrations.closing}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="oferta-titulo">
+    <div class="page row">
+      <div class="row-margin"><p class="sec-name">Oferta</p></div>
+      <div class="row-body flow">
+        <h2 class="h2" id="oferta-titulo">{offer.title}</h2>
+        <p>{offer.intro}</p>
+        <p class="statement" set:html={rich(offer.priceLine)} />
+        <p>{offer.includesTitle}</p>
+        <ul class="hang">
+          {offer.includes.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>{offer.closing}</p>
+        <div class="actions" style="margin-top:1.75rem">
+          <CtaLink {...hero.ctas[0]} weight="primary" location="offer" />
+          <CtaLink {...hero.ctas[1]} weight="link" location="offer" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Founding founding={founding} />
+
+  <Guarantees title={guarantees.title} items={guarantees.items} />
+
+  <Faq faq={faq} />
+</Layout>

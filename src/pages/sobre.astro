@@ -1,0 +1,65 @@
+---
+import CtaLink from "../components/carta/CtaLink.astro";
+import { sobre } from "../content/pages";
+import Layout from "../layouts/Layout.astro";
+
+const { seo, hero, mission, approach, cta } = sobre;
+---
+
+<Layout title={seo.title} description={seo.description}>
+  <section class="hero">
+    <div class="page">
+      <h1 class="h1 h1--page">{hero.title}</h1>
+      <div class="row hero-row">
+        <div class="row-margin"></div>
+        <div class="row-body flow">
+          <p class="lede">{hero.paragraphs[0]}</p>
+          {hero.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+          <p class="signature">Marcus Quirino, fundador</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="missao-titulo">
+    <div class="page row">
+      <div class="row-margin"><h2 class="sec-name" id="missao-titulo">{mission.title}</h2></div>
+      <div class="row-body flow">
+        <p class="lede">{mission.lead}</p>
+        {mission.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="abordagem-titulo">
+    <div class="page row">
+      <div class="row-margin"><h2 class="sec-name" id="abordagem-titulo">{approach.title}</h2></div>
+      <div class="row-body">
+        <dl class="defs">
+          {
+            approach.items.map((item) => (
+              <div>
+                <dt>{item.title}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="conversa-titulo">
+    <div class="page row">
+      <div class="row-margin"></div>
+      <div class="row-body flow">
+        <h2 class="h2" id="conversa-titulo">{cta.title}</h2>
+        <p>{cta.text}</p>
+        <div class="actions" style="margin-top:1.75rem">
+          <CtaLink label={cta.calLabel} target="cal" weight="primary" location="about_cta" />
+          <CtaLink label={cta.whatsappLabel} target="whatsapp" weight="secondary" location="about_cta" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

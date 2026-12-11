@@ -1,0 +1,43 @@
+---
+// Um CTA da copy vira botão ou link, conforme o peso pedido.
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import { ctaHref, isExternal, type CtaTarget } from "../../config/site";
+
+interface Props {
+  label: string;
+  note?: string;
+  target: CtaTarget;
+  /** primary = vinho; secondary = contorno (ou verde, se for WhatsApp); link = texto. */
+  weight?: "primary" | "secondary" | "link";
+  small?: boolean;
+  whatsappMessage?: string;
+  /** Onde o CTA está, para o evento de analytics. */
+  location: string;
+}
+
+const { label, note, target, weight = "primary", small = false, whatsappMessage, location } = Astro.props;
+const href = ctaHref(target, whatsappMessage);
+const external = isExternal(target);
+const isWa = target === "whatsapp";
+
+const classes =
+  weight === "link"
+    ? ["action-link"]
+    : [
+        "btn",
+        weight === "primary" ? "btn--primary" : isWa ? "btn--wa" : "btn--outline",
+        small && "btn--small",
+      ];
+---
+
+<a
+  class:list={classes}
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  data-cta={target}
+  data-cta-location={location}
+>
+  {isWa && <WhatsAppIcon />}
+  <span>{label}{note && <span class="btn-note"> ({note})</span>}</span>
+</a>

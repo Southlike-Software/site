@@ -1,0 +1,76 @@
+---
+import Mark from "../brand/Mark.astro";
+import WhatsAppIcon from "../brand/WhatsAppIcon.astro";
+import {
+  CNPJ,
+  EMAIL,
+  FOOTER_LEGAL,
+  FOOTER_TAGLINE,
+  LOCATION_LABEL,
+  NAV_FOOTER,
+  copyrightLine,
+  whatsappUrl,
+} from "../../config/site";
+
+interface Props {
+  /** A página tem formulário? Se não, "Contato" aponta para o da home. */
+  hasForm?: boolean;
+  whatsappMessage?: string;
+}
+
+const { hasForm = true, whatsappMessage } = Astro.props;
+const href = (value: string) => (value.startsWith("#") && !hasForm ? `/${value}` : value);
+---
+
+<footer class="site-footer">
+  <div class="page">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <Mark />
+          <span>Southlike Software</span>
+        </a>
+        <p>{FOOTER_TAGLINE}</p>
+      </div>
+
+      <nav aria-label="Rodapé">
+        <h2 class="footer-title">Navegação</h2>
+        <ul class="footer-nav">
+          {
+            NAV_FOOTER.map((link) => (
+              <li>
+                <a href={href(link.href)}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-title">Contato</h2>
+        <ul class="footer-contact">
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li>
+            <a
+              href={whatsappUrl(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              data-cta="whatsapp"
+              data-cta-location="footer"
+            >
+              <WhatsAppIcon />
+              Falar no WhatsApp
+            </a>
+          </li>
+          <li>{LOCATION_LABEL}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>{copyrightLine()}</span>
+      <span>CNPJ {CNPJ}</span>
+      {FOOTER_LEGAL.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,100 @@
+---
+import Mark from "../brand/Mark.astro";
+import { CAL_URL, NAV_CTA_LABEL, NAV_MAIN } from "../../config/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+---
+
+<header class="site-header">
+  <div class="page site-header-in">
+    <a class="brand" href="/" aria-label="Southlike Software — início">
+      <Mark />
+      <span>Southlike</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Principal">
+      <ul>
+        {
+          NAV_MAIN.map((link) => (
+            <li>
+              <a class="nav-link" href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="btn btn--primary btn--small"
+        href={CAL_URL}
+        target="_blank"
+        rel="noopener"
+        data-cta="cal"
+        data-cta-location="header"
+        aria-label={NAV_CTA_LABEL}
+      >
+        <span class="header-cta-long">{NAV_CTA_LABEL}</span>
+        <span class="header-cta-short">Agendar</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-btn>
+        <svg class="icon-open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14"></path>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15"></path>
+        </svg>
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-mobile" id="menu-mobile" aria-label="Principal" hidden data-menu>
+    <div class="page">
+      <ul>
+        {
+          NAV_MAIN.map((link) => (
+            <li>
+              <a class="nav-link" href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+    };
+
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // Âncoras na mesma página fecham o menu.
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+
+    window.matchMedia("(min-width: 70rem)").addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

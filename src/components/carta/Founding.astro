@@ -1,0 +1,46 @@
+---
+import { SHOW_PROOF_PLACEHOLDERS } from "../../config/site";
+import type { FoundingPartner } from "../../content/types";
+
+interface Props {
+  founding: FoundingPartner;
+}
+
+const { founding } = Astro.props;
+---
+
+<section class="sec" aria-labelledby="founding-titulo">
+  <div class="page">
+    <div class="row">
+      <div class="row-margin"><p class="sec-name">Founding Partner</p></div>
+      <div class="row-body flow">
+        <h2 class="h2" id="founding-titulo">{founding.title}</h2>
+        <p>{founding.intro}</p>
+        <ul class="hang">
+          {founding.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+        <p>{founding.closing}</p>
+      </div>
+    </div>
+
+    {
+      SHOW_PROOF_PLACEHOLDERS && (
+        <div class="row">
+          <div class="row-margin">
+            <p class="note">{founding.proofTitle}</p>
+          </div>
+          <div class="row-body">
+            <div class="proof">
+              {founding.proof.map((item) => (
+                <p class="proof-item">
+                  <span class="proof-tag">{item.tag}</span>
+                  {item.text}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>

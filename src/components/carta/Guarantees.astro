@@ -1,0 +1,32 @@
+---
+import type { Guarantee } from "../../content/types";
+
+interface Props {
+  /** Título da seção (a home tem; nas páginas de nicho o bloco vai só com o nome). */
+  title?: string;
+  items: Guarantee[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="sec" aria-labelledby="garantias-titulo">
+  <div class="page row">
+    <div class="row-margin">
+      {title ? <p class="sec-name">Garantias</p> : <h2 class="sec-name" id="garantias-titulo">Garantias</h2>}
+    </div>
+    <div class="row-body flow">
+      {title && <h2 class="h2" id="garantias-titulo">{title}</h2>}
+      <div class="pledges" style={title ? "margin-top:2rem" : undefined}>
+        {
+          items.map((item) => (
+            <div class="pledge">
+              <h3 class="h3">{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

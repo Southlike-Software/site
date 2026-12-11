@@ -1,0 +1,156 @@
+---
+import Contact from "../components/carta/Contact.astro";
+import CtaLink from "../components/carta/CtaLink.astro";
+import Faq from "../components/carta/Faq.astro";
+import Founding from "../components/carta/Founding.astro";
+import Guarantees from "../components/carta/Guarantees.astro";
+import Hero from "../components/carta/Hero.astro";
+import Problem from "../components/carta/Problem.astro";
+import Steps from "../components/carta/Steps.astro";
+import { niches } from "../content/niches";
+import type { NicheContent } from "../content/types";
+import Layout from "../layouts/Layout.astro";
+import { rich } from "../lib/rich";
+import { faqSchema, serviceSchema } from "../lib/schema";
+
+export function getStaticPaths() {
+  return niches.map((niche) => ({ params: { niche: niche.slug }, props: { niche } }));
+}
+
+interface Props {
+  niche: NicheContent;
+}
+
+const { niche } = Astro.props;
+const { seo, hero, problem, solution, how, integrations, offer, founding, faq, cta, guarantees, whatsappMessage } = niche;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  schema={[serviceSchema(niche), faqSchema(faq)]}
+  contact="none"
+  whatsappMessage={whatsappMessage}
+>
+  <Hero hero={hero} whatsappMessage={whatsappMessage} />
+
+  <Problem problem={problem} />
+
+  <section class="sec" aria-labelledby="solucao-titulo">
+    <div class="page">
+      <div class="row">
+        <div class="row-margin"><p class="sec-name">A solução</p></div>
+        <div class="row-body flow">
+          <h2 class="h2" id="solucao-titulo">{solution.title}</h2>
+          <p class="lede">{solution.intro}</p>
+          <p>{solution.listIntro}</p>
+          <ul class="hang">
+            {solution.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+          {solution.closing.map((paragraph, index) => <p class:list={{ statement: index === 0 }}>{paragraph}</p>)}
+        </div>
+      </div>
+
+      {
+        solution.lgpd && (
+          <div class="row" style="margin-top:3.5rem">
+            <div class="row-margin" />
+            <div class="row-body">
+              <div class="callout flow" id="lgpd">
+                <h3 class="h3">{solution.lgpd.title}</h3>
+                {solution.lgpd.intro.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+                <p>{solution.lgpd.listIntro}</p>
+                <ul class="hang">
+                  {solution.lgpd.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+                {solution.lgpd.closing.map((paragraph) => (
+                  <p set:html={rich(paragraph)} />
+                ))}
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <Steps
+    title={how.title}
+    steps={how.steps}
+    calLabel={cta.calLabel}
+    timelineTitle={how.timelineTitle}
+    timeline={how.timeline}
+    note={how.note}
+  />
+
+  <section class="sec" aria-labelledby="integracoes-titulo">
+    <div class="page row">
+      <div class="row-margin">
+        <p class="sec-name">Integrações</p>
+        <p class="note">{integrations.disclaimer}</p>
+      </div>
+      <div class="row-body flow">
+        <h2 class="h2" id="integracoes-titulo">{integrations.title}</h2>
+        <ul class="plain-list" style="margin-top:2rem">
+          {integrations.items.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>{integrations.closing}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="oferta-titulo">
+    <div class="page">
+      <div class="row">
+        <div class="row-margin"><p class="sec-name">Oferta</p></div>
+        <div class="row-body flow">
+          <h2 class="h2" id="oferta-titulo">{offer.title}</h2>
+          <p>{offer.intro}</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-margin"></div>
+        <div class="row-body row-body--wide">
+          <div class="packages">
+            {
+              offer.packages.map((pack) => (
+                <div class="package">
+                  <h3 class="package-name">{pack.name}</h3>
+                  <p class="package-price">a partir de {pack.price}/mês</p>
+                  <p class="package-text">{pack.text}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-margin"></div>
+        <div class="row-body flow">
+          <p>{offer.note}</p>
+          <p>{offer.included}</p>
+          <div class="actions" style="margin-top:1.75rem">
+            <CtaLink {...hero.ctas[0]} weight="primary" location="offer" />
+            <CtaLink {...hero.ctas[2]} weight="link" whatsappMessage={whatsappMessage} location="offer" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Founding founding={founding} />
+
+  <Faq faq={faq} whatsappMessage={whatsappMessage} />
+
+  <Contact cta={cta} form={niche.slug} whatsappMessage={whatsappMessage} />
+
+  <Guarantees items={guarantees} />
+</Layout>

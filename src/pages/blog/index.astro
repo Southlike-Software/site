@@ -1,0 +1,90 @@
+---
+import { getCollection } from "astro:content";
+import { blog } from "../../content/pages";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const current = posts.filter((post) => !post.data.archived);
+const archived = posts.filter((post) => post.data.archived);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+---
+
+<Layout title={blog.seo.title} description={blog.seo.description}>
+  <section class="hero">
+    <div class="page">
+      <h1 class="h1 h1--page">{blog.title}</h1>
+      <div class="row hero-row">
+        <div class="row-margin"></div>
+        <div class="row-body">
+          <p class="lede">{blog.intro}</p>
+        </div>
+      </div>
+
+      {
+        current.length > 0 ? (
+          <ul class="posts" style="margin-top:3rem">
+            {current.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}`}>
+                  <time class="when" datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <span>
+                    <span class="index-title">{post.data.title}</span>
+                    <span class="index-text" style="display:block">{post.data.description}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="row" style="margin-top:3rem">
+            <div class="row-margin" />
+            <div class="row-body">
+              <p>
+                {blog.empty} <a href="/servicos">Ver serviços</a>
+              </p>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    archived.length > 0 && (
+      <section class="sec" aria-labelledby="arquivo-titulo">
+        <div class="page">
+          <div class="row">
+            <div class="row-margin">
+              <h2 class="sec-name" id="arquivo-titulo">{blog.archiveLabel}</h2>
+            </div>
+            <div class="row-body">
+              <p class="note" style="font-size:1rem">{blog.archiveNotice.replace("Este artigo é", "Artigos")}</p>
+            </div>
+          </div>
+          <ul class="posts" style="margin-top:1.5rem">
+            {archived.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}`}>
+                  <time class="when" datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <span>
+                    <span class="index-title">{post.data.title}</span>
+                    <span class="index-text" style="display:block">{post.data.description}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</Layout>
